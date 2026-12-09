@@ -90,3 +90,6 @@ Delta vérifié : aucun nouveau fichier de gouvernance dans ce dépôt (`docs/RE
 
 ## Dernière vérification : 20/11/2026 · Sprint SDLC-35 wrap-up
 Delta vérifié : aucun nouveau fichier de gouvernance. Fichiers déjà synchronisés modifiés depuis SDLC-34 (`03`, `07-DECISIONS-SDLC.md`, `CHANGELOG.md`, `docs/CLAUDE_PROJECT.md` §Chemins réels) : re-synchroniser leur contenu dans Claude.ai ("Sync now").
+
+## Dernière vérification : 09/12/2026 · Sprint SDLC-36 wrap-up
+Delta vérifié : aucun nouveau fichier de gouvernance (la spec SDLC-36 suit la règle des specs). Fichiers déjà synchronisés modifiés ce sprint (`04b`, `07-DECISIONS-SDLC.md`, `CHANGELOG.md`) : re-synchroniser leur contenu dans Claude.ai ("Sync now"). Relevé hors dépôt : le filtre de synchronisation du projet n'inclut ni `12` ni `13`, alors que ce fichier déclare `13` synchronisé — réglage humain.

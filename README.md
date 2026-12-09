@@ -4,7 +4,7 @@
 > **Pourquoi :** extrait d'un pipeline LLM en production quotidienne, où les mêmes erreurs d'agent revenaient d'un sprint à l'autre faute de mémoire entre les sessions.
 > **État :** plus de 25 sprints, un registre de décisions versionné, et un contrôle exécutable du modèle lui-même (`bash sdlc-validate.sh`, un contrôle par fonction `check_cN`).
 
-**Version courante : v2.0+SDLC-35** · Licence MIT
+**Version courante : v2.0+SDLC-36** · Licence MIT
 
 ```mermaid
 flowchart LR
@@ -228,5 +228,6 @@ Ouvrir directement dans un navigateur (fichiers locaux, non synchronisés dans C
 | v2.0+SDLC-33 | 20/11/2026 | Mémoire de reprise multi-sprints — skill `/reprise` (`13`), `.claude/reprise.md` non versionné, marqueur `Statut` des specs (C12), R-26/R-56/R-57 déplacés (`CLAUDE.md` bootstrappé 368 → 336 lignes), déploiement aux projets mis à jour (`04b`, `sdlc-delta.sh`), `M-PROC-55` |
 | v2.0+SDLC-34 | 20/11/2026 | Suite des remontées Job search — maison des dettes, file `docs/REMONTEE_SDLC.md`, hook `pkill -f`/`pgrep -f` non ancré, pre-commit optionnel, réglages locaux de chemin, une source par fait (`CLAUDE.md` bootstrappé 336 → 327 lignes), `M-PROC-56`→`61`, `M-HOOKS-09` |
 | v2.0+SDLC-35 | 20/11/2026 | Hygiène post-rétro — C12 exige « Modèle exécutant » dans les specs ouvertes, `sdlc-delta.sh` réparé et testé, relance des totaux au wrap-up, `CLAUDE.md` de ce dépôt aligné sur `01` (373 → 338 lignes) |
+| v2.0+SDLC-36 | 09/12/2026 | Le bootstrap déploie `/help` (promis depuis SDLC-11, jamais livré) ; le test lit la liste des skills attendus dans les templates ; `/sdlc-sync` et `sdlc-delta.sh` inventorient `/help` |
 
 </details>

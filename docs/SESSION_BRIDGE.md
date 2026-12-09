@@ -4,6 +4,11 @@
 
 ## §Actif
 
+### [Sprint SDLC-36 — deploiement-help] · 2026-12-09
+**Commit :** wrap-up de la branche locale `sdlc-36` (lot `36c124c`, réapplication du commit Claude.ai `3677756`) — fast-forward vers `main` et push à la demande de l'humain
+**Bloquants en suspens :** aucun.
+**Fil fonctionnel :** Un projet bootstrappé reçoit désormais un skill par template `NN-*-SKILL-TEMPLATE.md`, `/help` compris (promis depuis SDLC-11, jamais livré), et `tests/sdlc-init-test.sh` lit cette liste dans les templates — un template de skill non déployé fait échouer le test (`M-ARCH-11`) ; un projet existant récupère `/help` par `/sdlc-sync` (`04b` v2.4, `sdlc-delta.sh`). Prochain sprint prêt : P-15 (§Next) ; l'échéance Job search du 2026-12-04 reste ouverte dans `.claude/reprise.md`.
+
 ### [Sprint SDLC-35 — hygiene-post-retro] · 2026-11-20
 **Commit :** wrap-up de la branche `sdlc-35` (lot `df4d063`), intégrée à `main` en fast-forward
 **Bloquants en suspens :** aucun.
@@ -14,12 +19,12 @@
 **Bloquants en suspens :** aucun.
 **Fil fonctionnel :** Les remontées Job search agrégées par SDLC-33 sont toutes livrées ou tranchées (bilan de report 51/51 dans la spec SDLC-34) : chaque dette ouverte au wrap-up cite sa maison, les `[SDLC_CANDIDATE]` d'un projet vont dans `docs/REMONTEE_SDLC.md` (créée au bootstrap, comptée à chaque rétro), le hook bloque `pkill -f`/`pgrep -f` non ancré, `/sdlc-sync` reconnaît les chemins locaux ; le `CLAUDE.md` d'un projet neuf fait 327 lignes (cliquet C11). Aucun sprint prêt en §Next ; seul écart connu : le `CLAUDE.md` de ce dépôt garde R-26/R-56/R-57/R-49/R-35 (ROADMAP §Later) ; validation terrain dans Job search attendue (échéance du 2026-12-04 dans `.claude/reprise.md`).
 
+## §Archive
+
 ### [Sprint SDLC-33 — agregation-remontees-jobsearch (coupé après le lot 1b)] · 2026-11-20
 **Commit :** wrap-up de la branche `sdlc-33` (lots `84b5e57`, `f4fbdb6`, lot 0 `ecb1b15`), à intégrer à `main` en fast-forward ; push par l'humain
 **Bloquants en suspens :** aucun.
 **Fil fonctionnel :** Le modèle a une mémoire de reprise multi-sprints : le skill `/reprise` (`13`) tient dans `.claude/reprise.md` (non versionné, unique pour toutes les copies de travail) ce qui reste à faire pour chaque sprint ouvert, et chaque spec porte `Statut : ouvert|clos — date` en ligne 1, contrôlé par C12 ; il est installé dans ce dépôt (premier usage : `/reprise init`), déployé aux projets neufs (`sdlc-init.sh`) et mis à jour (`/sdlc-sync` `04b` v2.2, `sdlc-delta.sh`, qui lit maintenant la version complète). Le `CLAUDE.md` d'un projet neuf fait 336 lignes (cliquet C11) ; prochain sprint prêt : SDLC-34 (lots 2-3 de SDLC-33, en §Next) — seul écart connu : le `CLAUDE.md` de ce dépôt garde R-26/R-56/R-57 en double avec `/reprise` (ROADMAP §Later, ligne créée ce sprint).
-
-## §Archive
 
 ### [Sprint ELAG-4 — import-elagage] · 2026-11-19
 **Commit :** `e18e6c0` — wrap-up de la branche `elag-4` (lots `2e911ef`, `1e8a8b9`, `00586fb`, `08ac2bf`), intégrée à `main` en fast-forward et poussée le 19/11 · `9cedd2d` (20/11) : site `docs/` aligné sur ELAG-4 (`SPEC.html`, `standards.md`, `decisions.md`), hors bump

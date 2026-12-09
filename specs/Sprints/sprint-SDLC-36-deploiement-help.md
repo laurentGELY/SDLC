@@ -1,4 +1,4 @@
-Statut : ouvert
+Statut : clos — 2026-12-09
 # Sprint SDLC-36 — Le bootstrap déploie `/help` ; skills attendus lus dans les templates
 <!-- PDR rédigé a posteriori le 09/12/2026 (session Claude.ai liée au projet SDLC, clone de travail @ cc59f91), après le correctif : l'ordre 4a → 4d de CLAUDE.md §Démarrage n'a pas été suivi — signalé ici, à reprendre au wrap-up (§Corrections ajustées vs spec) -->
 
@@ -47,7 +47,7 @@ Un projet bootstrappé reçoit un skill par template `NN-*-SKILL-TEMPLATE.md`, `
 - [x] (c) `grep -n "skills/help" sdlc-delta.sh 04b-sdlc-sync-SKILL-TEMPLATE.md` non vide dans les deux · cas `sdlc-delta.sh` sans `/help` → `❌`, avec → `✅` · ancien `sdlc-delta.sh` sur un projet sans `/help` : aucune ligne `skills/help`
 - [x] (d) `grep -c "^## M-ARCH-11" 07-DECISIONS-SDLC.md` → 1 · C7 vert
 - [x] Tests niveau A : `bash sdlc-validate.sh` 12/12 · `bash tests/sdlc-validate-test.sh` 32/32 · `bash tests/sdlc-init-test.sh` 78/78 · `bash -n sdlc-init.sh sdlc-delta.sh tests/sdlc-init-test.sh`
-- [ ] CHANGELOG `v2.0+SDLC-36`, C1 vert
+- [x] CHANGELOG `v2.0+SDLC-36`, C1 vert
 
 ## Pas de placeholders
 
@@ -101,3 +101,5 @@ echo "# Spec : specs/Sprints/sprint-SDLC-36-deploiement-help.md" >> .claude/spri
 1. **Ordre 4a → 4d non suivi** — correctif écrit avant la spec, la mémoire de sprint et la branche ; spec et branche `sdlc-36` créées après la revue.
 2. **Diff collé tronqué** — la dernière ligne du patch est une ligne de contexte réduite à une espace ; un copier-coller qui la supprime donne `corrupt patch at line 234` (reproduit). Le fichier livré était intact ; livraison suivante par bundle git.
 3. **Correctif retiré, test gardé** (revue) : 74/78, dont « absents : .claude/skills/help/SKILL.md » — le rouge annoncé est confirmé.
+4. **Réapplication locale** — commit `3677756` réappliqué sur `sdlc-36` par `git apply --recount` + même message, auteur et date d'auteur → `36c124c` (même stat : 6 fichiers, +203/−5).
+5. **Script de rattrapage `sdlc-recuperer-help-reprise.sh`** — écarté au wrap-up : `/sdlc-sync` (`04b` v2.4) couvre `/help`, et `/reprise` est déjà inventorié.

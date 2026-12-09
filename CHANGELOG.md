@@ -2,6 +2,15 @@
 
 ---
 
+## [v2.0+SDLC-36] — 2026-12-09 · Sprint Fix XS/S · Le bootstrap déploie `/help` ; skills attendus lus dans les templates
+- **`sdlc-init.sh`** : copie `11-help-SKILL-TEMPLATE.md` vers `.claude/skills/help/SKILL.md` (promis par `06` Groupe 3 depuis SDLC-11, jamais déployé) et le cite dans le CHANGELOG du bootstrap — `M-ARCH-11`
+- **`tests/sdlc-init-test.sh`** : liste des skills attendus lue dans l'en-tête `Destination :` de chaque `NN-*-SKILL-TEMPLATE.md`, plus recopiée du script ; cas rouge permanent (template `14-demo` non déployé → signalé) ; 2 cas `sdlc-delta.sh` (sans `/help` → `❌`, avec → `✅`)
+- **`04b-sdlc-sync-SKILL-TEMPLATE.md` v2.4** et **`sdlc-delta.sh`** : `.claude/skills/help/SKILL.md` inventorié — un projet existant le récupère par `/sdlc-sync`
+- **`07-DECISIONS-SDLC.md`** : `M-ARCH-11`, ligne au tableau de compatibilité, « → Mise à jour » sous `M-PROC-26` et `M-ARCH-10`
+- **Tests** : `bash sdlc-validate.sh` 12/12 · `bash tests/sdlc-validate-test.sh` 32/32 · `bash tests/sdlc-init-test.sh` 78/78 · `bash -n sdlc-init.sh sdlc-delta.sh tests/sdlc-init-test.sh` · correctif de `sdlc-init.sh` retiré, test gardé : 74/78 (rouge vu)
+- **Corrections ajustées vs spec** — correctif écrit avant la spec, la mémoire et la branche (spec rédigée a posteriori) · diff collé tronqué, réappliqué par `git apply --recount` (`3677756` → `36c124c`) · script de rattrapage `sdlc-recuperer-help-reprise.sh` écarté (couvert par `/sdlc-sync`)
+  - Fichiers à relire dans Claude.ai : `04b`, `07`, `CHANGELOG.md`
+
 ## [v2.0+SDLC-35] — 2026-11-20 · Sprint Fix S/M · Hygiène post-rétro : C12 « Modèle exécutant », `sdlc-delta.sh`, relance des totaux, `CLAUDE.md` aligné
 - **`sdlc-validate.sh`** C12 : une spec `Statut : ouvert` porte `**Modèle exécutant :**` renseigné (placeholder, « — », « ? », `TBD` refusés ; specs closes non lues) — `LL-T16`, « → Mise à jour » sous `M-PROC-53` · **`tests/sdlc-validate-test.sh`** : 5 cas C12 (3 rouges, 2 verts)
 - **`sdlc-delta.sh`** : « ABSENT » ne s'ajoute plus sous la version trouvée quand `STANDARDS.md` manque (`pipefail`) — `LL-T15` · **`tests/sdlc-init-test.sh`** : 4 cas `sdlc-delta.sh` (à jour, en retard, `STANDARDS.md` absent, variante `doc/`) + garde de la fixture

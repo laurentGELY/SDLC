@@ -284,3 +284,15 @@ Date : 20/11/2026 (Sprint SDLC-35)
 Commande : `awk '/^## /{h=$0} /^→ Mise à jour <date>/{print NR": "h}' 07-DECISIONS-SDLC.md`
 Résultat observé : deux notes visant `M-PROC-49` et `M-PROC-53` rangées sous `M-TMPL-10` — l'insertion se calait sur le prochain `---`, que certaines entrées n'ont pas.
 Conclusion : repérer la fin d'une entrée par le titre `## ` suivant ; après insertion, relancer la commande ci-dessus pour vérifier l'entrée parente.
+
+## Symptôme : un skill promis par un template n'est pas livré par le bootstrap
+Date : 09/12/2026 (Sprint SDLC-36)
+Commande : `for f in [0-9]*-SKILL-TEMPLATE.md; do echo "$f: $(grep -m1 -oE '\.claude/skills/[^/ \`]+/SKILL\.md' "$f")"; done` puis, dans un bootstrap jetable, `test -f <projet>/<destination>` pour chaque ligne
+Résultat observé : `11-help-SKILL-TEMPLATE.md: .claude/skills/help/SKILL.md` déclaré, absent du projet bootstrappé depuis `cc59f91` ; `grep -n help sdlc-init.sh` vide.
+Conclusion : la liste attendue se lit dans les templates (`skill_dests` de `tests/sdlc-init-test.sh`), jamais dans le script qu'on teste.
+
+## Symptôme : `git apply` refuse un diff collé — « corrupt patch at line N » sur la dernière ligne
+Date : 09/12/2026 (Sprint SDLC-36)
+Commande : `git apply --check <diff>` → échec ; `git apply --recount <diff>` → appliqué
+Résultat observé : la dernière ligne du dernier hunk est une ligne de contexte réduite à une espace ; le copier-coller la supprime et le compte du hunk ne tombe plus juste.
+Conclusion : vérifier le contenu puis appliquer avec `--recount` ; pour une livraison Claude.ai → Claude Code, préférer un fichier (`git format-patch`, bundle) au collage.

@@ -63,6 +63,11 @@
 
 ## §Entrées par sprint
 
+### Sprint SDLC-36 — 09/12/2026 — Le bootstrap déploie `/help` ; skills attendus lus dans les templates
+**Code :** `sdlc-init.sh` copie `11` vers `.claude/skills/help/SKILL.md` · `tests/sdlc-init-test.sh` lit la liste attendue dans l'en-tête `Destination :` de chaque `NN-*-SKILL-TEMPLATE.md` (cas rouge `14-demo`) · `sdlc-delta.sh` et `04b` v2.4 inventorient `/help` · `M-ARCH-11` · 72/72 → 78/78, 74/78 correctif retiré
+**Processus :** correctif écrit en Claude.ai avant la spec, la mémoire et la branche (4a → 4d non suivi), spec et mémoire reconstruites a posteriori · diff collé tronqué (ligne de contexte finale réduite à une espace) → `corrupt patch`, réappliqué par `git apply --recount` · rétro : RAS
+**Lien pattern :** confirme `LL-T15` (mécanisme déclaré par `06`, absent du bootstrap, hors du test — déclencheur de réouverture de `M-ARCH-10`, traité par `M-ARCH-11`) · confirme `LL-T05` (étapes 4a–4d sautées, ici par un correctif écrit hors Claude Code) — index à mettre à jour à la prochaine `/retrospective`
+
 ### Sprint SDLC-35 — 20/11/2026 — Hygiène post-rétro (Fix post-rétro 20/11 + alignement du `CLAUDE.md`)
 **Code :** C12 exige « Modèle exécutant » renseigné dans les specs ouvertes (5 cas) · `sdlc-delta.sh` : « ABSENT » ne s'ajoute plus sous une version trouvée (`pipefail` + `grep` multi-fichiers), 4 cas + garde de fixture · `03` v2.4, `12` v1.1 · `CLAUDE.md` 373 → 338 lignes
 **Processus :** cas rouges vus rouges avant chaque correctif · la revue en aveugle a trouvé 5 défauts réels, dont deux notes « Mise à jour » de `07` rangées sous M-TMPL-10 par une insertion calée sur le prochain `---` (non uniforme dans `07`) — l'une datait de SDLC-34, déjà poussée · rétro : RAS
