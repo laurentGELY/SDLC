@@ -3,7 +3,7 @@ name: sdlc-sync
 description: Alignement du projet sur une nouvelle version du modèle SDLC. Utiliser quand le modèle a évolué ou sur demande.
 ---
 # sdlc-sync — SKILL
-<!-- Template SDLC v2.3 · Destination : .claude/skills/sdlc-sync/SKILL.md dans le repo cible -->
+<!-- Template SDLC v2.4 · Destination : .claude/skills/sdlc-sync/SKILL.md dans le repo cible -->
 <!-- Générique — copier tel quel, zéro adaptation -->
 
 Aligne la gouvernance du projet courant sur la version SDLC indiquée dans les sources.
@@ -48,7 +48,8 @@ ls -d doc/ specs/Sprints/sprint-template.md doc/DECISIONS*.md docs/DECISIONS-*.m
 ls .claude/skills/wrap-up/SKILL.md \
    .claude/skills/retrospective/SKILL.md \
    .claude/skills/sdlc-sync/SKILL.md \
-   .claude/skills/reprise/SKILL.md 2>/dev/null
+   .claude/skills/reprise/SKILL.md \
+   .claude/skills/help/SKILL.md 2>/dev/null
 for f in specs/Sprints/sprint-*.md; do head -1 "$f" | grep -qE '^Statut : ' || echo "sans marqueur : $f"; done
 ls .claude/hooks/pre-tool-bash.sh .claude/hooks/pre-compact.sh .claude/settings.json 2>/dev/null
 head -1 .claude/skills/*/SKILL.md   # « --- » attendu : frontmatter name/description
@@ -58,7 +59,9 @@ ls specs/sprint-template.md specs/SPEC.md 2>/dev/null
 **Mécanismes du bootstrap à aligner (`M-ARCH-10`)** — chacun est un écart s'il manque :
 regex de poussée forcée du bloc `[UNIVERSEL]` de `08` (option cherchée dans le seul segment
 du push) · `.gitignore` avec `.env`, `.claude/sprint-memory.md`, `.claude/settings.local.json` ·
-frontmatter `name`/`description` de chaque skill · `pre-compact.sh` et ses entrées `PreCompact`.
+frontmatter `name`/`description` de chaque skill · `pre-compact.sh` et ses entrées `PreCompact` ·
+un skill par template `NN-*-SKILL-TEMPLATE.md` du modèle, dont `/help` (`11`, copié tel quel —
+`M-ARCH-11`).
 
 **Mémoire de reprise (`M-PROC-55`)** — trois mécanismes, chacun un écart s'il manque :
 skill `.claude/skills/reprise/SKILL.md` (copié de `13-reprise-SKILL-TEMPLATE.md`, adapter seulement

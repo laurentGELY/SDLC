@@ -89,6 +89,7 @@ check_file ".claude/skills/wrap-up/SKILL.md"       "$PROJECT_DIR/.claude/skills/
 check_file ".claude/skills/retrospective/SKILL.md"  "$PROJECT_DIR/.claude/skills/retrospective/SKILL.md"
 check_file ".claude/skills/sdlc-sync/SKILL.md"     "$PROJECT_DIR/.claude/skills/sdlc-sync/SKILL.md"
 check_file ".claude/skills/reprise/SKILL.md"       "$PROJECT_DIR/.claude/skills/reprise/SKILL.md"
+check_file ".claude/skills/help/SKILL.md"          "$PROJECT_DIR/.claude/skills/help/SKILL.md"   # M-ARCH-11
 check_file ".claude/hooks/pre-tool-bash.sh"         "$PROJECT_DIR/.claude/hooks/pre-tool-bash.sh"
 check_file ".claude/settings.json"                 "$PROJECT_DIR/.claude/settings.json"
 check_file "specs/sprint-template.md"              "$PROJECT_DIR/specs/sprint-template.md"
@@ -133,6 +134,7 @@ for f in \
   04-sprint-PDR-TEMPLATE.md \
   04b-sdlc-sync-SKILL-TEMPLATE.md \
   09-retrospective-SKILL-TEMPLATE.md \
+  11-help-SKILL-TEMPLATE.md \
   13-reprise-SKILL-TEMPLATE.md; do
   if [ -f "$SDLC_SRC/$f" ]; then
     VER=$(grep -oP 'SDLC v[0-9]+\.[0-9]+' "$SDLC_SRC/$f" 2>/dev/null | head -1 || echo "?")

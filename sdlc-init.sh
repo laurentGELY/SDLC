@@ -122,6 +122,7 @@ mkdir -p \
   "${TARGET_DIR}/.claude/skills/sdlc-sync" \
   "${TARGET_DIR}/.claude/skills/diagnostic" \
   "${TARGET_DIR}/.claude/skills/reprise" \
+  "${TARGET_DIR}/.claude/skills/help" \
   "${TARGET_DIR}/.claude/hooks"
 echo "  ✅ Dossiers créés"
 echo ""
@@ -152,6 +153,7 @@ Format : Semantic Versioning adapté aux sprints.
 - **\`.claude/skills/sdlc-sync/SKILL.md\` v1.0** : skill alignement modèle SDLC
 - **\`.claude/skills/retrospective/SKILL.md\` v1.0** : procédure rétrospective
 - **\`.claude/skills/reprise/SKILL.md\` v1.0** : reprise des sprints ouverts (\`.claude/reprise.md\`, non versionné)
+- **\`.claude/skills/help/SKILL.md\` v1.0** : récapitulatif de l'état du projet, lecture seule
 - **\`.claude/hooks/pre-tool-bash.sh\` v1.0** : hook PreToolUse Bash
 - **\`.claude/settings.json\`** : configuration hooks Claude Code
 - **\`docs/ROADMAP.md\` v1.0** : structure Now/Next/Later
@@ -351,6 +353,9 @@ deploy_copy "${SCRIPT_DIR}/04b-sdlc-sync-SKILL-TEMPLATE.md" \
 # /reprise — futur des sprints ouverts dans .claude/reprise.md (M-PROC-55)
 deploy_copy "${SCRIPT_DIR}/13-reprise-SKILL-TEMPLATE.md" \
   "${TARGET_DIR}/.claude/skills/reprise/SKILL.md"
+# /help — récapitulatif lecture seule (M-PROC-26), promis par 06 Groupe 3, jamais déployé avant M-ARCH-11
+deploy_copy "${SCRIPT_DIR}/11-help-SKILL-TEMPLATE.md" \
+  "${TARGET_DIR}/.claude/skills/help/SKILL.md"
 
 # Diagnostic skill — squelette, Claude Code le complète
 cat > "${TARGET_DIR}/.claude/skills/diagnostic/SKILL.md" << DIAG_SKILL

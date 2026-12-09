@@ -8,7 +8,9 @@
 # promet : CLAUDE.md chargeable, hook qui bloque toutes les poussées forcées
 # et laisse passer les commandes légitimes, pre-compact.sh actif, .gitignore,
 # skills avec frontmatter, gabarits datés par placeholder, marqueur de version
-# courant, aucun $<chiffre> dans un skill (remplacé par les arguments du skill).
+# courant, aucun $<chiffre> dans un skill (remplacé par les arguments du skill),
+# un skill livré pour chaque template NN-*-SKILL-TEMPLATE.md (liste lue dans les
+# templates, pas recopiée du script — M-ARCH-11).
 #
 # Le dépôt réel n'est jamais modifié (M-PROC-30) : tout vit sous mktemp -d.
 # Les poussées forcées sont construites en deux morceaux : le hook vivant de ce
@@ -61,6 +63,21 @@ hook_rc() {
 
 # Aucun $<chiffre> dans les skills d'un répertoire (Claude Code les remplace par les arguments).
 no_digit_args() { ! grep -nE '\$[0-9]' "$1"/*/SKILL.md; }
+
+# skill_dests <dépôt SDLC> : destination déclarée par chaque NN-*-SKILL-TEMPLATE.md
+# (« Destination : .claude/skills/<nom>/SKILL.md »), une par ligne. La liste attendue vient
+# des templates : un template ajouté sans déploiement fait échouer le test (M-ARCH-11).
+skill_dests() {
+  local f
+  for f in "$1"/[0-9]*-SKILL-TEMPLATE.md; do
+    grep -m1 -oE '\.claude/skills/[^/ `]+/SKILL\.md' "$f" || echo "SANS-DESTINATION:$(basename "$f")"
+  done
+}
+# missing_skills <dépôt SDLC> <projet bootstrappé> : destinations absentes du projet (vide = OK).
+missing_skills() {
+  local d
+  skill_dests "$1" | while read -r d; do [ -f "$2/$d" ] || echo "$d"; done
+}
 
 P="git pu""sh"; F="--for""ce"
 K="pk""ill"; G="pg""rep"   # M-HOOKS-09 (S56-3)
@@ -165,7 +182,24 @@ fi
 
 echo ""
 echo "Skills"
-for s in wrap-up retrospective sdlc-sync diagnostic reprise; do
+MISSING=$(missing_skills "$REPO_ROOT" "$B")
+if [ -z "$MISSING" ]; then
+  pass "un skill livré pour chaque template NN-*-SKILL-TEMPLATE.md ($(skill_dests "$REPO_ROOT" | wc -l) attendus)"
+else
+  fail "un skill livré pour chaque template NN-*-SKILL-TEMPLATE.md — absents : $(echo $MISSING)"
+fi
+# Cas rouge : un template de skill ajouté au modèle sans déploiement doit être vu.
+FX=$(make_fixture skill-sans-deploiement)
+printf -- '---\nname: demo\ndescription: x\n---\n<!-- Template SDLC v1.0 · Destination : .claude/skills/demo/SKILL.md dans le repo cible -->\n' \
+  > "$FX/14-demo-SKILL-TEMPLATE.md"
+bootstrap "$FX" skill-sans-deploiement-boot
+if missing_skills "$FX" "$TEST_ROOT/skill-sans-deploiement-boot" | grep -qxF ".claude/skills/demo/SKILL.md"; then
+  pass "template de skill non déployé → signalé absent (.claude/skills/demo/SKILL.md)"
+else
+  fail "template de skill non déployé → signalé absent (.claude/skills/demo/SKILL.md)"
+fi
+# Frontmatter : chaque skill attendu (templates) + le squelette diagnostic, créé par le script.
+for s in $(skill_dests "$REPO_ROOT" | sed -n 's#^\.claude/skills/\([^/]*\)/SKILL\.md$#\1#p') diagnostic; do
   f="$B/.claude/skills/$s/SKILL.md"
   check "$s : frontmatter en ligne 1" bash -c "[ \"\$(head -1 '$f')\" = '---' ]"
   check "$s : name et description non vides" python3 -c "
@@ -195,6 +229,9 @@ check "fixture « en retard » : version réécrite dans CLAUDE.md et STANDARDS.
 check "projet en retard → inventaire, docs/REMONTEE_SDLC.md présent" bash -c "$(declare -f delta); REPO_ROOT='$REPO_ROOT'; delta '$OLD' | grep -q '✅ docs/REMONTEE_SDLC.md'"
 NOSTD="$TEST_ROOT/delta-nostd"; cp -r "$OLD" "$NOSTD"; rm "$NOSTD/STANDARDS.md"
 check "STANDARDS.md absent → version lue, aucune ligne « ABSENT » sous la version" bash -c "$(declare -f delta); REPO_ROOT='$REPO_ROOT'; out=\$(delta '$NOSTD'); grep -q 'Projet   : v2.0+OLD-0' <<<\"\$out\" && ! grep -qx 'ABSENT' <<<\"\$out\""
+NOHELP="$TEST_ROOT/delta-nohelp"; cp -r "$OLD" "$NOHELP"; rm -r "$NOHELP/.claude/skills/help"
+check "projet en retard sans /help → « ❌ .claude/skills/help/SKILL.md »" bash -c "$(declare -f delta); REPO_ROOT='$REPO_ROOT'; delta '$NOHELP' | grep -qF '❌ .claude/skills/help/SKILL.md'"
+check "projet en retard avec /help → « ✅ .claude/skills/help/SKILL.md »" bash -c "$(declare -f delta); REPO_ROOT='$REPO_ROOT'; delta '$OLD' | grep -qF '✅ .claude/skills/help/SKILL.md'"
 DOC="$TEST_ROOT/delta-doc"; cp -r "$OLD" "$DOC"; mkdir -p "$DOC/doc"; mv "$DOC/docs/REMONTEE_SDLC.md" "$DOC/doc/"
 check "variante doc/REMONTEE_SDLC.md → réglage local, pas ABSENT" bash -c "$(declare -f delta); REPO_ROOT='$REPO_ROOT'; delta '$DOC' | grep -q 'doc/REMONTEE_SDLC.md  (réglage local'"
 

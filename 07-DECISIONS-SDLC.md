@@ -598,6 +598,7 @@ pas seulement l'auteur du modèle.
 | M-PROC-61 | File unique de remontées `docs/REMONTEE_SDLC.md` (3 sections), remontées en attente comptées à chaque rétro | ✓ | — |
 | M-HOOKS-09 | Garde avant règle (destination C par défaut) ; `pkill -f` et `pgrep -f` non ancré bloqués | ✓ | — |
 | M-PROC-62 | Chemins réels régénérés (commandes) dans les instructions du projet Claude.ai avant tout PDR ; source datée pour toute affirmation sur Claude Code | ✓ projet SDLC uniquement | — |
+| M-ARCH-11 | Un skill livré par template `NN-*-SKILL-TEMPLATE.md` (`/help` compris) — liste attendue lue dans les templates par `tests/sdlc-init-test.sh` ; `/help` inventorié par `/sdlc-sync` et `sdlc-delta.sh` | ✓ | — |
 
 ---
 
@@ -1219,6 +1220,8 @@ risque de mauvaise recommandation d'un guide actif.
 **Déclencheur de réouverture (vers une version plus riche) :** si le
 toolkit dépasse 6-7 skills actifs, ou si `/help` en l'état s'avère
 insuffisant sur plusieurs sprints consécutifs (signal LESSONS_LEARNED).
+
+→ Mise à jour 09/12/2026 (Sprint SDLC-36) : `/help` n'avait jamais été déployé dans un projet — ni par `sdlc-init.sh`, ni par `/sdlc-sync` ; corrigé par `M-ARCH-11`.
 
 ---
 
@@ -2674,6 +2677,8 @@ ELAG-4 (Import élagage) les réduit.
 **Déclencheur de réouverture :** Claude Code change le nom ou la casse du fichier d'instructions chargé, le
 schéma JSON de `PreToolUse` ou `PreCompact`, ou le format du frontmatter des skills.
 
+→ Mise à jour 09/12/2026 (Sprint SDLC-36) : un mécanisme déclaré échappait au test — `/help`, promis par `06 §Groupe 3`, jamais déployé ; la liste des skills attendus est désormais lue dans les templates (`M-ARCH-11`).
+
 ## M-PROC-49 · Budget absolu du `CLAUDE.md` bootstrappé, en lignes et en octets · v2.0+ELAG-4 · 19/11/2026
 
 **Contexte :** l'audit ELAG-1 (`specs/Sprints/AUDIT-ELAGAGE-1.md §Propositions`, proposition provisoire) a
@@ -3159,3 +3164,46 @@ les régénérer en amont supprime l'aller-retour.
 
 **Déclencheur de réouverture :** un PDR Claude.ai postérieur au 20/11/2026 avec un chemin ou un identifiant
 faux relevé en 4d.
+
+---
+
+## M-ARCH-11 · Un skill livré par template de skill — `/help` déployé, liste attendue lue dans les templates · v2.0+SDLC-36 · 09/12/2026
+
+**Contexte :** `M-PROC-26` (SDLC-11, 18/06/2026) a créé `/help`, et `06 §Groupe 3` demande de le copier
+tel quel. `sdlc-init.sh` ne l'a jamais déployé, et ni `/sdlc-sync` (`04b`) ni `sdlc-delta.sh` ne
+l'inventoriaient : depuis près de six mois, un projet bootstrappé par le script ne le reçoit pas, et
+`/sdlc-sync` ne le signale pas comme manquant. Depuis SDLC-34, `/help` est
+aussi le point d'entrée qui renvoie vers `/reprise` (`11` v2.1). `tests/sdlc-init-test.sh` (`M-ARCH-10`)
+ne pouvait pas le voir : sa liste de skills était recopiée de celle du script, qui ne peut donc pas
+échouer sur ce que le script oublie. Récidive de `LL-T15` (mécanisme déclaré par la prose, absent d'un
+projet bootstrappé, hors du test). Constat du 09/12/2026 sur un bootstrap jetable depuis `main`
+(`cc59f91`) : skills livrés `diagnostic`, `reprise`, `retrospective`, `sdlc-sync`, `wrap-up` — pas `help`.
+
+**Retenu :**
+1. `sdlc-init.sh` copie `11-help-SKILL-TEMPLATE.md` vers `.claude/skills/help/SKILL.md` (zéro
+   adaptation) et le cite dans le CHANGELOG du bootstrap.
+2. `tests/sdlc-init-test.sh` lit la liste attendue dans les templates : pour chaque
+   `NN-*-SKILL-TEMPLATE.md`, la destination de son en-tête (`Destination : .claude/skills/<nom>/SKILL.md`)
+   doit exister dans le projet bootstrappé ; le frontmatter est vérifié sur la même liste, plus
+   `diagnostic`. Cas rouge permanent : une copie du dépôt avec un `14-demo-SKILL-TEMPLATE.md` non déployé
+   doit être signalée. Observé rouge avant correction (`help` absent), vert après.
+3. `sdlc-delta.sh` et `04b` (v2.4) inventorient `.claude/skills/help/SKILL.md` : un projet existant le
+   récupère par `/sdlc-sync`. Cas de test : projet en retard sans `/help` → `❌`, avec → `✅`.
+
+**Écarté :**
+- **Ajouter `help` à la liste en dur du test** — écarté : corrige ce cas, pas la classe ; le prochain
+  template de skill non déployé passerait de la même façon.
+- **Contrôle `sdlc-validate.sh` qui cherche chaque template dans `sdlc-init.sh` par `grep`** — écarté :
+  compare des noms, pas ce que le projet reçoit (même raison que l'extension de C5 écartée par `M-ARCH-10`).
+- **Retirer `/help` de `06`** (aligner la prose sur le script) — écarté : `M-PROC-26` n'a pas été remise en
+  cause, et `11` v2.1 est le seul récapitulatif lecture seule qui renvoie vers `/reprise`.
+
+**Raison :** la promesse vient du template, pas du script ; un test dont la liste attendue est recopiée du
+code vérifie le code contre lui-même.
+
+**Impact fichiers :** `sdlc-init.sh`, `sdlc-delta.sh`, `04b-sdlc-sync-SKILL-TEMPLATE.md` (v2.4),
+`tests/sdlc-init-test.sh`, `07-DECISIONS-SDLC.md` (cette entrée, tableau de compatibilité, « → Mise à jour »
+sous `M-PROC-26` et `M-ARCH-10`).
+
+**Déclencheur de réouverture :** un template de skill volontairement non déployé (skill optionnel) — le test
+lira alors une liste d'exceptions renvoyant ici ; ou un changement du format de l'en-tête `Destination :`.
