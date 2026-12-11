@@ -4,6 +4,11 @@
 
 ## §Actif
 
+### [Sprint SDLC-37 — trois-familles] · 2026-12-11
+**Commit :** commit unique de wrap-up `docs(modele): SDLC-37 …` sur `main`, parent `5cbf324` (non poussé à la clôture)
+**Bloquants en suspens :** aucun. Action humaine après fusion : étendre le filtre GitHub du projet Claude.ai « SDLC » à `/modele/` et retirer les anciens chemins racine (sinon le projet perd les 11 fichiers déplacés).
+**Fil fonctionnel :** Les templates que chaque projet adapte vivent dans `modele/templates/` (numéros conservés), les skills copiés tels quels dans `modele/skills/<nom>/SKILL.md`, les skills autonomes dans le dépôt `skills` (`M-ARCH-12`) ; scripts et tests lisent les deux répertoires, et un bootstrap produit les mêmes fichiers qu'avant. Prochains sprints prêts en §Next : SDLC-38 (catalogue des skills autonomes), SDLC-39 (contrat des sections), SDLC-40 (sortir les adaptations de `wrap-up`/`reprise`), P-15 débloqué.
+
 ### [Sprint SDLC-36 — deploiement-help] · 2026-12-09
 **Commit :** wrap-up de la branche locale `sdlc-36` (lot `36c124c`, réapplication du commit Claude.ai `3677756`) — fast-forward vers `main` et push à la demande de l'humain
 **Bloquants en suspens :** aucun.
@@ -14,12 +19,12 @@
 **Bloquants en suspens :** aucun.
 **Fil fonctionnel :** Après la `/retrospective` et le prompt-audit du 20/11, C12 exige « Modèle exécutant » dans toute spec ouverte, `sdlc-delta.sh` est réparé et testé, le wrap-up fait relancer chaque total cité, et le `CLAUDE.md` de ce dépôt est aligné sur `01` v2.10 (338 lignes, plus de doublon avec `/reprise`). Prochain sprint prêt : P-15 (wrap-up et rétro en fichiers d'étapes, `03` à 511 lignes) ; échéance du 2026-12-04 dans `.claude/reprise.md` (validation terrain dans Job search).
 
+## §Archive
+
 ### [Sprint SDLC-34 — suite-agregation-remontees] · 2026-11-20
 **Commit :** wrap-up de la branche `sdlc-34` (lots `1af91e1`, `72abdc6`, `999b68d`), intégrée à `main` en fast-forward et poussée
 **Bloquants en suspens :** aucun.
 **Fil fonctionnel :** Les remontées Job search agrégées par SDLC-33 sont toutes livrées ou tranchées (bilan de report 51/51 dans la spec SDLC-34) : chaque dette ouverte au wrap-up cite sa maison, les `[SDLC_CANDIDATE]` d'un projet vont dans `docs/REMONTEE_SDLC.md` (créée au bootstrap, comptée à chaque rétro), le hook bloque `pkill -f`/`pgrep -f` non ancré, `/sdlc-sync` reconnaît les chemins locaux ; le `CLAUDE.md` d'un projet neuf fait 327 lignes (cliquet C11). Aucun sprint prêt en §Next ; seul écart connu : le `CLAUDE.md` de ce dépôt garde R-26/R-56/R-57/R-49/R-35 (ROADMAP §Later) ; validation terrain dans Job search attendue (échéance du 2026-12-04 dans `.claude/reprise.md`).
-
-## §Archive
 
 ### [Sprint SDLC-33 — agregation-remontees-jobsearch (coupé après le lot 1b)] · 2026-11-20
 **Commit :** wrap-up de la branche `sdlc-33` (lots `84b5e57`, `f4fbdb6`, lot 0 `ecb1b15`), à intégrer à `main` en fast-forward ; push par l'humain

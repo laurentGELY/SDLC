@@ -1,4 +1,4 @@
-# Modèle de gouvernance SDLC — Claude Code · v2.0
+# Modèle de gouvernance SDLC — Claude Code · v2.1
 <!-- Contexte Claude.ai · Premier fichier lu · Ne pas copier dans les projets cibles -->
 <!-- Mis à jour à chaque évolution structurelle du modèle -->
 
@@ -19,13 +19,17 @@ dupliquer ici (fusion sprint courant, évite le double-maintien constaté sur
 l'ajout de `12-audit-externe-TEMPLATE.md`). Index de lecture rapide (ordre
 numérique du repo) :
 
-`00-CONTEXT.md` (ce fichier) → `01-Claude-md-TEMPLATE.md` →
-`02-STANDARDS-TEMPLATE.md` → `03-wrap-up-SKILL-TEMPLATE.md` →
-`04-sprint-PDR-TEMPLATE.md` → `04b-sdlc-sync-SKILL-TEMPLATE.md` →
-`05-ROADMAP-TEMPLATE.md` → `06-PDR-bootstrap.md` → `07-DECISIONS-SDLC.md` →
-`08-hooks-TEMPLATE.md` → `09-retrospective-SKILL-TEMPLATE.md` →
-`10-AMONT-TEMPLATE.md` → `11-help-SKILL-TEMPLATE.md` →
-`12-audit-externe-TEMPLATE.md` → `13-reprise-SKILL-TEMPLATE.md`.
+- Racine (documentation du modèle et guide toolkit) : `00-CONTEXT.md` (ce fichier) →
+  `06-PDR-bootstrap.md` → `07-DECISIONS-SDLC.md` → `12-audit-externe-TEMPLATE.md`.
+- Templates, que le projet adapte (`modele/templates/`, numéros conservés — `M-ARCH-02`) :
+  `modele/templates/01-Claude-md-TEMPLATE.md` → `modele/templates/02-STANDARDS-TEMPLATE.md` →
+  `modele/templates/03-wrap-up-SKILL-TEMPLATE.md` → `modele/templates/04-sprint-PDR-TEMPLATE.md` →
+  `modele/templates/05-ROADMAP-TEMPLATE.md` → `modele/templates/08-hooks-TEMPLATE.md` →
+  `modele/templates/10-AMONT-TEMPLATE.md` → `modele/templates/13-reprise-SKILL-TEMPLATE.md`.
+- Skills du modèle, copiés tels quels (`modele/skills/`) : `modele/skills/help/SKILL.md` →
+  `modele/skills/retrospective/SKILL.md` → `modele/skills/sdlc-sync/SKILL.md`.
+
+Trois familles et règle de classement : `README.md` §Trois familles · `M-ARCH-12`.
 
 **Fichiers humains (local uniquement, non synchronisés dans Claude.ai) :**
 
@@ -51,10 +55,10 @@ numérique du repo) :
 ## 2. Utilisation selon le contexte
 
 ### Phase amont — idéation, PRD, architecture *(optionnelle)*
-→ Créer un Project Claude.ai dédié, charger `10-AMONT-TEMPLATE.md` en
+→ Créer un Project Claude.ai dédié, charger `modele/templates/10-AMONT-TEMPLATE.md` en
 Project Knowledge.
 → Le document produit alimente directement `specs/SPEC.md` et le premier
-PDR du Sprint 0 (voir `10-AMONT-TEMPLATE.md §Passage à Claude Code`).
+PDR du Sprint 0 (voir `modele/templates/10-AMONT-TEMPLATE.md §Passage à Claude Code`).
 → Optionnel : un projet sans phase amont formalisée continue de créer
 `specs/SPEC.md` from scratch au bootstrap, comme avant (M-SCOPE-02).
 
@@ -132,7 +136,7 @@ Avant tout commit sur ce projet :
       mis à jour — contrôlés par C9
 - [ ] Marqueur `SDLC version` de `docs/SPEC.html` et `docs/MODE-OPERATOIRE.html`
       aligné, tout nouveau template cité dans leurs cartes — contrôlé par C10
-- [ ] `11-help-SKILL-TEMPLATE.md` mis à jour si une skill a été ajoutée, renommée
+- [ ] `modele/skills/help/SKILL.md` mis à jour si une skill a été ajoutée, renommée
       ou retirée dans `.claude/skills/` (`M-TMPL-05`) — un routeur qui omet une
       skill vivante ou route vers une skill morte ment
 - [ ] Fichiers modifiés re-synchronisés dans le projet Claude.ai
@@ -152,7 +156,7 @@ document, et le corps est la seule autorité. Un en-tête qui résume la séquen
 d'étapes crée un raccourci qu'un agent peut suivre à la place de la lire — le corps
 devient alors une documentation qu'on saute, pas une procédure qu'on exécute.
 
-*(Sprint ECO-2, `M-TMPL-05` — cas confirmé : l'en-tête de `04b-sdlc-sync-SKILL-TEMPLATE.md`
+*(Sprint ECO-2, `M-TMPL-05` — cas confirmé : l'en-tête de `modele/skills/sdlc-sync/SKILL.md`
 résumait ses 4 étapes avant qu'elles ne soient détaillées plus loin, corrigé.)*
 
 ### 5.2 · La forme d'une règle dépend du type d'échec qu'elle vise

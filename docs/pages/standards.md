@@ -34,7 +34,7 @@ Exemple, pour le toolkit lui-même : `07-DECISIONS-SDLC.md` (référencé par to
 
 ## La barre qualité
 
-Le template `02-STANDARDS-TEMPLATE.md` porte une section **§Barre qualité** (`M-PROC-42`), construite sur la même règle que le reste : *un chiffre sans commande de vérification est une aspiration, pas une contrainte* (`INV-1`). Elle a quatre blocs :
+Le template `modele/templates/02-STANDARDS-TEMPLATE.md` porte une section **§Barre qualité** (`M-PROC-42`), construite sur la même règle que le reste : *un chiffre sans commande de vérification est une aspiration, pas une contrainte* (`INV-1`). Elle a quatre blocs :
 
 - **Seuils** — un tableau `Dimension / Règle / Vérifié par / S'exécute à`, complété au bootstrap (zéro placeholder avant le commit initial).
 - **Plancher** — non négociable, sans configuration : aucun commentaire de suppression nouveau (`@ts-ignore`, `# noqa`…), aucun stub livré comme fini, aucun test sauté sans raison au commit, aucun secret en source. Affaiblir un seuil ou le plancher (seuil baissé, suppression ajoutée, test retiré) passe par la table d'exceptions, jamais par une modification silencieuse.

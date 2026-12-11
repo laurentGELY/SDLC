@@ -46,14 +46,14 @@ Puis, dans Claude Code du projet cible :
 
 | Source (toolkit) | Destination (projet) |
 |------------------|----------------------|
-| `01-Claude-md-TEMPLATE.md` | `CLAUDE.md` |
-| `02-STANDARDS-TEMPLATE.md` | `STANDARDS.md` |
-| `03-wrap-up-SKILL-TEMPLATE.md` | `.claude/skills/wrap-up/SKILL.md` |
-| `04-sprint-PDR-TEMPLATE.md` | `specs/sprint-template.md` |
-| `04b-sdlc-sync-SKILL-TEMPLATE.md` | `.claude/skills/sdlc-sync/SKILL.md` |
-| `05-ROADMAP-TEMPLATE.md` | `docs/ROADMAP.md` |
-| `08-hooks-TEMPLATE.md` | `.claude/hooks/` + `settings.json` |
-| `09-retrospective-SKILL-TEMPLATE.md` | `.claude/skills/retrospective/SKILL.md` |
+| `modele/templates/01-Claude-md-TEMPLATE.md` | `CLAUDE.md` |
+| `modele/templates/02-STANDARDS-TEMPLATE.md` | `STANDARDS.md` |
+| `modele/templates/03-wrap-up-SKILL-TEMPLATE.md` | `.claude/skills/wrap-up/SKILL.md` |
+| `modele/templates/04-sprint-PDR-TEMPLATE.md` | `specs/sprint-template.md` |
+| `modele/skills/sdlc-sync/SKILL.md` | `.claude/skills/sdlc-sync/SKILL.md` |
+| `modele/templates/05-ROADMAP-TEMPLATE.md` | `docs/ROADMAP.md` |
+| `modele/templates/08-hooks-TEMPLATE.md` | `.claude/hooks/` + `settings.json` |
+| `modele/skills/retrospective/SKILL.md` | `.claude/skills/retrospective/SKILL.md` |
 | *(from scratch)* | `CHANGELOG.md`, `LESSONS_LEARNED.md`, `DIAGNOSTIC_CMDS.md`, `specs/SPEC.md` |
 
 Le [catalogue complet des templates](#templates) détaille chacun de ces fichiers et l'adaptation attendue au bootstrap.

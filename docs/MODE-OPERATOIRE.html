@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- SDLC version : v2.0+SDLC-36 · aligné le 09/12/2026 -->
+<!-- SDLC version : v2.0+SDLC-37 · aligné le 11/12/2026 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SDLC Toolkit — Mode opératoire</title>
@@ -609,27 +609,31 @@
       </div>
       <pre>sdlc-toolkit/
 ├── <span class="ok">00-CONTEXT.md</span>                     <span class="comment"># Contexte Claude.ai — premier lu par Claude</span>
-├── 01-Claude-md-TEMPLATE.md          <span class="comment"># → CLAUDE.md du projet cible</span>
-├── 02-STANDARDS-TEMPLATE.md          <span class="comment"># → STANDARDS.md du projet cible</span>
-├── 03-wrap-up-SKILL-TEMPLATE.md
-├── 04-sprint-PDR-TEMPLATE.md
-├── 04b-sdlc-sync-SKILL-TEMPLATE.md   <span class="comment"># → .claude/skills/sdlc-sync/SKILL.md</span>
-├── 05-ROADMAP-TEMPLATE.md
 ├── 06-PDR-bootstrap.md               <span class="comment"># Référence — le "pourquoi" du bootstrap</span>
 ├── 07-DECISIONS-SDLC.md              <span class="comment"># Registre décisions du modèle</span>
-├── 08-hooks-TEMPLATE.md
-├── 09-retrospective-SKILL-TEMPLATE.md
-├── 10-AMONT-TEMPLATE.md              <span class="comment"># Phase amont — Project Claude.ai, hors repo</span>
-├── 11-help-SKILL-TEMPLATE.md
 ├── 12-audit-externe-TEMPLATE.md      <span class="comment"># Guide toolkit — audit d'un framework tiers</span>
-├── 13-reprise-SKILL-TEMPLATE.md
+├── modele/                           <span class="comment"># Trois familles (M-ARCH-12) — voir README</span>
+│   ├── templates/                    <span class="comment"># Points de départ que le projet adapte</span>
+│   │   ├── 01-Claude-md-TEMPLATE.md  <span class="comment"># → CLAUDE.md du projet cible</span>
+│   │   ├── 02-STANDARDS-TEMPLATE.md  <span class="comment"># → STANDARDS.md du projet cible</span>
+│   │   ├── 03-wrap-up-SKILL-TEMPLATE.md
+│   │   ├── 04-sprint-PDR-TEMPLATE.md
+│   │   ├── 05-ROADMAP-TEMPLATE.md
+│   │   ├── 08-hooks-TEMPLATE.md
+│   │   ├── 10-AMONT-TEMPLATE.md      <span class="comment"># Phase amont — Project Claude.ai, hors repo</span>
+│   │   └── 13-reprise-SKILL-TEMPLATE.md
+│   └── skills/                       <span class="comment"># Skills copiés tels quels</span>
+│       ├── help/SKILL.md             <span class="comment"># → .claude/skills/help/SKILL.md</span>
+│       ├── retrospective/SKILL.md    <span class="comment"># → .claude/skills/retrospective/SKILL.md</span>
+│       └── sdlc-sync/SKILL.md        <span class="comment"># → .claude/skills/sdlc-sync/SKILL.md</span>
 ├── <span class="cmd">sdlc-init.sh</span>                      <span class="comment"># Script bootstrap — point d'entrée principal</span>
 ├── <span class="cmd">sdlc-validate.sh</span>                  <span class="comment"># Vérifie la cohérence du modèle</span>
 ├── sdlc-delta.sh · sdlc-project-check.sh · sdlc-token-usage.sh
 └── docs/
     ├── <span class="ok">MODE-OPERATOIRE.html</span>          <span class="comment"># Ce document</span>
     ├── SPEC.html                     <span class="comment"># Spec fonctionnelle du modèle</span>
-    └── index.html · pages/           <span class="comment"># Site de documentation (GitHub Pages)</span></pre>
+    └── index.html · pages/           <span class="comment"># Site de documentation (GitHub Pages)</span>
+</pre>
     </div>
   </section>
 
@@ -884,7 +888,7 @@ Remontées ?  : [candidats SDLC_CANDIDATE si trouvés]</pre>
           <p>Mettre à jour le numéro de version dans l'en-tête de chaque fichier modifié.</p>
           <div class="code-block">
             <div class="code-header"><span class="code-label">Grep de validation post-modification</span></div>
-            <pre>grep "\[→ ADAPTER\]" 01-Claude-md-TEMPLATE.md  <span class="comment"># vérifier cohérence</span></pre>
+            <pre>grep "\[→ ADAPTER\]" modele/templates/01-Claude-md-TEMPLATE.md  <span class="comment"># vérifier cohérence</span></pre>
           </div>
         </div>
       </div>
@@ -996,20 +1000,20 @@ Remontées ?  : [candidats SDLC_CANDIDATE si trouvés]</pre>
         <tr><th>Fichier source</th><th>Destination projet cible</th><th>Action au bootstrap</th></tr>
       </thead>
       <tbody>
-        <tr><td>01-Claude-md-TEMPLATE.md</td><td>CLAUDE.md</td><td>Adapter §Rôle · §Démarrage · §Limites bash</td></tr>
-        <tr><td>02-STANDARDS-TEMPLATE.md</td><td>STANDARDS.md</td><td>Vider §Modules partagés · §Carte des étapes</td></tr>
-        <tr><td>03-wrap-up-SKILL-TEMPLATE.md</td><td>.claude/skills/wrap-up/SKILL.md</td><td>Adapter §Étape 0b · §Étape 6</td></tr>
-        <tr><td>04-sprint-PDR-TEMPLATE.md</td><td>specs/sprint-template.md</td><td>Copier tel quel</td></tr>
-        <tr><td>04b-sdlc-sync-SKILL-TEMPLATE.md</td><td>.claude/skills/sdlc-sync/SKILL.md</td><td>Copier tel quel</td></tr>
-        <tr><td>05-ROADMAP-TEMPLATE.md</td><td>docs/ROADMAP.md</td><td>Sprint 1 en §Now, vider §Next et §Later</td></tr>
-        <tr><td>08-hooks-TEMPLATE.md §1</td><td>.claude/hooks/pre-tool-bash.sh</td><td>Activer les sections pertinentes · chmod +x</td></tr>
-        <tr><td>08-hooks-TEMPLATE.md §2</td><td>.claude/settings.json</td><td>Copier tel quel</td></tr>
-        <tr><td>08-hooks-TEMPLATE.md §PreCompact</td><td>.claude/hooks/pre-compact.sh</td><td>Optionnel — à activer consciemment</td></tr>
-        <tr><td>09-retrospective-SKILL-TEMPLATE.md</td><td>.claude/skills/retrospective/SKILL.md</td><td>Copier tel quel</td></tr>
-        <tr><td>10-AMONT-TEMPLATE.md</td><td>Project Knowledge Claude.ai (hors repo)</td><td>Optionnel — phase amont</td></tr>
-        <tr><td>11-help-SKILL-TEMPLATE.md</td><td>.claude/skills/help/SKILL.md</td><td>Copier tel quel — non déposé par <code>sdlc-init.sh</code></td></tr>
+        <tr><td>modele/templates/01-Claude-md-TEMPLATE.md</td><td>CLAUDE.md</td><td>Adapter §Rôle · §Démarrage · §Limites bash</td></tr>
+        <tr><td>modele/templates/02-STANDARDS-TEMPLATE.md</td><td>STANDARDS.md</td><td>Vider §Modules partagés · §Carte des étapes</td></tr>
+        <tr><td>modele/templates/03-wrap-up-SKILL-TEMPLATE.md</td><td>.claude/skills/wrap-up/SKILL.md</td><td>Adapter §Étape 0b · §Étape 6</td></tr>
+        <tr><td>modele/templates/04-sprint-PDR-TEMPLATE.md</td><td>specs/sprint-template.md</td><td>Copier tel quel</td></tr>
+        <tr><td>modele/skills/sdlc-sync/SKILL.md</td><td>.claude/skills/sdlc-sync/SKILL.md</td><td>Copier tel quel</td></tr>
+        <tr><td>modele/templates/05-ROADMAP-TEMPLATE.md</td><td>docs/ROADMAP.md</td><td>Sprint 1 en §Now, vider §Next et §Later</td></tr>
+        <tr><td>modele/templates/08-hooks-TEMPLATE.md §1</td><td>.claude/hooks/pre-tool-bash.sh</td><td>Activer les sections pertinentes · chmod +x</td></tr>
+        <tr><td>modele/templates/08-hooks-TEMPLATE.md §2</td><td>.claude/settings.json</td><td>Copier tel quel</td></tr>
+        <tr><td>modele/templates/08-hooks-TEMPLATE.md §PreCompact</td><td>.claude/hooks/pre-compact.sh</td><td>Optionnel — à activer consciemment</td></tr>
+        <tr><td>modele/skills/retrospective/SKILL.md</td><td>.claude/skills/retrospective/SKILL.md</td><td>Copier tel quel</td></tr>
+        <tr><td>modele/templates/10-AMONT-TEMPLATE.md</td><td>Project Knowledge Claude.ai (hors repo)</td><td>Optionnel — phase amont</td></tr>
+        <tr><td>modele/skills/help/SKILL.md</td><td>.claude/skills/help/SKILL.md</td><td>Copier tel quel — déposé par <code>sdlc-init.sh</code> (M-ARCH-11)</td></tr>
         <tr><td>12-audit-externe-TEMPLATE.md</td><td><em>(guide toolkit)</em></td><td>Non copié — audit d'un framework tiers</td></tr>
-        <tr><td>13-reprise-SKILL-TEMPLATE.md</td><td>.claude/skills/reprise/SKILL.md</td><td>Copier — adapter seulement les sorties datées de <code>/reprise init</code> ; <code>.claude/reprise.md</code> au <code>.gitignore</code></td></tr>
+        <tr><td>modele/templates/13-reprise-SKILL-TEMPLATE.md</td><td>.claude/skills/reprise/SKILL.md</td><td>Copier — adapter seulement les sorties datées de <code>/reprise init</code> ; <code>.claude/reprise.md</code> au <code>.gitignore</code></td></tr>
         <tr><td><em>from scratch</em></td><td>CHANGELOG.md</td><td>Header + entrée Sprint 0</td></tr>
         <tr><td><em>from scratch</em></td><td>docs/DECISIONS.md</td><td>Header + conventions préfixes</td></tr>
         <tr><td><em>from scratch</em></td><td>docs/LESSONS_LEARNED.md</td><td>§Index vide + format</td></tr>
@@ -1020,7 +1024,7 @@ Remontées ?  : [candidats SDLC_CANDIDATE si trouvés]</pre>
       </tbody>
     </table>
 
-    <p>Cinq fichiers du toolkit ne sont jamais copiés dans un repo cible : <code>00-CONTEXT.md</code> (contexte Claude.ai), <code>06-PDR-bootstrap.md</code> (guide du Sprint 0), <code>07-DECISIONS-SDLC.md</code> (registre des décisions sur le modèle), <code>10-AMONT-TEMPLATE.md</code> (Project Claude.ai) et <code>12-audit-externe-TEMPLATE.md</code> (guide toolkit).</p>
+    <p>Cinq fichiers du toolkit ne sont jamais copiés dans un repo cible : <code>00-CONTEXT.md</code> (contexte Claude.ai), <code>06-PDR-bootstrap.md</code> (guide du Sprint 0), <code>07-DECISIONS-SDLC.md</code> (registre des décisions sur le modèle), <code>modele/templates/10-AMONT-TEMPLATE.md</code> (Project Claude.ai) et <code>12-audit-externe-TEMPLATE.md</code> (guide toolkit).</p>
 
     <h3>Scripts du toolkit</h3>
 
@@ -1083,7 +1087,7 @@ Remontées ?  : [candidats SDLC_CANDIDATE si trouvés]</pre>
       <div class="callout-icon">ℹ️</div>
       <div class="callout-body">
         <strong>Note sur /sdlc-init</strong>
-        <p>Ce skill n'existe pas dans un repo vide — le script <code>sdlc-init.sh</code> est le vrai point d'entrée pour un nouveau projet. Il dépose <code>/wrap-up</code>, <code>/retrospective</code>, <code>/sdlc-sync</code>, <code>/reprise</code> et <code>/diagnostic</code> ; <code>/help</code> se copie depuis <code>11-help-SKILL-TEMPLATE.md</code>.</p>
+        <p>Ce skill n'existe pas dans un repo vide — le script <code>sdlc-init.sh</code> est le vrai point d'entrée pour un nouveau projet. Il dépose <code>/wrap-up</code>, <code>/retrospective</code>, <code>/sdlc-sync</code>, <code>/reprise</code> et <code>/diagnostic</code> ; <code>/help</code> se copie depuis <code>modele/skills/help/SKILL.md</code>.</p>
       </div>
     </div>
   </section>

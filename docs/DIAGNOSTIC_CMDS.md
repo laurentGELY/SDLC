@@ -296,3 +296,16 @@ Date : 09/12/2026 (Sprint SDLC-36)
 Commande : `git apply --check <diff>` → échec ; `git apply --recount <diff>` → appliqué
 Résultat observé : la dernière ligne du dernier hunk est une ligne de contexte réduite à une espace ; le copier-coller la supprime et le compte du hunk ne tombe plus juste.
 Conclusion : vérifier le contenu puis appliquer avec `--recount` ; pour une livraison Claude.ai → Claude Code, préférer un fichier (`git format-patch`, bundle) au collage.
+
+## Symptôme : un déplacement de fichiers du modèle fait-il perdre un fichier au bootstrap ?
+Date : 11/12/2026 (Sprint SDLC-37)
+Commande : `git worktree add /tmp/sdlc-avant <commit>` puis, pour chaque version, `mkdir P && cd P && git init -q && git commit -q --allow-empty -m init && bash <sdlc>/sdlc-init.sh "Test"` ; enfin `diff -r -x .git <P-avant> <P-après>`
+Résultat observé : diff vide après le seul changement des scripts ; à l'état final, seules les lignes de version et les chemins cités des templates modifiés diffèrent
+Conclusion : compare ce que le projet reçoit, pas les noms dans les scripts — les deux bootstraps tournant le même jour, les dates ne diffèrent pas
+
+## Symptôme : un contrôle qui énumère par motif reste vert après un déplacement
+Date : 11/12/2026 (Sprint SDLC-37)
+Commande : `ls [0-9][0-9]*.md | wc -l` (et `ls [0-9]*-SKILL-TEMPLATE.md | wc -l`) avant / après le déplacement — 15 → 4, 5 → 0
+Résultat observé : C2 et C10 restaient verts sur 4 fichiers ; le test des skills passait avec « 0 attendus »
+Conclusion : afficher le nombre d'éléments vérifiés et échouer sur une énumération vide (garde `model_guard`)
+

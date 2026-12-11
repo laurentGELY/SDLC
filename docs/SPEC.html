@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Modèle de gouvernance SDLC · Claude Code · v2.0+SDLC-32</title>
-<!-- SDLC version : v2.0+SDLC-36 · aligné le 09/12/2026 -->
+<!-- SDLC version : v2.0+SDLC-37 · aligné le 11/12/2026 -->
 <style>
   @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,wght@0,300;0,600;0,900;1,300&family=DM+Sans:wght@300;400;500&display=swap');
 
@@ -601,7 +601,7 @@
       <div class="file-card">
         <span class="file-tag tag-adapt">adapter</span>
         <div class="file-number">01</div>
-        <div class="file-name">01-Claude-md-TEMPLATE.md</div>
+        <div class="file-name">modele/templates/01-Claude-md-TEMPLATE.md</div>
         <div class="file-role">Instructions permanentes Claude Code</div>
         <div class="file-desc">Rôle, règles absolues, démarrage de session, mémoire de sprint, analyse (vérification factuelle, auto-évaluation avant l'aval, verdict PASS / CONCERNS / FAIL), plan de test avec commande exacte, /wrap-up et /retrospective.</div>
         <span class="file-dest">→ CLAUDE.md (racine repo)</span>
@@ -609,7 +609,7 @@
       <div class="file-card">
         <span class="file-tag tag-adapt">adapter</span>
         <div class="file-number">02</div>
-        <div class="file-name">02-STANDARDS-TEMPLATE.md</div>
+        <div class="file-name">modele/templates/02-STANDARDS-TEMPLATE.md</div>
         <div class="file-role">Definition of Done &amp; standards</div>
         <div class="file-desc">DoD livrable + clôture, types de sprint, niveaux de test A/B/C, modules partagés, observabilité, barre qualité chiffrée (seuils, plancher, cliquet, exceptions datées).</div>
         <span class="file-dest">→ STANDARDS.md (racine repo)</span>
@@ -617,7 +617,7 @@
       <div class="file-card">
         <span class="file-tag tag-adapt">adapter</span>
         <div class="file-number">03</div>
-        <div class="file-name">03-wrap-up-SKILL-TEMPLATE.md</div>
+        <div class="file-name">modele/templates/03-wrap-up-SKILL-TEMPLATE.md</div>
         <div class="file-role">Procédure de clôture de sprint</div>
         <div class="file-desc">Étapes 0 à 6 : bilan de session ancré sur git, rétrospective (3 questions), LESSONS_LEARNED avec HOOK_CANDIDATE et SDLC_CANDIDATE, documentation, vérification pré-commit (sdlc-validate.sh), commit, amorce de la session suivante. Revue adverse pour les sprints M et L.</div>
         <span class="file-dest">→ .claude/skills/wrap-up/SKILL.md</span>
@@ -625,7 +625,7 @@
       <div class="file-card">
         <span class="file-tag tag-copy">copier</span>
         <div class="file-number">04</div>
-        <div class="file-name">04-sprint-PDR-TEMPLATE.md</div>
+        <div class="file-name">modele/templates/04-sprint-PDR-TEMPLATE.md</div>
         <div class="file-role">Spec de sprint (PDR)</div>
         <div class="file-desc">Contexte, objectif, portée, contraintes + champ Interdit, critères d'acceptation avec commande exacte + Given/When/Then, §Pas de placeholders, risques, handoff.</div>
         <span class="file-dest">→ specs/sprint-template.md</span>
@@ -633,7 +633,7 @@
       <div class="file-card">
         <span class="file-tag tag-copy">copier</span>
         <div class="file-number">04b</div>
-        <div class="file-name">04b-sdlc-sync-SKILL-TEMPLATE.md</div>
+        <div class="file-name">modele/skills/sdlc-sync/SKILL.md</div>
         <div class="file-role">Skill /sdlc-sync</div>
         <div class="file-desc">Aligne un projet existant sur la version courante du modèle en 4 étapes : inventaire, tri, application après aval humain, trace D-SYNC-XX. Le tuning local prime toujours.</div>
         <span class="file-dest">→ .claude/skills/sdlc-sync/SKILL.md</span>
@@ -641,7 +641,7 @@
       <div class="file-card">
         <span class="file-tag tag-adapt">adapter</span>
         <div class="file-number">05</div>
-        <div class="file-name">05-ROADMAP-TEMPLATE.md</div>
+        <div class="file-name">modele/templates/05-ROADMAP-TEMPLATE.md</div>
         <div class="file-role">Backlog Now / Next / Later</div>
         <div class="file-desc">Structure tripartite avec règles de passage entre colonnes, seuils métriques déclencheurs, signaux faibles, tailles de référence XS/S/M/L.</div>
         <span class="file-dest">→ docs/ROADMAP.md</span>
@@ -665,7 +665,7 @@
       <div class="file-card">
         <span class="file-tag tag-adapt">adapter</span>
         <div class="file-number">08</div>
-        <div class="file-name">08-hooks-TEMPLATE.md</div>
+        <div class="file-name">modele/templates/08-hooks-TEMPLATE.md</div>
         <div class="file-role">Hooks &amp; settings</div>
         <div class="file-desc">pre-tool-bash.sh Python générique avec blocages universels et sections [ACTIVER si…] commentées ; settings.json et settings.local.json ; PostToolUse et PreCompact optionnels (checkpoint de la mémoire de sprint) ; boucle de rétroaction ; confinement natif.</div>
         <span class="file-dest">→ .claude/hooks/</span>
@@ -673,7 +673,7 @@
       <div class="file-card">
         <span class="file-tag tag-copy">copier</span>
         <div class="file-number">09</div>
-        <div class="file-name">09-retrospective-SKILL-TEMPLATE.md</div>
+        <div class="file-name">modele/skills/retrospective/SKILL.md</div>
         <div class="file-role">Procédure de rétrospective</div>
         <div class="file-desc">Étapes 1 à 7 : chargement du contexte, analyse des patterns, alertes de découverte significative, actions internes, remontées SDLC_CANDIDATE, index des patterns, champs décision, métriques tokens optionnelles (M1/M2, cliquet de 10 %).</div>
         <span class="file-dest">→ .claude/skills/retrospective/SKILL.md</span>
@@ -681,7 +681,7 @@
       <div class="file-card">
         <span class="file-tag tag-meta">amont</span>
         <div class="file-number">10</div>
-        <div class="file-name">10-AMONT-TEMPLATE.md</div>
+        <div class="file-name">modele/templates/10-AMONT-TEMPLATE.md</div>
         <div class="file-role">Phase amont Claude.ai</div>
         <div class="file-desc">Instructions d'un Project Claude.ai dédié à l'idéation, au cadrage produit et à l'architecture. Optionnel : Claude Code prend le relais au Sprint 0.</div>
         <span class="file-dest meta">Project Knowledge, hors repo</span>
@@ -689,7 +689,7 @@
       <div class="file-card">
         <span class="file-tag tag-copy">copier</span>
         <div class="file-number">11</div>
-        <div class="file-name">11-help-SKILL-TEMPLATE.md</div>
+        <div class="file-name">modele/skills/help/SKILL.md</div>
         <div class="file-role">Skill /help</div>
         <div class="file-desc">Recap en lecture seule — sprint-memory, ROADMAP §Now / §Next, classification de CLAUDE.md — sans aucune suggestion.</div>
         <span class="file-dest">→ .claude/skills/help/SKILL.md</span>
@@ -705,7 +705,7 @@
       <div class="file-card">
         <span class="file-tag tag-copy">copier</span>
         <div class="file-number">13</div>
-        <div class="file-name">13-reprise-SKILL-TEMPLATE.md</div>
+        <div class="file-name">modele/templates/13-reprise-SKILL-TEMPLATE.md</div>
         <div class="file-role">Skill /reprise</div>
         <div class="file-desc">Futur de tous les sprints ouverts dans <code>.claude/reprise.md</code> (non versionné) : actions « en vol » d'abord, déclencheurs vérifiés, plan du jour validé avant exécution.</div>
         <span class="file-dest">→ .claude/skills/reprise/SKILL.md</span>

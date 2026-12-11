@@ -63,6 +63,12 @@
 
 ## §Entrées par sprint
 
+### Sprint SDLC-37 — 11/12/2026 — Trois familles : `modele/templates/`, `modele/skills/`, skills autonomes
+**Code :** 11 `git mv` vers `modele/` · `sdlc-validate.sh` énumère racine + `modele/templates/` + `modele/skills/` (`model_files`), compteurs affichés et garde « répertoire vide » · liste des skills attendus lue dans les deux familles · bootstrap avant/après comparé par `diff -r` (vide après les scripts)
+**Processus :** pre-mortem confirmé en 4c avant tout code : C2, C10 et la liste du test seraient restés verts sur 4, 4 et 0 éléments · Blind Hunter délégué : 10 constats réels sur 10, dont un bug pipefail dans la garde ajoutée ce sprint
+**Lien pattern :** confirme `LL-T04` (PDR Claude.ai : C6 décrit comme « arbre du README », E-18 situé dans la ROADMAP — rattrapés en 4d) · `LL-T10` sans faux positif cette fois
+**Action proposée :** déclencheur de réouverture de `M-PROC-62` atteint (PDR postérieur au 20/11/2026 avec un chemin faux relevé en 4d) → à examiner à la prochaine `/retrospective` → décision : [en attente]
+
 ### Sprint SDLC-36 — 09/12/2026 — Le bootstrap déploie `/help` ; skills attendus lus dans les templates
 **Code :** `sdlc-init.sh` copie `11` vers `.claude/skills/help/SKILL.md` · `tests/sdlc-init-test.sh` lit la liste attendue dans l'en-tête `Destination :` de chaque `NN-*-SKILL-TEMPLATE.md` (cas rouge `14-demo`) · `sdlc-delta.sh` et `04b` v2.4 inventorient `/help` · `M-ARCH-11` · 72/72 → 78/78, 74/78 correctif retiré
 **Processus :** correctif écrit en Claude.ai avant la spec, la mémoire et la branche (4a → 4d non suivi), spec et mémoire reconstruites a posteriori · diff collé tronqué (ligne de contexte finale réduite à une espace) → `corrupt patch`, réappliqué par `git apply --recount` · rétro : RAS

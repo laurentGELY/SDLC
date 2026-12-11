@@ -184,7 +184,7 @@ Produire un bloc de synthèse :
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 [SDLC_CANDIDATE] JJ/MM-N — [titre]
-→ Fichier cible : [ex: 03-wrap-up-SKILL-TEMPLATE.md]
+→ Fichier cible : [ex: modele/templates/03-wrap-up-SKILL-TEMPLATE.md]
 → Nature : [nouveau champ / règle renforcée / procédure modifiée]
 → Contexte : [2 phrases — pourquoi ce sprint a révélé ce besoin]
 → Proposition concrète : [ce qui devrait changer exactement]

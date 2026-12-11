@@ -9,8 +9,9 @@
 # et laisse passer les commandes légitimes, pre-compact.sh actif, .gitignore,
 # skills avec frontmatter, gabarits datés par placeholder, marqueur de version
 # courant, aucun $<chiffre> dans un skill (remplacé par les arguments du skill),
-# un skill livré pour chaque template NN-*-SKILL-TEMPLATE.md (liste lue dans les
-# templates, pas recopiée du script — M-ARCH-11).
+# un skill livré pour chaque skill du modèle (modele/skills/<nom>/SKILL.md) et chaque
+# template de skill (modele/templates/NN-*-SKILL-TEMPLATE.md) — liste lue dans le modèle,
+# pas recopiée du script (M-ARCH-11, M-ARCH-12).
 #
 # Le dépôt réel n'est jamais modifié (M-PROC-30) : tout vit sous mktemp -d.
 # Les poussées forcées sont construites en deux morceaux : le hook vivant de ce
@@ -64,12 +65,20 @@ hook_rc() {
 # Aucun $<chiffre> dans les skills d'un répertoire (Claude Code les remplace par les arguments).
 no_digit_args() { ! grep -nE '\$[0-9]' "$1"/*/SKILL.md; }
 
-# skill_dests <dépôt SDLC> : destination déclarée par chaque NN-*-SKILL-TEMPLATE.md
-# (« Destination : .claude/skills/<nom>/SKILL.md »), une par ligne. La liste attendue vient
-# des templates : un template ajouté sans déploiement fait échouer le test (M-ARCH-11).
+# skill_dests <dépôt SDLC> : destinations attendues dans le projet, une par ligne (M-ARCH-12) :
+# - modele/skills/<nom>/SKILL.md → .claude/skills/<nom>/SKILL.md (destination = nom du dossier) ;
+# - modele/templates/NN-*-SKILL-TEMPLATE.md → destination de son en-tête
+#   (« Destination : .claude/skills/<nom>/SKILL.md »).
+# La liste attendue vient du modèle : un skill ou un template ajouté sans déploiement fait
+# échouer le test (M-ARCH-11). [ -f ] évite qu'un motif sans correspondance passe pour un fichier.
 skill_dests() {
   local f
-  for f in "$1"/[0-9]*-SKILL-TEMPLATE.md; do
+  for f in "$1"/modele/skills/*/SKILL.md; do
+    [ -f "$f" ] || continue
+    echo ".claude/skills/$(basename "$(dirname "$f")")/SKILL.md"
+  done
+  for f in "$1"/modele/templates/[0-9]*-SKILL-TEMPLATE.md; do
+    [ -f "$f" ] || continue
     grep -m1 -oE '\.claude/skills/[^/ `]+/SKILL\.md' "$f" || echo "SANS-DESTINATION:$(basename "$f")"
   done
 }
@@ -170,7 +179,7 @@ assert {'manual','auto'} <= m
 
 # Smoke test : un hook inopérant dans 08 doit faire échouer le bootstrap.
 FX=$(make_fixture smoke)
-sed -i "s/data.get('tool_input', {}).get('command', '')/data.get('input', {}).get('command', '')/" "$FX/08-hooks-TEMPLATE.md"
+sed -i "s/data.get('tool_input', {}).get('command', '')/data.get('input', {}).get('command', '')/" "$FX/modele/templates/08-hooks-TEMPLATE.md"
 bootstrap "$FX" smoke-boot
 if [ "$BOOT_RC" -ne 0 ] && grep -qF "❌ Hook" <<<"$BOOT_OUT"; then
   pass "smoke test : hook inopérant → ❌ et sortie en erreur"
@@ -182,21 +191,38 @@ fi
 
 echo ""
 echo "Skills"
+# Pre-mortem SDLC-37 : une liste attendue vide ferait passer le cas suivant sur rien.
+N_SKL=$(ls "$REPO_ROOT"/modele/skills/*/SKILL.md 2>/dev/null | wc -l)
+N_TPL=$(ls "$REPO_ROOT"/modele/templates/[0-9]*-SKILL-TEMPLATE.md 2>/dev/null | wc -l)
+if [ "$N_SKL" -gt 0 ] && [ "$N_TPL" -gt 0 ]; then
+  pass "liste attendue non vide : $N_SKL skill(s) dans modele/skills/ · $N_TPL template(s) de skill dans modele/templates/"
+else
+  fail "liste attendue non vide (modele/skills/ : $N_SKL · modele/templates/ : $N_TPL)"
+fi
 MISSING=$(missing_skills "$REPO_ROOT" "$B")
 if [ -z "$MISSING" ]; then
-  pass "un skill livré pour chaque template NN-*-SKILL-TEMPLATE.md ($(skill_dests "$REPO_ROOT" | wc -l) attendus)"
+  pass "un skill livré pour chaque skill et template de skill du modèle ($(skill_dests "$REPO_ROOT" | wc -l) attendus)"
 else
-  fail "un skill livré pour chaque template NN-*-SKILL-TEMPLATE.md — absents : $(echo $MISSING)"
+  fail "un skill livré pour chaque skill et template de skill du modèle — absents : $(echo $MISSING)"
 fi
-# Cas rouge : un template de skill ajouté au modèle sans déploiement doit être vu.
+# Cas rouges : un skill du modèle, puis un template de skill, ajoutés sans déploiement, doivent être vus.
 FX=$(make_fixture skill-sans-deploiement)
-printf -- '---\nname: demo\ndescription: x\n---\n<!-- Template SDLC v1.0 · Destination : .claude/skills/demo/SKILL.md dans le repo cible -->\n' \
-  > "$FX/14-demo-SKILL-TEMPLATE.md"
+mkdir -p "$FX/modele/skills/demo"
+printf -- '---\nname: demo\ndescription: x\n---\n<!-- Template SDLC v1.0 -->\n' > "$FX/modele/skills/demo/SKILL.md"
 bootstrap "$FX" skill-sans-deploiement-boot
 if missing_skills "$FX" "$TEST_ROOT/skill-sans-deploiement-boot" | grep -qxF ".claude/skills/demo/SKILL.md"; then
-  pass "template de skill non déployé → signalé absent (.claude/skills/demo/SKILL.md)"
+  pass "skill du modèle non déployé (modele/skills/demo/SKILL.md) → signalé absent"
 else
-  fail "template de skill non déployé → signalé absent (.claude/skills/demo/SKILL.md)"
+  fail "skill du modèle non déployé (modele/skills/demo/SKILL.md) → signalé absent"
+fi
+FX=$(make_fixture tpl-sans-deploiement)
+printf -- '---\nname: demo\ndescription: x\n---\n<!-- Template SDLC v1.0 · Destination : .claude/skills/demo/SKILL.md dans le repo cible -->\n' \
+  > "$FX/modele/templates/14-demo-SKILL-TEMPLATE.md"
+bootstrap "$FX" tpl-sans-deploiement-boot
+if missing_skills "$FX" "$TEST_ROOT/tpl-sans-deploiement-boot" | grep -qxF ".claude/skills/demo/SKILL.md"; then
+  pass "template de skill non déployé (modele/templates/14-demo-SKILL-TEMPLATE.md) → signalé absent"
+else
+  fail "template de skill non déployé (modele/templates/14-demo-SKILL-TEMPLATE.md) → signalé absent"
 fi
 # Frontmatter : chaque skill attendu (templates) + le squelette diagnostic, créé par le script.
 for s in $(skill_dests "$REPO_ROOT" | sed -n 's#^\.claude/skills/\([^/]*\)/SKILL\.md$#\1#p') diagnostic; do

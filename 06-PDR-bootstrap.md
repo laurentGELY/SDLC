@@ -47,37 +47,37 @@ Ils contiennent des placeholders `[entre crochets]` et des marqueurs `[→ ADAPT
 
 | Destination | Source template | Action |
 |-------------|-----------------|--------|
-| `CLAUDE.md` | `01-Claude-md-TEMPLATE.md` | **Adapter** : §Rôle · §Démarrage §2 · §Limites bash · §Fichier .env |
-| `STANDARDS.md` | `02-STANDARDS-TEMPLATE.md` | **Adapter** : §Carte des étapes (vider) · §Modules partagés (vider) |
+| `CLAUDE.md` | `modele/templates/01-Claude-md-TEMPLATE.md` | **Adapter** : §Rôle · §Démarrage §2 · §Limites bash · §Fichier .env |
+| `STANDARDS.md` | `modele/templates/02-STANDARDS-TEMPLATE.md` | **Adapter** : §Carte des étapes (vider) · §Modules partagés (vider) |
 | `CHANGELOG.md` | *(créer from scratch)* | **Créer** : header + première entrée Sprint 0 uniquement |
 
 ### Groupe 2 — Dossier `docs/`
 
 | Destination | Source template | Action |
 |-------------|-----------------|--------|
-| `docs/ROADMAP.md` | `05-ROADMAP-TEMPLATE.md` | **Adapter** : placer Sprint 1 en §Now, vider §Next et §Later |
+| `docs/ROADMAP.md` | `modele/templates/05-ROADMAP-TEMPLATE.md` | **Adapter** : placer Sprint 1 en §Now, vider §Next et §Later |
 | `docs/DECISIONS.md` | *(créer from scratch)* | **Créer** : header + conventions de préfixes, zéro entrée D-XX |
 | `docs/LESSONS_LEARNED.md` | *(créer from scratch)* | **Créer** : §Index vide + format entrée sprint, zéro contenu |
 | `docs/DIAGNOSTIC_CMDS.md` | *(créer from scratch)* | **Créer** : header + format, zéro entrée |
 | `docs/REMONTEE_SDLC.md` | *(créé par `sdlc-init.sh`)* | **Créer** : 3 sections vides (Entrées · Remontées en attente · Décisions demandées au projet SDLC) — `M-PROC-61` |
-| `docs/SESSION_BRIDGE.md` | `03-wrap-up-SKILL-TEMPLATE.md` §Étape 5 | **Créé automatiquement** au premier `/wrap-up` — format accumulatif, entrées en tête |
+| `docs/SESSION_BRIDGE.md` | `modele/templates/03-wrap-up-SKILL-TEMPLATE.md` §Étape 5 | **Créé automatiquement** au premier `/wrap-up` — format accumulatif, entrées en tête |
 | `docs/CLAUDE_PROJECT.md` | `sdlc-project-check.sh` | **Généré** par le script — compléter l'avis Claude, valider, commiter |
 
 ### Groupe 3 — Dossier `.claude/skills/`
 
 | Destination | Source template | Action |
 |-------------|-----------------|--------|
-| `.claude/skills/wrap-up/SKILL.md` | `03-wrap-up-SKILL-TEMPLATE.md` | **Adapter** : §Étape 0b (chemins git) · §Étape 6 (nom projet Claude.ai) · déclencheurs §Étape 3 conditionnels |
-| `.claude/skills/retrospective/SKILL.md` | `09-retrospective-SKILL-TEMPLATE.md` | **Copier** tel quel — générique, zéro adaptation |
+| `.claude/skills/wrap-up/SKILL.md` | `modele/templates/03-wrap-up-SKILL-TEMPLATE.md` | **Adapter** : §Étape 0b (chemins git) · §Étape 6 (nom projet Claude.ai) · déclencheurs §Étape 3 conditionnels |
+| `.claude/skills/retrospective/SKILL.md` | `modele/skills/retrospective/SKILL.md` | **Copier** tel quel — générique, zéro adaptation |
 | `.claude/skills/diagnostic/SKILL.md` | *(créer from scratch)* | **Créer** : liste des commandes de diagnostic du nouveau système |
-| `.claude/skills/help/SKILL.md` | `11-help-SKILL-TEMPLATE.md` | **Copier** tel quel — générique, zéro adaptation |
-| `.claude/skills/reprise/SKILL.md` | `13-reprise-SKILL-TEMPLATE.md` | **Copier** (déposé par `sdlc-init.sh`) — adapter seulement les répertoires de sorties datées de `/reprise init` ; `.claude/reprise.md` au `.gitignore` |
+| `.claude/skills/help/SKILL.md` | `modele/skills/help/SKILL.md` | **Copier** tel quel — générique, zéro adaptation |
+| `.claude/skills/reprise/SKILL.md` | `modele/templates/13-reprise-SKILL-TEMPLATE.md` | **Copier** (déposé par `sdlc-init.sh`) — adapter seulement les répertoires de sorties datées de `/reprise init` ; `.claude/reprise.md` au `.gitignore` |
 
 ### Groupe 4 — Dossier `specs/`
 
 | Destination | Source template | Action |
 |-------------|-----------------|--------|
-| `specs/sprint-template.md` | `04-sprint-PDR-TEMPLATE.md` | **Copier** tel quel — générique, zéro adaptation |
+| `specs/sprint-template.md` | `modele/templates/04-sprint-PDR-TEMPLATE.md` | **Copier** tel quel — générique, zéro adaptation |
 | `specs/SPEC.md` | *(créer from scratch)* | **Créer** : structure vide du nouveau domaine (ne pas copier depuis un autre projet) |
 | `specs/Sprints/` | — | **Créer** : dossier vide, accueillera les specs de sprints individuels |
 
@@ -91,10 +91,10 @@ Ils contiennent des placeholders `[entre crochets]` et des marqueurs `[→ ADAPT
 
 | Destination | Source template | Action |
 |-------------|-----------------|--------|
-| `.claude/hooks/pre-tool-bash.sh` | `08-hooks-TEMPLATE.md` §1 | **Adapter** : activer les sections `[ACTIVER si…]` pertinentes · chmod +x |
-| `.claude/settings.json` | `08-hooks-TEMPLATE.md` §2 | **Copier** tel quel |
-| `.claude/settings.local.json` | `08-hooks-TEMPLATE.md` §3 | **Créer** vide · ne pas versionner si chemins absolus personnels |
-| `.claude/settings.json` (sandbox) | `08-hooks-TEMPLATE.md` §4 | **Optionnel** : si confinement filesystem strict requis · adapter chemins · vérifier prérequis Étape 0 |
+| `.claude/hooks/pre-tool-bash.sh` | `modele/templates/08-hooks-TEMPLATE.md` §1 | **Adapter** : activer les sections `[ACTIVER si…]` pertinentes · chmod +x |
+| `.claude/settings.json` | `modele/templates/08-hooks-TEMPLATE.md` §2 | **Copier** tel quel |
+| `.claude/settings.local.json` | `modele/templates/08-hooks-TEMPLATE.md` §3 | **Créer** vide · ne pas versionner si chemins absolus personnels |
+| `.claude/settings.json` (sandbox) | `modele/templates/08-hooks-TEMPLATE.md` §4 | **Optionnel** : si confinement filesystem strict requis · adapter chemins · vérifier prérequis Étape 0 |
 
 **Règle :** chaque section activée dans `pre-tool-bash.sh` → entrée `docs/DECISIONS.md` §D-HOOK-XX dans le même commit.
 
@@ -110,7 +110,7 @@ sysctl kernel.apparmor_restrict_unprivileged_userns 2>/dev/null
 ```
 
 Si le second renvoie `1` → appliquer le fix AppArmor avant de continuer.
-Détail : `08-hooks-TEMPLATE.md §4`.
+Détail : `modele/templates/08-hooks-TEMPLATE.md §4`.
 
 ### Étape 1 — Cloner et préparer
 
@@ -180,9 +180,9 @@ Voir `docs/MODE-OPERATOIRE.html §Initialiser` pour le détail complet
 
 **Fichiers à lire en priorité :**
 - Ce fichier (06-PDR-bootstrap.md) — guide complet
-- `01-Claude-md-TEMPLATE.md` — source principale à adapter
-- `02-STANDARDS-TEMPLATE.md` — source principale à adapter
-- `03-wrap-up-SKILL-TEMPLATE.md` — source à copier + adapter §Étape 0b · §Étape 6
+- `modele/templates/01-Claude-md-TEMPLATE.md` — source principale à adapter
+- `modele/templates/02-STANDARDS-TEMPLATE.md` — source principale à adapter
+- `modele/templates/03-wrap-up-SKILL-TEMPLATE.md` — source à copier + adapter §Étape 0b · §Étape 6
 
 **Instructions spécifiques :**
 - Exécuter le plan en ordre strict (étape 1 → 9)

@@ -10,7 +10,7 @@ Le modèle sépare le travail en **deux surfaces distinctes**, parce qu'elles n'
 ┌─────────────────────────────────────────────────────────┐
 │  AMONT — Claude.ai (optionnel)                           │
 │  Idéation · PRD · décisions d'architecture               │
-│  Instruit par 10-AMONT-TEMPLATE.md                       │
+│  Instruit par modele/templates/10-AMONT-TEMPLATE.md      │
 │  ⚠ Ne vérifie RIEN contre du code réel — pas d'accès repo │
 └─────────────────────────────────────────────────────────┘
                           │
@@ -26,7 +26,7 @@ Le modèle sépare le travail en **deux surfaces distinctes**, parce qu'elles n'
 
 ## Amont — Claude.ai
 
-La phase amont est **optionnelle**. Dans un Project Claude.ai dédié, chargé avec `10-AMONT-TEMPLATE.md` en Project Knowledge, on fait l'idéation, le cadrage produit (PRD) et les décisions d'architecture.
+La phase amont est **optionnelle**. Dans un Project Claude.ai dédié, chargé avec `modele/templates/10-AMONT-TEMPLATE.md` en Project Knowledge, on fait l'idéation, le cadrage produit (PRD) et les décisions d'architecture.
 
 Le document produit alimente directement `specs/SPEC.md` et le premier PDR du Sprint 0. Un projet sans phase amont formalisée crée simplement `specs/SPEC.md` from scratch au bootstrap (`M-SCOPE-02`).
 

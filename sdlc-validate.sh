@@ -43,7 +43,7 @@ for cmd in grep sed tr diff sort comm uniq head basename date ls wc mktemp; do
   }
 done
 
-for f in README.md CHANGELOG.md 00-CONTEXT.md 07-DECISIONS-SDLC.md 08-hooks-TEMPLATE.md; do
+for f in README.md CHANGELOG.md 00-CONTEXT.md 07-DECISIONS-SDLC.md modele/templates/08-hooks-TEMPLATE.md; do
   [ -f "$ROOT/$f" ] || {
     echo "❌ ERREUR — fichier attendu absent : $f"
     exit 2
@@ -68,14 +68,33 @@ C3_LINE_EXCEPTIONS=(
 # légitime du self-bootstrap SDLC-14, hors périmètre de ce sprint qui constate,
 # il ne réécrit pas). Format : "template|justification".
 C4_EXCEPTIONS=(
-  "04b-sdlc-sync-SKILL-TEMPLATE.md|/sdlc-sync jamais installé ici — n'a pas d'objet appliqué au modèle sur lui-même"
-  "11-help-SKILL-TEMPLATE.md|/help jamais installé dans ce repo (self-bootstrap SDLC-14)"
+  "modele/skills/sdlc-sync/SKILL.md|/sdlc-sync jamais installé ici — n'a pas d'objet appliqué au modèle sur lui-même"
+  "modele/skills/help/SKILL.md|/help jamais installé dans ce repo (self-bootstrap SDLC-14)"
 )
 
 # C6 — aucune exception connue au premier lancement (liste initialisée vide,
 # à remplir ici avec un renvoi vers 07-DECISIONS-SDLC.md si un cas légitime
 # apparaît). Format : "fichier|justification".
 C6_EXCEPTIONS=()
+
+# ─── FICHIERS DU MODÈLE (M-ARCH-12) ──────────────────────────────────────────
+# Trois emplacements : racine (00, 06, 07, 12), modele/templates/ (fichiers qu'un
+# projet adapte), modele/skills/<nom>/SKILL.md (skills copiés tels quels).
+# Chemins relatifs à $ROOT, un par ligne. C2, C6 et C10 les énumèrent : un
+# répertoire vide fait échouer le contrôle au lieu de le laisser vert sur rien
+# (pre-mortem SDLC-37).
+model_files() {
+  # « ; true » : sous pipefail, un glob vide fait sortir ls en 2 même quand les autres ont listé —
+  # model_guard conclurait alors que les deux répertoires sont vides.
+  ( cd "$ROOT" && ls -1 [0-9][0-9]*.md modele/templates/*.md modele/skills/*/SKILL.md 2>/dev/null; true )
+}
+# Message d'échec si un des deux répertoires du modèle est vide (sinon rien).
+model_guard() {
+  local d
+  for d in "modele/templates/*.md" "modele/skills/*/SKILL.md"; do
+    model_files | grep -q "^${d%%\**}" || echo "❌ aucun fichier sous ${d} — énumération vide, contrôle sans objet"
+  done
+}
 
 # ─── COMPTEURS + RAPPORT ─────────────────────────────────────────────────────
 
@@ -135,10 +154,15 @@ check_c2() {
   # aveugle à un vrai en-tête manquant.
   # Un frontmatter YAML en ligne 1 (---…---, exigé par Claude Code pour un
   # SKILL.md) est sauté : les 3 lignes sont lues après lui (ELAG-1b, M-ARCH-10).
-  local fail=0 detail="" base pattern
-  for f in "$ROOT"/[0-9][0-9]*.md; do
+  local fail=0 detail="" base pattern rel n=0 guard
+  guard=$(model_guard)
+  if [ -n "$guard" ]; then fail=1; detail="
+$guard"; fi
+  while IFS= read -r rel; do
+    f="$ROOT/$rel"
     [ -f "$f" ] || continue
-    base="$(basename "$f")"
+    n=$((n + 1))
+    base="$rel"
     if [ "$base" = "00-CONTEXT.md" ]; then
       pattern='^#.*v[0-9]+\.[0-9]+'
     else
@@ -153,11 +177,11 @@ check_c2() {
     fail=1
     detail="$detail
 ❌ $base — aucune version détectée dans les 3 premières lignes (après le frontmatter éventuel)"
-  done
+  done < <(model_files)
   if [ "$fail" -eq 0 ]; then
-    report "C2 · En-tête de version sur chaque template" 0 ""
+    report "C2 · En-tête de version sur chaque template" 0 "$n fichier(s) examiné(s) (racine, modele/templates/, modele/skills/)"
   else
-    report "C2 · En-tête de version sur chaque template" 1 "$detail
+    report "C2 · En-tête de version sur chaque template" 1 "$n fichier(s) examiné(s)$detail
 → Correctif : ajouter dans les 3 premières lignes (après le frontmatter éventuel) un commentaire « <!-- Template SDLC vX.Y ... --> » (00-CONTEXT.md : version dans le titre H1), et l'incrémenter à chaque modification."
   fi
   return $fail
@@ -220,11 +244,11 @@ check_c4() {
   # template ↔ skill vivant. Une paire sans skill installée est signalée
   # ⚠️ non applicable si listée dans C4_EXCEPTIONS — pas un échec.
   local pairs=(
-    "03-wrap-up-SKILL-TEMPLATE.md|.claude/skills/wrap-up/SKILL.md"
-    "04b-sdlc-sync-SKILL-TEMPLATE.md|.claude/skills/sdlc-sync/SKILL.md"
-    "09-retrospective-SKILL-TEMPLATE.md|.claude/skills/retrospective/SKILL.md"
-    "11-help-SKILL-TEMPLATE.md|.claude/skills/help/SKILL.md"
-    "13-reprise-SKILL-TEMPLATE.md|.claude/skills/reprise/SKILL.md"
+    "modele/templates/03-wrap-up-SKILL-TEMPLATE.md|.claude/skills/wrap-up/SKILL.md"
+    "modele/skills/sdlc-sync/SKILL.md|.claude/skills/sdlc-sync/SKILL.md"
+    "modele/skills/retrospective/SKILL.md|.claude/skills/retrospective/SKILL.md"
+    "modele/skills/help/SKILL.md|.claude/skills/help/SKILL.md"
+    "modele/templates/13-reprise-SKILL-TEMPLATE.md|.claude/skills/reprise/SKILL.md"
   )
   local fail=0 detail="" p tmpl live known ex extmpl
   for p in "${pairs[@]}"; do
@@ -246,7 +270,11 @@ check_c4() {
       fi
       continue
     fi
-    if ! diff <(grep '^## ' "$ROOT/$tmpl") <(grep '^## ' "$ROOT/$live") >/dev/null 2>&1; then
+    if [ ! -f "$ROOT/$tmpl" ]; then
+      fail=1
+      detail="$detail
+❌ $tmpl — source du modèle absente"
+    elif ! diff <(grep '^## ' "$ROOT/$tmpl") <(grep '^## ' "$ROOT/$live") >/dev/null 2>&1; then
       fail=1
       detail="$detail
 ❌ $tmpl ↔ $live — titres de section divergents"
@@ -268,11 +296,11 @@ check_c4() {
 #   actif divergentes, bug reproduit en bootstrap sur deux sprints. Un hook qui lit
 #   une clé absente échoue en silence : rien ne le signale à l'exécution.
 check_c5() {
-  # Parité du schéma JSON (clés data.get('...')) entre 08-hooks-TEMPLATE.md
+  # Parité du schéma JSON (clés data.get('...')) entre modele/templates/08-hooks-TEMPLATE.md
   # et les hooks actifs (pre-tool-bash.sh, pre-compact.sh)
   local diffout
   diffout=$(comm -3 \
-    <(grep -oE "data\.get\('[a-z_]+'" "$ROOT/08-hooks-TEMPLATE.md" | sort -u) \
+    <(grep -oE "data\.get\('[a-z_]+'" "$ROOT/modele/templates/08-hooks-TEMPLATE.md" | sort -u) \
     <(grep -oE "data\.get\('[a-z_]+'" "$ROOT/.claude/hooks/pre-tool-bash.sh" "$ROOT/.claude/hooks/pre-compact.sh" 2>/dev/null | \
       grep -oE "'[a-z_]+'" | sed "s/^/data.get(/" | sort -u) 2>/dev/null)
   if [ -z "$diffout" ]; then
@@ -280,7 +308,7 @@ check_c5() {
     return 0
   else
     report "C5 · Parité schéma JSON hook template ↔ hooks actifs" 1 "$diffout
-→ Correctif : aligner les clés data.get() entre 08-hooks-TEMPLATE.md (colonne gauche = template seul) et .claude/hooks/*.sh (colonne indentée = hooks seuls)."
+→ Correctif : aligner les clés data.get() entre modele/templates/08-hooks-TEMPLATE.md (colonne gauche = template seul) et .claude/hooks/*.sh (colonne indentée = hooks seuls)."
     return 1
   fi
 }
@@ -297,20 +325,25 @@ check_c6() {
   # Extraction ajustée à la forme réelle de la table (nom de fichier entre
   # backticks, pas forcément en première colonne) — cf. PDR §C6, seul point
   # d'ajustement explicitement admis.
-  local disk ctx diffout ex exfile
-  disk=$(cd "$ROOT" && ls [0-9][0-9]*.md 2>/dev/null | sort)
+  # Depuis SDLC-37 (M-ARCH-12) : disque = racine + modele/templates/ + modele/skills/*/SKILL.md,
+  # cités dans l'index de §1 par leur chemin relatif (modele/…) — un ancien nom à plat y devient orphelin.
+  local disk ctx diffout ex exfile guard n
+  guard=$(model_guard)
+  disk=$(model_files | sort)
+  n=$(echo "$disk" | grep -c .)
   for ex in "${C6_EXCEPTIONS[@]}"; do
     exfile="${ex%%|*}"
     disk=$(echo "$disk" | grep -v "^${exfile}$")
   done
   ctx=$(sed -n '/^## 1\. Carte des fichiers/,/^## 2\./p' "$ROOT/00-CONTEXT.md" | \
-    grep -oE '`[0-9]{2}[a-zA-Z0-9-]*\.md`' | tr -d '`' | sort -u)
+    grep -oE '`(modele/templates/[^`/]+\.md|modele/skills/[^`/]+/SKILL\.md|[0-9]{2}[a-zA-Z0-9-]*\.md)`' | tr -d '`' | sort -u)
   diffout=$(comm -3 <(echo "$disk") <(echo "$ctx"))
-  if [ -z "$diffout" ]; then
-    report "C6 · Carte des fichiers ↔ disque ↔ 00-CONTEXT.md" 0 ""
+  if [ -z "$diffout" ] && [ -z "$guard" ]; then
+    report "C6 · Carte des fichiers ↔ disque ↔ 00-CONTEXT.md" 0 "$n fichier(s) du modèle sur disque, tous dans l'index de §1"
     return 0
   else
-    report "C6 · Carte des fichiers ↔ disque ↔ 00-CONTEXT.md" 1 "$diffout
+    report "C6 · Carte des fichiers ↔ disque ↔ 00-CONTEXT.md" 1 "${guard:+$guard
+}$diffout
 → Correctif : ajouter le fichier à la table « ## 1. Carte des fichiers » de 00-CONTEXT.md (colonne gauche = disque seul), ou retirer l'entrée périmée (colonne indentée = carte seule)."
     return 1
   fi
@@ -391,10 +424,13 @@ check_c10() {
   # que C9 : SPEC.html et MODE-OPERATOIRE.html sont restés figés à v1.4 jusqu'à
   # v2.0+SDLC-29 (23 versions) sans alerte. Pour chacun :
   # (a) le marqueur « SDLC version : <version du README> » est présent
-  # (b) chaque template numéroté à la racine (NN-*.md) est cité par son nom —
-  #     attrape « Les 10 fichiers du modèle » quand il y en a davantage.
+  # (b) chaque fichier du modèle est cité — racine par son nom, modele/… par son
+  #     chemin relatif (M-ARCH-12) — attrape « Les 10 fichiers du modèle » quand il y en a davantage.
   # Limite assumée : présence de noms, pas justesse de la prose.
-  local fail=0 detail="" readme_v html f base missing
+  local fail=0 detail="" readme_v html rel missing guard n
+  guard=$(model_guard)
+  n=$(model_files | grep -c .)
+  if [ -n "$guard" ]; then fail=1; detail="$guard"; fi
   readme_v=$(grep -m1 -oE 'Version courante : [^ *]+' "$ROOT/README.md" | sed 's/Version courante : //')
   for html in docs/SPEC.html docs/MODE-OPERATOIRE.html; do
     if [ ! -f "$ROOT/$html" ]; then
@@ -409,11 +445,9 @@ check_c10() {
 }❌ $html — marqueur « SDLC version : ${readme_v} » absent"
     fi
     missing=""
-    for f in "$ROOT"/[0-9][0-9]*.md; do
-      [ -f "$f" ] || continue
-      base="$(basename "$f")"
-      grep -qF -- "$base" "$ROOT/$html" || missing="$missing $base"
-    done
+    while IFS= read -r rel; do
+      grep -qF -- "$rel" "$ROOT/$html" || missing="$missing $rel"
+    done < <(model_files)
     if [ -n "$missing" ]; then
       fail=1
       detail="${detail:+$detail
@@ -421,10 +455,10 @@ check_c10() {
     fi
   done
   if [ "$fail" -eq 0 ]; then
-    report "C10 · Livrables HTML à jour (marqueur de version, carte des templates)" 0 ""
+    report "C10 · Livrables HTML à jour (marqueur de version, carte des templates)" 0 "$n fichier(s) du modèle cité(s) dans chaque HTML"
   else
     report "C10 · Livrables HTML à jour (marqueur de version, carte des templates)" 1 "$detail
-→ Correctif : mettre à jour le marqueur « SDLC version : <version README> » du HTML et y citer chaque template NN-*.md manquant."
+→ Correctif : mettre à jour le marqueur « SDLC version : <version README> » du HTML et y citer chaque fichier du modèle manquant (racine : nom ; modele/… : chemin relatif)."
   fi
   return $fail
 }

@@ -11,14 +11,16 @@ identifiants **régénérés** par ces commandes (lancées en Claude Code, sorti
 conception), jamais de mémoire :
 
 ```bash
-ls [0-9][0-9]*-*.md                                   # templates numérotés
+ls [0-9][0-9]*-*.md                                   # fichiers numérotés de la racine (00, 06, 07, 12)
+ls modele/templates modele/skills/*/SKILL.md          # templates à adapter · skills copiés tels quels (M-ARCH-12)
 ls -d docs specs specs/Sprints .claude/skills/*      # dossiers (docs/, pas doc/)
 for f in ARCH TMPL PROC HOOKS; do grep -oE "^## M-$f-[0-9]+" 07-DECISIONS-SDLC.md | sed 's/## //' | sort -t- -k3n | tail -1; done
 grep -m1 -oE 'Version courante : [^ *]+' README.md
 ```
 
 Repères stables : le registre de décisions est `07-DECISIONS-SDLC.md` (pas `docs/DECISIONS.md`), les specs
-vivent dans `specs/Sprints/sprint-<ID>-<slug>.md`. Toute affirmation d'un PDR sur le comportement de
+vivent dans `specs/Sprints/sprint-<ID>-<slug>.md`, les templates dans `modele/templates/` et les skills
+du modèle dans `modele/skills/<nom>/SKILL.md` (depuis SDLC-37 ; le filtre GitHub du projet doit inclure `/modele/` — réglage humain dans Claude.ai). Toute affirmation d'un PDR sur le comportement de
 Claude Code (codes de sortie d'un hook, schéma JSON, chargement d'un fichier) porte sa source et sa date.
 
 ## Fichiers synchronisés
@@ -27,12 +29,12 @@ Claude Code (codes de sortie d'un hook, schéma JSON, chargement d'un fichier) p
 | `00-CONTEXT.md` | Conscience du projet : carte fichiers + invariants — premier fichier lu | ✓ |
 | `07-DECISIONS-SDLC.md` | Registre complet des décisions — référence anti-doublon (49 KB) | ✓ |
 | `CHANGELOG.md` | Historique des versions et sprints | ✓ |
-| `01-Claude-md-TEMPLATE.md` | Template principal CLAUDE.md des projets cibles | ✓ |
-| `02-STANDARDS-TEMPLATE.md` | Template STANDARDS (DoD, tests, observabilité) | ✓ |
-| `03-wrap-up-SKILL-TEMPLATE.md` | Skill /wrap-up — procédure de clôture de sprint | ✓ |
-| `04-sprint-PDR-TEMPLATE.md` | Template spec de sprint (PDR) | ✓ |
+| `modele/templates/01-Claude-md-TEMPLATE.md` | Template principal CLAUDE.md des projets cibles | ✓ |
+| `modele/templates/02-STANDARDS-TEMPLATE.md` | Template STANDARDS (DoD, tests, observabilité) | ✓ |
+| `modele/templates/03-wrap-up-SKILL-TEMPLATE.md` | Skill /wrap-up — procédure de clôture de sprint | ✓ |
+| `modele/templates/04-sprint-PDR-TEMPLATE.md` | Template spec de sprint (PDR) | ✓ |
 | `06-PDR-bootstrap.md` | Guide opérationnel Sprint 0 | ✓ |
-| `13-reprise-SKILL-TEMPLATE.md` | Skill /reprise — format de `.claude/reprise.md` et marqueur `Statut` (`M-PROC-55`) | ✓ |
+| `modele/templates/13-reprise-SKILL-TEMPLATE.md` | Skill /reprise — format de `.claude/reprise.md` et marqueur `Statut` (`M-PROC-55`) | ✓ |
 
 ## Traitement des files de remontées (`M-PROC-61`)
 Chaque projet du modèle tient `docs/REMONTEE_SDLC.md` (variante `doc/`). Côté SDLC, en session Claude.ai
@@ -55,10 +57,10 @@ copiée dans ce dépôt (public).
 | `sdlc-validate.sh` | Script bash — contexte limité dans Claude.ai, sa spec complète est dans `specs/Sprints/sprint-ECO-1-sdlc-validate.md` |
 | `tests/sdlc-validate-test.sh` | Script bash — suite de tests du validateur, spec dans `specs/Sprints/sprint-ECO-7-durcissement-validate.md` |
 | `tests/sdlc-init-test.sh` | Script bash — test de bout en bout du bootstrap, spec dans `specs/Sprints/sprint-ELAG-1b-fix-bootstrap.md` |
-| `04b-sdlc-sync-SKILL-TEMPLATE.md` | Skill secondaire — consulté ponctuellement |
-| `05-ROADMAP-TEMPLATE.md` | Template simple, peu de valeur contextuelle permanente |
-| `08-hooks-TEMPLATE.md` | Référence hooks — rarement consulté en session SDLC |
-| `09-retrospective-SKILL-TEMPLATE.md` | Skill secondaire — consulté ponctuellement |
+| `modele/skills/sdlc-sync/SKILL.md` | Skill secondaire — consulté ponctuellement |
+| `modele/templates/05-ROADMAP-TEMPLATE.md` | Template simple, peu de valeur contextuelle permanente |
+| `modele/templates/08-hooks-TEMPLATE.md` | Référence hooks — rarement consulté en session SDLC |
+| `modele/skills/retrospective/SKILL.md` | Skill secondaire — consulté ponctuellement |
 | `.claude/reprise.md` | État local des sprints ouverts — non versionné (`.gitignore`), jamais synchronisé |
 | `.claude/skills/reprise/SKILL.md` | Copie adaptée de `13` (synchronisé) — redondant dans Claude.ai |
 | `README.md` | Redondant avec 00-CONTEXT.md pour Claude.ai |
@@ -93,3 +95,7 @@ Delta vérifié : aucun nouveau fichier de gouvernance. Fichiers déjà synchron
 
 ## Dernière vérification : 09/12/2026 · Sprint SDLC-36 wrap-up
 Delta vérifié : aucun nouveau fichier de gouvernance (la spec SDLC-36 suit la règle des specs). Fichiers déjà synchronisés modifiés ce sprint (`04b`, `07-DECISIONS-SDLC.md`, `CHANGELOG.md`) : re-synchroniser leur contenu dans Claude.ai ("Sync now"). Relevé hors dépôt : le filtre de synchronisation du projet n'inclut ni `12` ni `13`, alors que ce fichier déclare `13` synchronisé — réglage humain.
+
+## Dernière vérification : 11/12/2026 · Sprint SDLC-37 wrap-up
+Delta vérifié : 11 fichiers synchronisés ou exclus **déplacés** (`M-ARCH-12`) — tables ci-dessus mises à jour (`modele/templates/…`, `modele/skills/<nom>/SKILL.md`). Action humaine : filtre GitHub du projet Claude.ai → ajouter `/modele/`, retirer les anciens chemins racine ; puis "Sync now" (`00-CONTEXT.md`, `07-DECISIONS-SDLC.md`, `CHANGELOG.md`, `docs/CLAUDE_PROJECT.md` modifiés).
+

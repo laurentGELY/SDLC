@@ -488,6 +488,8 @@ Les skills vivent dans cinq dossiers : `engineering/` et `productivity/` (les pr
 
 **Verdict : SURVEILLER.** Déclencheur : premier template dont on constate qu'aucun projet cible ne l'utilise, ou 16e fichier numéroté. ROADMAP §Later
 
+→ Mise à jour 11/12/2026 : traité par SDLC-37 (`M-ARCH-12`) — templates dans `modele/templates/`, skills copiés tels quels dans `modele/skills/` ; 4 fichiers numérotés restent à la racine.
+
 ### E-19 · Distribution par plugin versionné plutôt que par script de copie
 
 **Source :** les 5 dépôts clonés — tous embarquent `.claude-plugin/plugin.json` + `marketplace.json`

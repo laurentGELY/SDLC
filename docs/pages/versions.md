@@ -30,7 +30,7 @@ Une série de sprints d'audit et d'import a confronté le modèle à d'autres m�
 | **+SDLC-09** | Adversarial Review 3 couches · verdict gate `PASS/CONCERNS/FAIL` |
 | **+SDLC-10** | `ROADMAP.md` créé · pas de modes nommés dans `§Rôle` |
 | **+SDLC-11** | Skill `/help` — recap lecture seule |
-| **+SDLC-12** | Phase amont — `10-AMONT-TEMPLATE.md`, Project Claude.ai dédié |
+| **+SDLC-12** | Phase amont — `modele/templates/10-AMONT-TEMPLATE.md`, Project Claude.ai dédié |
 | **+SDLC-13** | `specs/SPEC.md` du toolkit lui-même (*dogfooding*) |
 
 ## L'instrumentation (SDLC-22 → 23)
@@ -70,7 +70,7 @@ Une dernière phase, tournée vers la fiabilité du modèle lui-même : un scrip
 | **+SDLC-29** | `12-audit-externe-TEMPLATE.md` — gabarit d'audit externe : 7 sections, 6 axes, verdicts `IMPORTER/REJETER/INVESTIGUER/MERGER` (`M-TMPL-07`) |
 | **+SDLC-30** | Rattrapage des deux livrables HTML (`SPEC.html`, `MODE-OPERATOIRE.html`), figés à v1.4 — et contrôle **C10** qui les surveille désormais : marqueur de version et carte des templates (`M-PROC-46`) |
 | **+SDLC-31** | `/retrospective` — graduation `LL-T14` : tout total écrit dans un livrable est vérifié par commande, pas seulement une précondition d'analyse (`M-PROC-48`) |
-| **+SDLC-32** | Rappel 4a-4d dans `04-sprint-PDR-TEMPLATE.md §Handoff` — clôt un `SDLC_CANDIDATE` de 3 mois et `LL-T05` (`M-TMPL-08`) |
+| **+SDLC-32** | Rappel 4a-4d dans `modele/templates/04-sprint-PDR-TEMPLATE.md §Handoff` — clôt un `SDLC_CANDIDATE` de 3 mois et `LL-T05` (`M-TMPL-08`) |
 | **+SDLC-Audit-Strands-Harness** | Audit externe Strands Harness (AWS, runtime d'agent) — premier audit au gabarit 12 ; la comparaison tranche d'abord *runtime vs gouvernance*, 3 recommandations sur 5 rejetées comme relevant du runtime |
 | **+SDLC-Import-Strands-Harness** | Import de l'audit Strands : exemples d'observabilité pour un projet cible qui est lui-même un agent (`M-TMPL-09`), vue d'ensemble du rôle de chaque hook — et correction d'une erreur ancienne : `exit 1` ne bloque pas une commande, seul `exit 2` le fait |
 | **+ECO-7** | Le validateur du modèle a maintenant sa propre suite de tests : chaque contrôle est vu en échec sur un défaut injecté. Le contrôle des placeholders (C3) lit ligne par ligne au lieu d'exempter trois fichiers entiers, et chaque échec indique le correctif |
@@ -82,6 +82,7 @@ Une dernière phase, tournée vers la fiabilité du modèle lui-même : un scrip
 | **+SDLC-34** | Suite des remontées Job search : chaque dette ouverte au wrap-up doit dire où elle est surveillée, les propositions d'évolution du modèle vont dans une file unique (`docs/REMONTEE_SDLC.md`) comptée à chaque rétro, le hook bloque `pkill -f` et `pgrep -f` non ancré, et `/sdlc-sync` reconnaît les chemins locaux d'un projet au lieu de les signaler comme écarts |
 | **+SDLC-35** | Hygiène après la rétrospective : une spec ouverte doit dire quel modèle l'exécute (contrôle C12), l'outil de comparaison de versions ne signale plus « ABSENT » à tort et il est testé, et le wrap-up fait relancer la commande de chaque total qu'il cite |
 | **+SDLC-36** | Le skill `/help` est enfin livré aux nouveaux projets et récupérable par `/sdlc-sync` ; le test du bootstrap lit la liste des skills attendus dans les templates, pour qu'un skill oublié ne passe plus inaperçu |
+| **+SDLC-37** | Le dépôt range ses fichiers en trois familles : les templates que chaque projet adapte (`modele/templates/`), les skills du modèle copiés tels quels (`modele/skills/`), et les skills autonomes, utilisables sans SDLC, dans un dépôt séparé ; le bootstrap dépose exactement les mêmes fichiers qu'avant |
 | **C9** *(hors bump)* | `sdlc-validate.sh` contrôle désormais ce site : `docs/meta.json` doit égaler la version du README et `versions.md` mentionner le sprint courant (`M-PROC-45`) |
 
 Le dernier item est né d'un constat : ce site est resté figé à SDLC-25 pendant neuf versions, sans que rien ne le signale. Le modèle applique sa propre règle — *toute règle implicite devient un contrôle exécutable* — à sa propre documentation.

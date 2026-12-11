@@ -1,5 +1,5 @@
 # CLAUDE.md — Projet toolkit SDLC · v1.0
-<!-- Adapté depuis 01-Claude-md-TEMPLATE.md (SDLC v1.9) · Sprint SDLC-14 (self-bootstrap) -->
+<!-- Adapté depuis modele/templates/01-Claude-md-TEMPLATE.md (SDLC v1.9) · Sprint SDLC-14 (self-bootstrap) -->
 <!-- SDLC version : v1.9 · aligné le 19/06/2026 -->
 
 > Règles permanentes d'exécution du dépôt pour Claude Code.
@@ -42,8 +42,9 @@ Les deux sont complémentaires.
 
 Tu exécutes les PDR de sprint produits sur ce projet — souvent conçus en
 amont dans une session Claude.ai dédiée à la conception, puis transmis ici
-pour exécution. Chaque sprint modifie un ou plusieurs fichiers
-`0X-*-TEMPLATE.md`/`1X-*-TEMPLATE.md`, ou les fichiers de gouvernance
+pour exécution. Chaque sprint modifie un ou plusieurs fichiers du modèle
+(`modele/templates/NN-*-TEMPLATE.md`, `modele/skills/<nom>/SKILL.md`, ou à la racine
+`00`, `06`, `12` — `M-ARCH-12`), ou les fichiers de gouvernance
 propres à ce projet (`07-DECISIONS-SDLC.md`, `CHANGELOG.md`, `README.md`).
 Source de vérité : `07-DECISIONS-SDLC.md` pour les décisions sur le modèle —
 `docs/DECISIONS.md` générique n'existe pas pour ce projet, ne pas le créer.

@@ -2,7 +2,7 @@
 
 Le toolkit est un ensemble de **templates numérotés** (`00` → `12`) plus quelques fichiers propres au projet. Chaque numéro a un rôle et une destination dans le projet cible.
 
-Cette carte est construite depuis l'état réel du repo (`ls *.md`), vérifiée à chaque évolution structurelle (`00-CONTEXT.md §1`).
+Cette carte est construite depuis l'état réel du repo (`ls *.md modele/templates modele/skills/*/SKILL.md`, depuis SDLC-37), vérifiée à chaque évolution structurelle (`00-CONTEXT.md §1`).
 
 ---
 
@@ -11,18 +11,18 @@ Cette carte est construite depuis l'état réel du repo (`ls *.md`), vérifiée 
 | # | Fichier | Rôle | Destination cible |
 |---|---------|------|-------------------|
 | 00 | `00-CONTEXT.md` | Contexte Claude.ai — invariants + carte | *(jamais copié)* |
-| 01 | `01-Claude-md-TEMPLATE.md` | Règles permanentes d'exécution | `CLAUDE.md` |
-| 02 | `02-STANDARDS-TEMPLATE.md` | DoD, types de sprint, niveaux de test | `STANDARDS.md` |
-| 03 | `03-wrap-up-SKILL-TEMPLATE.md` | Procédure de clôture de sprint | `.claude/skills/wrap-up/` |
-| 04 | `04-sprint-PDR-TEMPLATE.md` | Spec de sprint | `specs/sprint-template.md` |
-| 04b | `04b-sdlc-sync-SKILL-TEMPLATE.md` | Skill `/sdlc-sync` | `.claude/skills/sdlc-sync/` |
-| 05 | `05-ROADMAP-TEMPLATE.md` | Backlog Now/Next/Later | `docs/ROADMAP.md` |
+| 01 | `modele/templates/01-Claude-md-TEMPLATE.md` | Règles permanentes d'exécution | `CLAUDE.md` |
+| 02 | `modele/templates/02-STANDARDS-TEMPLATE.md` | DoD, types de sprint, niveaux de test | `STANDARDS.md` |
+| 03 | `modele/templates/03-wrap-up-SKILL-TEMPLATE.md` | Procédure de clôture de sprint | `.claude/skills/wrap-up/` |
+| 04 | `modele/templates/04-sprint-PDR-TEMPLATE.md` | Spec de sprint | `specs/sprint-template.md` |
+| 04b | `modele/skills/sdlc-sync/SKILL.md` | Skill `/sdlc-sync` | `.claude/skills/sdlc-sync/` |
+| 05 | `modele/templates/05-ROADMAP-TEMPLATE.md` | Backlog Now/Next/Later | `docs/ROADMAP.md` |
 | 06 | `06-PDR-bootstrap.md` | Guide Sprint 0 | *(référence, non copié)* |
 | 07 | `07-DECISIONS-SDLC.md` | Registre des décisions sur le modèle | *(propre au projet)* |
-| 08 | `08-hooks-TEMPLATE.md` | Hook PreToolUse Bash + settings | `.claude/hooks/` |
-| 09 | `09-retrospective-SKILL-TEMPLATE.md` | Rétrospective + remontées SDLC | `.claude/skills/retrospective/` |
-| 10 | `10-AMONT-TEMPLATE.md` | Phase amont Claude.ai | *(Project Knowledge, hors repo)* |
-| 11 | `11-help-SKILL-TEMPLATE.md` | Skill `/help` — recap contexte | `.claude/skills/help/` |
+| 08 | `modele/templates/08-hooks-TEMPLATE.md` | Hook PreToolUse Bash + settings | `.claude/hooks/` |
+| 09 | `modele/skills/retrospective/SKILL.md` | Rétrospective + remontées SDLC | `.claude/skills/retrospective/` |
+| 10 | `modele/templates/10-AMONT-TEMPLATE.md` | Phase amont Claude.ai | *(Project Knowledge, hors repo)* |
+| 11 | `modele/skills/help/SKILL.md` | Skill `/help` — recap contexte | `.claude/skills/help/` |
 | 12 | `12-audit-externe-TEMPLATE.md` | Gabarit d'audit d'un framework tiers | *(guide toolkit, non copié)* |
 
 ## Les scripts

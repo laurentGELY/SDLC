@@ -7,7 +7,7 @@ Du bootstrap à l'évolution du modèle, voici le chemin complet — vérifié c
 ## Vue d'ensemble
 
 ```
-[Optionnel] Project Claude.ai amont (10-AMONT-TEMPLATE.md)
+[Optionnel] Project Claude.ai amont (modele/templates/10-AMONT-TEMPLATE.md)
         │  alimente specs/SPEC.md + premier PDR
         ▼
 Sprint 0 — bootstrap (sdlc-init.sh + 06-PDR-bootstrap.md)

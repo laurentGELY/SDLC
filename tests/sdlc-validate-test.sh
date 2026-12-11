@@ -103,15 +103,15 @@ assert_red 1 "première entrée CHANGELOG.md altérée"
 
 # C2 — un template sans marqueur de version dans ses 3 premières lignes
 F=$(make_fixture c2)
-sed -i '1,3s/v[0-9][0-9]*\.[0-9][0-9]*/vX/g' "$F/01-Claude-md-TEMPLATE.md"
+sed -i '1,3s/v[0-9][0-9]*\.[0-9][0-9]*/vX/g' "$F/modele/templates/01-Claude-md-TEMPLATE.md"
 run_validate "$F"
-assert_red 2 "marqueur de version retiré de 01-Claude-md-TEMPLATE.md"
+assert_red 2 "marqueur de version retiré de modele/templates/01-Claude-md-TEMPLATE.md"
 
 # C2 — frontmatter en tête d'un template de skill : la version est lue après lui (ELAG-1b)
 F=$(make_fixture c2-fm-sans-version)
-sed -i '/<!-- Template SDLC v/d' "$F/09-retrospective-SKILL-TEMPLATE.md"
+sed -i '/<!-- Template SDLC v/d' "$F/modele/skills/retrospective/SKILL.md"
 run_validate "$F"
-assert_red 2 "frontmatter présent, commentaire de version retiré de 09-retrospective-SKILL-TEMPLATE.md"
+assert_red 2 "frontmatter présent, commentaire de version retiré de modele/skills/retrospective/SKILL.md"
 
 F=$(make_fixture c2-fm-avec-version)
 run_validate "$F"
@@ -159,6 +159,38 @@ sed -i 's/SDLC version : /SDLC-version-retiree : /' "$F/docs/SPEC.html"
 run_validate "$F"
 assert_red 10 "marqueur « SDLC version : » retiré de docs/SPEC.html"
 
+# C6 — un fichier ajouté dans modele/templates/, absent de l'index de 00-CONTEXT.md §1 (M-ARCH-12)
+F=$(make_fixture c6-modele)
+printf '<!-- Template SDLC v1.0 -->\n# Orphelin\n' > "$F/modele/templates/99-orphelin-TEMPLATE.md"
+run_validate "$F"
+assert_red 6 "modele/templates/99-orphelin-TEMPLATE.md absent de 00-CONTEXT.md §1"
+
+# C2 — un skill du modèle (modele/skills/) sans commentaire de version après son frontmatter
+F=$(make_fixture c2-modele-skills)
+sed -i '/<!-- Template SDLC v/d' "$F/modele/skills/help/SKILL.md"
+run_validate "$F"
+assert_red 2 "commentaire de version retiré de modele/skills/help/SKILL.md"
+
+# C2, C6, C10 — répertoire du modèle vide : énumération vide → rouge, jamais vert sur rien (pre-mortem SDLC-37)
+F=$(make_fixture c2-modele-vide)
+rm -r "$F/modele/skills"
+run_validate "$F"
+assert_red 2 "modele/skills/ retiré — énumération vide"
+assert_red 6 "modele/skills/ retiré — énumération vide"
+assert_red 10 "modele/skills/ retiré — énumération vide"
+if grep -qF "aucun fichier sous modele/templates/" <<<"$OUT"; then
+  fail "garde « répertoire vide » : modele/templates/ (non vide) signalé à tort"
+else
+  pass "garde « répertoire vide » : seul modele/skills/ signalé"
+fi
+
+# C10 — un fichier de modele/ non cité dans un livrable HTML
+F=$(make_fixture c10-modele)
+mkdir -p "$F/modele/skills/zz-demo"
+printf -- '---\nname: zz-demo\ndescription: x\n---\n<!-- Template SDLC v1.0 -->\n' > "$F/modele/skills/zz-demo/SKILL.md"
+run_validate "$F"
+assert_red 10 "modele/skills/zz-demo/SKILL.md cité dans aucun HTML"
+
 
 # C11 — le CLAUDE.md bootstrappé dépasse le budget (M-PROC-49) : une ligne de
 # plus dans 01 → rouge ; un octet de plus sans ligne nouvelle → rouge aussi (une
@@ -166,12 +198,12 @@ assert_red 10 "marqueur « SDLC version : » retiré de docs/SPEC.html"
 # Ces cas supposent budget = mesure (cliquet, M-PROC-49) : un retrait dans 01 sans
 # baisse des constantes les fait échouer — c'est voulu, abaisser BUDGET_* d'abord.
 F=$(make_fixture c11-ligne)
-printf 'Ligne ajoutée au-delà du budget.\n' >> "$F/01-Claude-md-TEMPLATE.md"
+printf 'Ligne ajoutée au-delà du budget.\n' >> "$F/modele/templates/01-Claude-md-TEMPLATE.md"
 run_validate "$F"
-assert_red 11 "une ligne de plus dans 01-Claude-md-TEMPLATE.md"
+assert_red 11 "une ligne de plus dans modele/templates/01-Claude-md-TEMPLATE.md"
 
 F=$(make_fixture c11-octet)
-sed -i '$ s/$/x/' "$F/01-Claude-md-TEMPLATE.md"
+sed -i '$ s/$/x/' "$F/modele/templates/01-Claude-md-TEMPLATE.md"
 run_validate "$F"
 assert_red 11 "un octet de plus dans 01, même nombre de lignes"
 

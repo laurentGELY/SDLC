@@ -44,6 +44,10 @@ La numérotation impose un ordre de lecture naturel (README en premier,
 PDR-bootstrap en avant-dernier, DECISIONS en dernier).
 L'ordre reflète aussi la priorité d'utilisation au quotidien.
 
+→ Mise à jour 11/12/2026 (Sprint SDLC-37) : la numérotation reste dans `modele/templates/`
+(templates que le projet adapte) ; à la racine ne restent que `00`, `06`, `07` et `12`. Les skills
+copiés tels quels perdent leur numéro et vivent dans `modele/skills/<nom>/SKILL.md` — `M-ARCH-12`.
+
 ---
 
 ## M-ARCH-03 · DECISIONS/CHANGELOG/LESSONS_LEARNED hors projet SDLC · Bootstrap v1.0 · 29/05/2026
@@ -599,6 +603,7 @@ pas seulement l'auteur du modèle.
 | M-HOOKS-09 | Garde avant règle (destination C par défaut) ; `pkill -f` et `pgrep -f` non ancré bloqués | ✓ | — |
 | M-PROC-62 | Chemins réels régénérés (commandes) dans les instructions du projet Claude.ai avant tout PDR ; source datée pour toute affirmation sur Claude Code | ✓ projet SDLC uniquement | — |
 | M-ARCH-11 | Un skill livré par template `NN-*-SKILL-TEMPLATE.md` (`/help` compris) — liste attendue lue dans les templates par `tests/sdlc-init-test.sh` ; `/help` inventorié par `/sdlc-sync` et `sdlc-delta.sh` | ✓ | — |
+| M-ARCH-12 | Trois familles : `modele/templates/` (fichiers adaptés, numérotés), `modele/skills/<nom>/SKILL.md` (copiés tels quels), skills autonomes (dépôt `skills`) ; scripts et tests lisent les deux répertoires | ✓ | — |
 
 ---
 
@@ -3207,3 +3212,32 @@ sous `M-PROC-26` et `M-ARCH-10`).
 
 **Déclencheur de réouverture :** un template de skill volontairement non déployé (skill optionnel) — le test
 lira alors une liste d'exceptions renvoyant ici ; ou un changement du format de l'en-tête `Destination :`.
+
+→ Mise à jour 11/12/2026 (Sprint SDLC-37) : la liste attendue se lit dans deux sources —
+`modele/skills/*/SKILL.md` (destination = nom du dossier) et l'en-tête `Destination :` de
+`modele/templates/*-SKILL-TEMPLATE.md` ; le test échoue si l'une des deux est vide, et le cas rouge
+permanent est doublé (`modele/skills/demo/SKILL.md` puis `modele/templates/14-demo-SKILL-TEMPLATE.md`,
+chacun non déployé) — `M-ARCH-12`.
+
+---
+
+## M-ARCH-12 · Trois familles : `modele/templates/`, `modele/skills/`, skills autonomes (dépôt `skills`) · v2.0+SDLC-37 · 11/12/2026
+
+**Contexte :** 15 fichiers numérotés à la racine (seuil E-18 au 16e) ; un template de skill ne peut pas porter de références ni de scripts (P-15 en a besoin) ; rien ne distinguait ce qu'un projet adapte, copie tel quel, ou peut utiliser sans SDLC.
+
+**Retenu :** `modele/templates/` pour tout fichier qu'un projet adapte, numéros conservés (`M-ARCH-02`), templates de skill compris tant qu'ils portent un `[→ ADAPTER]` ; `modele/skills/<nom>/SKILL.md` pour les skills copiés tels quels, qui exigent un projet bootstrappé ; skills autonomes dans un dépôt séparé (`laurentGELY/skills`), sans dépendance à SDLC. Racine : documentation du modèle (`00`, `06`, `07`) et guide toolkit `12`. Une seule boîte de remontées : `docs/REMONTEE_SDLC.md` des projets, triée ici.
+
+**Écarté :**
+- Deux familles « templates / skills génériques » : classait comme génériques des skills qui lisent 5 à 21 fichiers SDLC.
+- Un dépôt à trois sous-répertoires : mêlerait le cycle des outils autonomes (versions propres, décisions propres) au registre `M-…`.
+- Trois dépôts : séparerait templates et skills du modèle, liés par les noms de sections.
+- Statu quo à plat : seuil E-18 ; pas de références ni de scripts par skill.
+- Plugin immédiat (E-19) : déclencheur non atteint ; `modele/skills/` est ce qu'un plugin emballerait.
+
+**Raison :** frontière par couplage. Ce qui change ensemble vit et se teste ensemble ; l'installation dépend de « faut-il SDLC ? », la mise à jour par `/sdlc-sync` de « faut-il adapter ? ».
+
+**Correspondance :** table des 11 déplacements (§Portée de `specs/Sprints/sprint-SDLC-37-trois-familles.md`).
+
+**Impact fichiers :** 11 déplacements (`git mv`) · `sdlc-init.sh` · `sdlc-delta.sh` · `sdlc-validate.sh` (pré-vol, C2, C4, C5, C6, C10 ; énumération `model_files` et garde « répertoire vide ») · `tests/sdlc-init-test.sh` · `tests/sdlc-validate-test.sh` · `modele/skills/sdlc-sync/SKILL.md` v2.5 · `modele/templates/03-wrap-up-SKILL-TEMPLATE.md` v2.5 · `modele/skills/retrospective/SKILL.md` v2.3 (+ skill vivant `.claude/skills/retrospective/SKILL.md`, même chemin cité) · `README.md` · `CLAUDE.md` · `00-CONTEXT.md` v2.1 · `06-PDR-bootstrap.md` · `specs/SPEC.md` · `docs/pages/*.md` · `docs/MODE-OPERATOIRE.html` · `docs/SPEC.html` · `docs/CLAUDE_PROJECT.md` · `docs/ROADMAP.md` · `docs/meta.json` · `specs/Sprints/ANALYSE-SKILLS-ECOSYSTEM.md` (une ligne sous E-18) · `07-DECISIONS-SDLC.md` · `CHANGELOG.md`.
+
+**Déclencheur de réouverture :** un skill du modèle qu'un projet doit modifier (il redevient template) ; un skill autonome qui lit un fichier SDLC (il entre dans `modele/skills/`) ; le déclencheur de E-19.

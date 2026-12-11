@@ -127,15 +127,16 @@ fi
 # ── 5. Templates SDLC source ──────────────────────────────────────
 echo ""
 echo "TEMPLATES SOURCE  ($SDLC_SRC)"
+# Chemins relatifs au toolkit (M-ARCH-12) : modele/templates/ (templates) · modele/skills/ (skills copiés tels quels).
 for f in \
-  01-Claude-md-TEMPLATE.md \
-  02-STANDARDS-TEMPLATE.md \
-  03-wrap-up-SKILL-TEMPLATE.md \
-  04-sprint-PDR-TEMPLATE.md \
-  04b-sdlc-sync-SKILL-TEMPLATE.md \
-  09-retrospective-SKILL-TEMPLATE.md \
-  11-help-SKILL-TEMPLATE.md \
-  13-reprise-SKILL-TEMPLATE.md; do
+  modele/templates/01-Claude-md-TEMPLATE.md \
+  modele/templates/02-STANDARDS-TEMPLATE.md \
+  modele/templates/03-wrap-up-SKILL-TEMPLATE.md \
+  modele/templates/04-sprint-PDR-TEMPLATE.md \
+  modele/skills/sdlc-sync/SKILL.md \
+  modele/skills/retrospective/SKILL.md \
+  modele/skills/help/SKILL.md \
+  modele/templates/13-reprise-SKILL-TEMPLATE.md; do
   if [ -f "$SDLC_SRC/$f" ]; then
     VER=$(grep -oP 'SDLC v[0-9]+\.[0-9]+' "$SDLC_SRC/$f" 2>/dev/null | head -1 || echo "?")
     echo "  ✅ $f  ($VER)"

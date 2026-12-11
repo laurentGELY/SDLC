@@ -8,7 +8,7 @@ C'est la forme la plus forte de `INV-2` : une règle si bien fermée qu'elle ne 
 
 ## PreToolUse — le hook Bash
 
-`08-hooks-TEMPLATE.md §1` fournit un hook `pre-tool-bash.sh` qui intercepte chaque commande bash avant exécution. Il active des sections pertinentes selon le projet : détection de commandes dangereuses, patterns interdits (ex : `pip install` hors environnement virtuel), écriture directe dans un fichier protégé.
+`modele/templates/08-hooks-TEMPLATE.md §1` fournit un hook `pre-tool-bash.sh` qui intercepte chaque commande bash avant exécution. Il active des sections pertinentes selon le projet : détection de commandes dangereuses, patterns interdits (ex : `pip install` hors environnement virtuel), écriture directe dans un fichier protégé.
 
 ```
 commande bash proposée

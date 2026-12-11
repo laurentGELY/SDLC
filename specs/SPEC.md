@@ -18,7 +18,7 @@ et une boucle de rétroaction terrain → règle permanente.
 
 **Découpage à deux surfaces** (M-SCOPE-04, Sprint SDLC-12) :
 - **Claude.ai (amont, optionnel)** — idéation, PRD, décisions d'architecture,
-  instruit par `10-AMONT-TEMPLATE.md`. Ne vérifie rien contre du code réel —
+  instruit par `modele/templates/10-AMONT-TEMPLATE.md`. Ne vérifie rien contre du code réel —
   ne peut pas, n'a pas accès au repo.
 - **Claude Code (aval, gouverné)** — à partir du Sprint 0, seul endroit où
   une hypothèse peut être confrontée au code réel (`HALT-ARCH`,
@@ -31,16 +31,16 @@ et une boucle de rétroaction terrain → règle permanente.
 Flux complet, du bootstrap à l'évolution du modèle :
 
 ```
-[Optionnel] Project Claude.ai amont (10-AMONT-TEMPLATE.md)
+[Optionnel] Project Claude.ai amont (modele/templates/10-AMONT-TEMPLATE.md)
         ↓ alimente specs/SPEC.md + premier PDR
 Sprint 0 — bootstrap (sdlc-init.sh + 06-PDR-bootstrap.md)
         ↓
-CLAUDE.md gouverne chaque session (01-Claude-md-TEMPLATE.md §Démarrage)
+CLAUDE.md gouverne chaque session (modele/templates/01-Claude-md-TEMPLATE.md §Démarrage)
         ↓
 Boucle de sprint : Analyse → Demande d'aval (verdict PASS/CONCERNS/FAIL)
                     → Code → Test → /wrap-up
         ↓
-/wrap-up (03-wrap-up-SKILL-TEMPLATE.md) :
+/wrap-up (modele/templates/03-wrap-up-SKILL-TEMPLATE.md) :
   Étape 0 — bilan (0a mémoire sprint → 0c ancrage git → 0d bilan structuré
             → 0e revue objectif → 0f Adversarial Review si Taille M/L)
         ↓
@@ -50,19 +50,19 @@ Boucle de sprint : Analyse → Demande d'aval (verdict PASS/CONCERNS/FAIL)
         ↓
   Étape 4 — commit → Étape 5 — amorce session suivante → Étape 6 — sync Claude.ai
         ↓ toutes les ~5 sprints ou incident
-/retrospective (09-retrospective-SKILL-TEMPLATE.md) :
+/retrospective (modele/skills/retrospective/SKILL.md) :
   Étape 1 — chargement contexte → Étape 2 — analyse patterns internes
         ↓
   Étape 2b — Significant Discovery Alert → Étape 3/4 — actions internes
              + remontées modèle SDLC → Étape 5 — index structuré des patterns
         ↓ quand le modèle SDLC évolue
-/sdlc-sync (04b-sdlc-sync-SKILL-TEMPLATE.md) :
+/sdlc-sync (modele/skills/sdlc-sync/SKILL.md) :
   delta version → application sélective → entrée D-SYNC-XX
 ```
 
-Vérifié contre l'état réel de `01-Claude-md-TEMPLATE.md §Démarrage`,
-`03-wrap-up-SKILL-TEMPLATE.md` (étapes 0a-0f, 1-6 confirmées présentes) et
-`09-retrospective-SKILL-TEMPLATE.md` (étapes 1-6, dont 2b confirmée
+Vérifié contre l'état réel de `modele/templates/01-Claude-md-TEMPLATE.md §Démarrage`,
+`modele/templates/03-wrap-up-SKILL-TEMPLATE.md` (étapes 0a-0f, 1-6 confirmées présentes) et
+`modele/skills/retrospective/SKILL.md` (étapes 1-6, dont 2b confirmée
 présente) au moment de la rédaction (Sprint SDLC-13, 18/06/2026).
 
 ---
@@ -70,7 +70,8 @@ présente) au moment de la rédaction (Sprint SDLC-13, 18/06/2026).
 ## §Modules
 
 Construit depuis `ls *.md` réel à la racine du repo toolkit
-(Sprint SDLC-13, 18/06/2026) — aucune divergence trouvée avec le squelette
+(Sprint SDLC-13, 18/06/2026 ; depuis SDLC-37, templates dans `modele/templates/` et skills
+copiés tels quels dans `modele/skills/<nom>/SKILL.md` — `M-ARCH-12`) — aucune divergence trouvée avec le squelette
 prévu au PDR de ce sprint.
 
 Table canonique (fusion sprint courant — remplace l'ex-doublon
@@ -80,20 +81,20 @@ consommateurs) se lit et se met à jour uniquement ici.
 
 | Module | Rôle | Destination dans le projet cible | Dépend de | Utilisé par |
 |--------|------|-----------------------------------|-----------|-------------|
-| `01-Claude-md-TEMPLATE.md` | Règles permanentes d'exécution | `CLAUDE.md` (racine) | `02-STANDARDS-TEMPLATE.md` (DoD référencée) | Chaque session Claude Code |
-| `02-STANDARDS-TEMPLATE.md` | DoD, types de sprint, niveaux de test | `STANDARDS.md` (racine) | — | `03-wrap-up`, `04-sprint-PDR-TEMPLATE.md` |
-| `03-wrap-up-SKILL-TEMPLATE.md` | Clôture de sprint | `.claude/skills/wrap-up/SKILL.md` | `02` (DoD), `09` (index patterns) | Fin de chaque sprint |
-| `04-sprint-PDR-TEMPLATE.md` | Spec de sprint — copier tel quel | `specs/sprint-template.md` | `10` (optionnel, si amont utilisé) | Chaque sprint, copié tel quel |
-| `04b-sdlc-sync-SKILL-TEMPLATE.md` | Alignement version | `.claude/skills/sdlc-sync/SKILL.md` | Tableau de compatibilité `07-DECISIONS-SDLC.md` | Évolution du modèle |
-| `05-ROADMAP-TEMPLATE.md` | Backlog Now/Next/Later | `docs/ROADMAP.md` | — | `/retrospective`, `/wrap-up` |
+| `modele/templates/01-Claude-md-TEMPLATE.md` | Règles permanentes d'exécution | `CLAUDE.md` (racine) | `modele/templates/02-STANDARDS-TEMPLATE.md` (DoD référencée) | Chaque session Claude Code |
+| `modele/templates/02-STANDARDS-TEMPLATE.md` | DoD, types de sprint, niveaux de test | `STANDARDS.md` (racine) | — | `03-wrap-up`, `modele/templates/04-sprint-PDR-TEMPLATE.md` |
+| `modele/templates/03-wrap-up-SKILL-TEMPLATE.md` | Clôture de sprint | `.claude/skills/wrap-up/SKILL.md` | `02` (DoD), `09` (index patterns) | Fin de chaque sprint |
+| `modele/templates/04-sprint-PDR-TEMPLATE.md` | Spec de sprint — copier tel quel | `specs/sprint-template.md` | `10` (optionnel, si amont utilisé) | Chaque sprint, copié tel quel |
+| `modele/skills/sdlc-sync/SKILL.md` | Alignement version | `.claude/skills/sdlc-sync/SKILL.md` | Tableau de compatibilité `07-DECISIONS-SDLC.md` | Évolution du modèle |
+| `modele/templates/05-ROADMAP-TEMPLATE.md` | Backlog Now/Next/Later | `docs/ROADMAP.md` | — | `/retrospective`, `/wrap-up` |
 | `06-PDR-bootstrap.md` | Guide Sprint 0 | *(guide d'exécution, pas copié)* | `10` (référencé si phase amont) | Bootstrap initial uniquement |
 | `07-DECISIONS-SDLC.md` | Registre décisions sur le modèle | *(propre à ce projet)* | — | *(propre au projet toolkit, jamais copié)* |
-| `08-hooks-TEMPLATE.md` | Hooks bash PreToolUse | `.claude/hooks/` | — | Chaque commande bash en session |
-| `09-retrospective-SKILL-TEMPLATE.md` | Analyse patterns | `.claude/skills/retrospective/SKILL.md` | `docs/LESSONS_LEARNED.md` et `docs/REMONTEE_SDLC.md` (file des remontées, M-PROC-61) du projet cible | Toutes les ~5 sprints |
-| `10-AMONT-TEMPLATE.md` | Phase amont Claude.ai | Project Knowledge Claude.ai dédié (hors repo cible) | — | Project Claude.ai dédié, optionnel |
-| `11-help-SKILL-TEMPLATE.md` | Recap lecture seule | `.claude/skills/help/SKILL.md` | `.claude/sprint-memory.md`, `docs/ROADMAP.md`, `CLAUDE.md` | À la demande |
+| `modele/templates/08-hooks-TEMPLATE.md` | Hooks bash PreToolUse | `.claude/hooks/` | — | Chaque commande bash en session |
+| `modele/skills/retrospective/SKILL.md` | Analyse patterns | `.claude/skills/retrospective/SKILL.md` | `docs/LESSONS_LEARNED.md` et `docs/REMONTEE_SDLC.md` (file des remontées, M-PROC-61) du projet cible | Toutes les ~5 sprints |
+| `modele/templates/10-AMONT-TEMPLATE.md` | Phase amont Claude.ai | Project Knowledge Claude.ai dédié (hors repo cible) | — | Project Claude.ai dédié, optionnel |
+| `modele/skills/help/SKILL.md` | Recap lecture seule | `.claude/skills/help/SKILL.md` | `.claude/sprint-memory.md`, `docs/ROADMAP.md`, `CLAUDE.md` | À la demande |
 | `12-audit-externe-TEMPLATE.md` | Gabarit audit externe (framework tiers vs SDLC) | *(guide toolkit, pas copié)* | — | Comparaison SDLC vs framework tiers, ponctuel |
-| `13-reprise-SKILL-TEMPLATE.md` | Reprise des sprints ouverts — futur multi-sprints dans `.claude/reprise.md` (non versionné), marqueur `Statut` des specs (M-PROC-55) | `.claude/skills/reprise/SKILL.md` | `.claude/reprise.md`, `specs/Sprints/sprint-*.md` (ligne 1), `docs/ROADMAP.md`, `.claude/sprint-memory.md` de chaque worktree | Ouverture de session sans sprint désigné, `/reprise`, `/reprise init` |
+| `modele/templates/13-reprise-SKILL-TEMPLATE.md` | Reprise des sprints ouverts — futur multi-sprints dans `.claude/reprise.md` (non versionné), marqueur `Statut` des specs (M-PROC-55) | `.claude/skills/reprise/SKILL.md` | `.claude/reprise.md`, `specs/Sprints/sprint-*.md` (ligne 1), `docs/ROADMAP.md`, `.claude/sprint-memory.md` de chaque worktree | Ouverture de session sans sprint désigné, `/reprise`, `/reprise init` |
 | `00-CONTEXT.md` | Contexte Claude.ai — invariants + index des modules | *(jamais copié — propre à ce projet)* | — | Toute évolution du modèle (lu en premier) |
 | `README.md` | Pitch + démarrage rapide | — | — | Première lecture humaine du toolkit |
 | `CHANGELOG.md` | Historique des sprints du toolkit lui-même | — | — | `/wrap-up` (propre au toolkit) |

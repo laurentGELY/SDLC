@@ -13,6 +13,9 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # Source de vérité : README.md (déjà contrôlé ↔ CHANGELOG.md par sdlc-validate.sh C1)
 SDLC_VERSION="$(grep -m1 -oE 'Version courante : [^ *]+' "${SCRIPT_DIR}/README.md" | sed 's/Version courante : //')"
+# Sources du modèle (M-ARCH-12) : templates à adapter, skills copiés tels quels
+TPL_DIR="${SCRIPT_DIR}/modele/templates"
+SKL_DIR="${SCRIPT_DIR}/modele/skills"
 DATE_TODAY=$(date +%d/%m/%Y)
 DATE_ISO=$(date +%Y-%m-%d)
 
@@ -92,23 +95,23 @@ deploy_copy() {
   echo "  ✅ ${dst}"
 }
 
-# ─── HELPER : extraire un hook de 08-hooks-TEMPLATE.md ───────────────────────
+# ─── HELPER : extraire un hook de modele/templates/08-hooks-TEMPLATE.md ───────────────────────
 # Source unique des hooks livrés (ELAG-1b, M-ARCH-10) : le bloc bash compris entre
 # <!-- hook:<nom>:début --> et <!-- hook:<nom>:fin -->. Plus de copie inline à resynchroniser.
 
 extract_hook() {
   local name="$1"
   local dst="$2"
-  local src="${SCRIPT_DIR}/08-hooks-TEMPLATE.md"
+  local src="${TPL_DIR}/08-hooks-TEMPLATE.md"
   if ! grep -qF "<!-- hook:${name}:début -->" "${src}" || ! grep -qF "<!-- hook:${name}:fin -->" "${src}"; then
-    echo "  ❌ Marqueurs hook:${name} absents de 08-hooks-TEMPLATE.md — bootstrap interrompu" >&2
+    echo "  ❌ Marqueurs hook:${name} absents de modele/templates/08-hooks-TEMPLATE.md — bootstrap interrompu" >&2
     exit 1
   fi
   awk -v b="<!-- hook:${name}:début -->" -v e="<!-- hook:${name}:fin -->" \
     '$0 == b { f = 1; next } $0 == e { f = 0 } f && !/^```/' "${src}" \
     | sed -e "s#\[Nom du projet\]#${PROJECT_NAME}#g" -e "s#\[AAAA-MM-JJ\]#${DATE_ISO}#g" > "${dst}"
   chmod +x "${dst}"
-  echo "  ✅ ${dst} (extrait de 08-hooks-TEMPLATE.md)"
+  echo "  ✅ ${dst} (extrait de modele/templates/08-hooks-TEMPLATE.md)"
 }
 
 # ─── ÉTAPE 1 : STRUCTURE DES DOSSIERS ────────────────────────────────────────
@@ -130,8 +133,8 @@ echo ""
 # ─── ÉTAPE 2 : FICHIERS RACINE ───────────────────────────────────────────────
 
 echo "📄 Fichiers racine..."
-deploy_template "${SCRIPT_DIR}/01-Claude-md-TEMPLATE.md"  "${TARGET_DIR}/CLAUDE.md"
-deploy_template "${SCRIPT_DIR}/02-STANDARDS-TEMPLATE.md"  "${TARGET_DIR}/STANDARDS.md"
+deploy_template "${TPL_DIR}/01-Claude-md-TEMPLATE.md"  "${TARGET_DIR}/CLAUDE.md"
+deploy_template "${TPL_DIR}/02-STANDARDS-TEMPLATE.md"  "${TARGET_DIR}/STANDARDS.md"
 
 # CHANGELOG from scratch
 cat > "${TARGET_DIR}/CHANGELOG.md" << CHANGELOG
@@ -172,7 +175,7 @@ echo ""
 echo "📄 Dossier docs/..."
 
 # ROADMAP depuis template
-deploy_template "${SCRIPT_DIR}/05-ROADMAP-TEMPLATE.md" "${TARGET_DIR}/docs/ROADMAP.md"
+deploy_template "${TPL_DIR}/05-ROADMAP-TEMPLATE.md" "${TARGET_DIR}/docs/ROADMAP.md"
 
 # DECISIONS from scratch
 cat > "${TARGET_DIR}/docs/DECISIONS.md" << DECISIONS
@@ -296,7 +299,7 @@ echo ""
 # ─── ÉTAPE 4 : DOSSIER specs/ ────────────────────────────────────────────────
 
 echo "📄 Dossier specs/..."
-deploy_copy "${SCRIPT_DIR}/04-sprint-PDR-TEMPLATE.md" "${TARGET_DIR}/specs/sprint-template.md"
+deploy_copy "${TPL_DIR}/04-sprint-PDR-TEMPLATE.md" "${TARGET_DIR}/specs/sprint-template.md"
 
 # SPEC.md from scratch — structure vide, Claude Code la remplit
 cat > "${TARGET_DIR}/specs/SPEC.md" << SPEC
@@ -344,17 +347,17 @@ echo ""
 # ─── ÉTAPE 5 : SKILLS ────────────────────────────────────────────────────────
 
 echo "📄 Skills Claude Code..."
-deploy_named "${SCRIPT_DIR}/03-wrap-up-SKILL-TEMPLATE.md" \
+deploy_named "${TPL_DIR}/03-wrap-up-SKILL-TEMPLATE.md" \
   "${TARGET_DIR}/.claude/skills/wrap-up/SKILL.md"
-deploy_copy "${SCRIPT_DIR}/09-retrospective-SKILL-TEMPLATE.md" \
+deploy_copy "${SKL_DIR}/retrospective/SKILL.md" \
   "${TARGET_DIR}/.claude/skills/retrospective/SKILL.md"
-deploy_copy "${SCRIPT_DIR}/04b-sdlc-sync-SKILL-TEMPLATE.md" \
+deploy_copy "${SKL_DIR}/sdlc-sync/SKILL.md" \
   "${TARGET_DIR}/.claude/skills/sdlc-sync/SKILL.md"
 # /reprise — futur des sprints ouverts dans .claude/reprise.md (M-PROC-55)
-deploy_copy "${SCRIPT_DIR}/13-reprise-SKILL-TEMPLATE.md" \
+deploy_copy "${TPL_DIR}/13-reprise-SKILL-TEMPLATE.md" \
   "${TARGET_DIR}/.claude/skills/reprise/SKILL.md"
 # /help — récapitulatif lecture seule (M-PROC-26), promis par 06 Groupe 3, jamais déployé avant M-ARCH-11
-deploy_copy "${SCRIPT_DIR}/11-help-SKILL-TEMPLATE.md" \
+deploy_copy "${SKL_DIR}/help/SKILL.md" \
   "${TARGET_DIR}/.claude/skills/help/SKILL.md"
 
 # Diagnostic skill — squelette, Claude Code le complète
@@ -395,7 +398,7 @@ echo "📄 Hooks Claude Code..."
 
 # Extraire le script bash du template (section §1)
 # On copie le template hooks complet pour que Claude Code décide des sections
-deploy_copy "${SCRIPT_DIR}/08-hooks-TEMPLATE.md" \
+deploy_copy "${TPL_DIR}/08-hooks-TEMPLATE.md" \
   "${TARGET_DIR}/.claude/hooks/hooks-reference.md"
 
 # Hooks actifs : blocages universels (pre-tool-bash) et checkpoint de compaction (pre-compact)
