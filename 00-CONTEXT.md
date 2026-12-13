@@ -1,4 +1,4 @@
-# Modèle de gouvernance SDLC — Claude Code · v2.1
+# Modèle de gouvernance SDLC — Claude Code · v2.2
 <!-- Contexte Claude.ai · Premier fichier lu · Ne pas copier dans les projets cibles -->
 <!-- Mis à jour à chaque évolution structurelle du modèle -->
 
@@ -29,7 +29,7 @@ numérique du repo) :
 - Skills du modèle, copiés tels quels (`modele/skills/`) : `modele/skills/help/SKILL.md` →
   `modele/skills/retrospective/SKILL.md` → `modele/skills/sdlc-sync/SKILL.md`.
 
-Trois familles et règle de classement : `README.md` §Trois familles · `M-ARCH-12`.
+Trois familles et règle de classement : `README.md` §Deux dépôts · `M-ARCH-12`.
 
 **Fichiers humains (local uniquement, non synchronisés dans Claude.ai) :**
 
@@ -120,7 +120,7 @@ Avant tout commit sur ce projet :
 - [ ] Version incrémentée dans l'en-tête du fichier modifié
 - [ ] Entrée `M-XXXX-NN` ajoutée dans `07-DECISIONS-SDLC.md`
 - [ ] Décision ajoutée au tableau de compatibilité (universelle / conditionnelle)
-- [ ] `§Historique des versions` dans `README.md` mis à jour
+- [ ] Ligne `Version courante` de `README.md` mise à jour ; l'historique vit dans `CHANGELOG.md` et `docs/pages/versions.md` (`M-PROC-63`)
 - [ ] `specs/SPEC.md §Modules` mis à jour si la carte des fichiers a changé
 - [ ] `bash sdlc-validate.sh` → tous ✅ (`M-PROC-40`, C9 : `M-PROC-45`, C10 : `M-PROC-46`, C11 : `M-PROC-49`) — contrôles
       structurels du modèle (version, en-têtes, placeholders, parité

@@ -44,7 +44,7 @@ Avant de modifier un fichier du toolkit, la checklist d'évolution impose :
 - [ ] la version est incrémentée dans l'en-tête du fichier modifié ;
 - [ ] une entrée `M-XXXX-NN` est ajoutée ;
 - [ ] la décision est ajoutée au tableau de compatibilité (universelle / conditionnelle) ;
-- [ ] `§Historique des versions` du README est à jour ;
+- [ ] `CHANGELOG.md` et `docs/pages/versions.md` sont à jour (le README ne porte plus d'historique, `M-PROC-63`) ;
 - [ ] `specs/SPEC.md §Modules` est à jour si la carte a changé.
 
 ## Pourquoi tracer les décisions sur le modèle

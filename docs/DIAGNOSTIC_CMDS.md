@@ -309,3 +309,14 @@ Commande : `ls [0-9][0-9]*.md | wc -l` (et `ls [0-9]*-SKILL-TEMPLATE.md | wc -l`
 Résultat observé : C2 et C10 restaient verts sur 4 fichiers ; le test des skills passait avec « 0 attendus »
 Conclusion : afficher le nombre d'éléments vérifiés et échouer sur une énumération vide (garde `model_guard`)
 
+## Symptôme : réécrire un document casse-t-il des renvois vers ses anciens titres ?
+Date : 13/12/2026 (Sprint SDLC-41)
+Commande : `grep -rnoE 'README(\.md)?(`|</code>)? ?§[^·.,;)|]{1,40}' --exclude-dir=.git . | grep -vE '^\./(CHANGELOG|07-|specs/Sprints|docs/AUDIT|docs/LESSONS)'` à comparer à `grep '^## ' README.md`
+Résultat observé : `00-CONTEXT.md:32` renvoyait à « §Trois familles », supprimé ; aucun critère ni contrôle ne le voyait
+Conclusion : lancer cette recherche avant de supprimer un titre ; journaux et registres historiques exclus
+
+## Symptôme : un schéma ASCII du site s'affiche en plusieurs couleurs
+Date : 13/12/2026 (Sprint SDLC-41)
+Commande : `grep -n 'highlightElement' docs/index.html`, puis capture de la page
+Résultat observé : highlight.js devine la langue d'un bloc sans langue ; une apostrophe colore tout ce qui suit comme une chaîne
+Conclusion : déclarer le bloc en `text`

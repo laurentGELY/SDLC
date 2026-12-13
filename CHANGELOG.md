@@ -2,6 +2,17 @@
 
 ---
 
+## [v2.0+SDLC-41] — 2026-12-13 · Sprint Doc M · README : la méthode à deux surfaces, les dérives corrigées, deux dépôts
+- **`README.md`** réécrit : la méthode (diagramme de séquence Claude.ai / vous / Claude Code / dépôt git), dix dérives et leurs parades, trois boucles, frontière avec le dépôt `skills`, essai, origines et limites ; §Historique des versions retiré (`M-PROC-63`)
+- **`docs/pages/concepts.md`** (nouveau, « Les dix mécanismes ») · **`docs/pages/intro.md`** et **`docs/pages/deux-surfaces.md`** réécrits · **`docs/nav.json`** : entrée `concepts`, titre de `deux-surfaces` · **`docs/pages/modules.md`**, **`flux.md`**, **`decisions.md`** : anciens noms de skills et renvoi à l'historique corrigés
+- **`07-DECISIONS-SDLC.md`** : `M-PROC-63` (une source pour l'historique) ; mises à jour sous `M-SCOPE-04` (les deux surfaces valent à chaque sprint) et `M-ARCH-12` (patterns ici, méthodes dans `skills`)
+- **`00-CONTEXT.md` v2.2** : checklist §4, renvoi vers `README.md` §Deux dépôts · **`specs/SPEC.md`** §Vue d'ensemble · **`docs/MODE-OPERATOIRE.html`** étape 5
+- **`docs/ROADMAP.md`** : Fix `sdlc-delta.sh` (chemin en dur) en §Next, étude du gabarit d'instructions Claude.ai de pilotage en §Later
+- **Versions** : `docs/meta.json`, `docs/pages/versions.md`, marqueurs de `docs/SPEC.html` et `docs/MODE-OPERATOIRE.html`
+- **Tests** : `bash sdlc-validate.sh` 12/12 · `bash tests/sdlc-validate-test.sh` 39/39 · `bash tests/sdlc-init-test.sh` 80/80 · critères vérifiables par commande du PDR : verts · rendu du diagramme sur GitHub : à voir après le push
+- **Corrections ajustées vs spec** — `00-CONTEXT.md` §1 renvoyait à « `README.md` §Trois familles », titre supprimé par la réécriture : renvoi remplacé par « §Deux dépôts » (non prévu au PDR, validé avec l'aval). Revue adversariale : `README.md` précise que `/wrap-up` et `/reprise` sont encore des gabarits, rétablit le cas « aucun fichier → `sdlc-init.sh` » et corrige la plage de numéros (aussi dans `docs/pages/concepts.md`) ; schémas de `intro.md` et `deux-surfaces.md` déclarés `text` (colorés à tort comme du code).
+  - Fichiers à relire dans Claude.ai : `00-CONTEXT.md`
+
 ## [v2.0+SDLC-37] — 2026-12-11 · Sprint Doc M · Trois familles : `modele/templates/`, `modele/skills/`, skills autonomes ; README méta-projet
 - **Déplacements (`git mv`, contenu inchangé sauf chemins cités et version de `03`, `04b`, `09`)** : 8 templates vers `modele/templates/` (`01`, `02`, `03`, `04`, `05`, `08`, `10`, `13`, numéros conservés) ; `04b`, `09`, `11` vers `modele/skills/{sdlc-sync,retrospective,help}/SKILL.md` ; racine : `00`, `06`, `07`, `12` — `M-ARCH-12`
 - **`sdlc-init.sh`**, **`sdlc-delta.sh`** : sources lues dans `modele/` ; destinations dans le projet cible inchangées (bootstrap avant/après : `diff -r` vide)

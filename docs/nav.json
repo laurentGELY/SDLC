@@ -21,7 +21,8 @@
       "num": "02",
       "level": 2,
       "items": [
-        { "id": "deux-surfaces", "title": "Amont / aval : deux surfaces" },
+        { "id": "deux-surfaces", "title": "Deux surfaces : piloter / exécuter" },
+        { "id": "concepts", "title": "Les dix mécanismes" },
         { "id": "boucle", "title": "La boucle de rétroaction" },
         { "id": "cycle-sprint", "title": "Le cycle de sprint" },
         { "id": "contexte", "title": "Contexte chirurgical & tokens" }

@@ -99,3 +99,6 @@ Delta vérifié : aucun nouveau fichier de gouvernance (la spec SDLC-36 suit la 
 ## Dernière vérification : 11/12/2026 · Sprint SDLC-37 wrap-up
 Delta vérifié : 11 fichiers synchronisés ou exclus **déplacés** (`M-ARCH-12`) — tables ci-dessus mises à jour (`modele/templates/…`, `modele/skills/<nom>/SKILL.md`). Action humaine : filtre GitHub du projet Claude.ai → ajouter `/modele/`, retirer les anciens chemins racine ; puis "Sync now" (`00-CONTEXT.md`, `07-DECISIONS-SDLC.md`, `CHANGELOG.md`, `docs/CLAUDE_PROJECT.md` modifiés).
 
+
+## Dernière vérification : 13/12/2026 · Sprint SDLC-41 wrap-up
+Delta vérifié : aucun nouveau fichier à synchroniser (`docs/pages/concepts.md` suit la règle des pages du site, la spec SDLC-41 celle des specs). Fichiers déjà synchronisés modifiés ce sprint (`00-CONTEXT.md`, `07-DECISIONS-SDLC.md`, `CHANGELOG.md`) : "Sync now" après le push.

@@ -62,11 +62,11 @@ Certains fichiers en référencent d'autres. Les connaître évite de casser une
 | Module | Dépend de | Utilisé par |
 |--------|-----------|-------------|
 | `01-Claude-md` | `02-STANDARDS` (DoD) | Chaque session |
-| `03-wrap-up` | `02` (DoD), `09` (index patterns) | Fin de chaque sprint |
+| `03-wrap-up` | `02` (DoD), `retrospective` (index patterns) | Fin de chaque sprint |
 | `04-sprint-PDR` | `10` (si amont utilisé) | Chaque sprint |
-| `04b-sdlc-sync` | Tableau de compatibilité `07` | Évolution du modèle |
-| `09-retrospective` | `LESSONS_LEARNED.md` du projet | ~5 sprints |
-| `11-help` | `sprint-memory`, `ROADMAP`, `CLAUDE.md` | À la demande |
+| `modele/skills/sdlc-sync` | Tableau de compatibilité `07` | Évolution du modèle |
+| `modele/skills/retrospective` | `LESSONS_LEARNED.md` du projet | ~5 sprints |
+| `modele/skills/help` | `sprint-memory`, `ROADMAP`, `CLAUDE.md` | À la demande |
 
 ## Les modules partagés
 

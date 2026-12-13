@@ -1,43 +1,60 @@
 # SDLC Toolkit
 
-Un **harnais de gouvernance** reproductible pour les agents — concrètement, pour les projets pilotés par **Claude Code**.
+**On pilote dans Claude.ai, on exécute et on prouve dans Claude Code, et chaque incident peut devenir une règle.**
 
-Là où un SDLC classique décrit les *phases* d'un projet logiciel, ce modèle gouverne autre chose : **la façon dont un agent exécute le travail**. C'est de l'*agentic SDLC* — de l'ingénierie de harnais (*harness engineering*) : le cadre de règles, de garde-fous et de mémoire qu'on met autour du modèle pour le rendre fiable, reproductible et perfectible.
-
-Bootstrapper un nouveau projet, aligner un projet existant, faire évoluer le modèle — avec des règles d'exécution permanentes, des skills de clôture et une boucle de rétroaction qui transforme chaque incident terrain en règle durable.
-
-> **Version courante : v2.0+SDLC-32** · Un harnais de templates numérotés `01` → `12`, dont la plupart sont copiés dans un projet cible pour lui donner un cadre d'exécution complet.
-
-Les [quatre invariants](#invariants) qui fondent le modèle sont, au fond, quatre principes de conception de harnais : boucle de contrôle vérifiable (INV-1), zéro état implicite (INV-2), budget de contexte (INV-3), et un harnais qui apprend (INV-4).
+Pour mener des projets avec Claude Code sur la durée (plusieurs sprints, plusieurs projets) avec des preuves plutôt que des promesses. Markdown et bash, sans autre dépendance.
 
 ---
 
-## Le problème
+## La méthode
 
-Piloter un projet avec un agent comme Claude Code, c'est vite se heurter à trois dérives :
+```text
+  Claude.ai — piloter                      Claude Code — exécuter et prouver
+ ┌──────────────────────────┐               ┌────────────────────────────────┐
+ │ cadrage · roadmap        │               │ spec et plan re-mesurés        │
+ │ état du projet           │  PDR validé   │ sur le code                    │
+ │         ↓                │  par vous     │ analyse · aval · code · test   │
+ │ PDR du sprint            │ ────────────▶ │ /wrap-up · commit              │
+ │                          │ ◀──────────── │                                │
+ └──────────────────────────┘ fichiers du   └────────────────────────────────┘
+                              dépôt resynchronisés
+```
 
-- **L'implicite** — l'agent applique des comportements non écrits ; personne ne sait pourquoi une session diffère de la précédente.
-- **Le contexte qui déborde** — charger « tout le repo pour être sûr » sature la fenêtre et dégrade la qualité.
-- **L'oubli** — un incident résolu aujourd'hui se reproduit dans trois sprints, faute de trace exploitable.
+Claude.ai ne voit pas le code : le PDR qu'il aide à rédiger reste une hypothèse. Claude Code est le seul à toucher le code : il re-mesure le PDR, s'arrête si le code le contredit, et ne déclare rien fait sans preuve. Vous décidez aux charnières. Voir [Deux surfaces](#deux-surfaces).
 
-Le SDLC Toolkit répond à ces trois dérives par un cadre : des fichiers permanents que l'agent lit à chaque session, des points d'arrêt explicites, et un circuit qui remonte toute observation vers une règle.
+## Ce que le harnais corrige
 
-## Ce que ça donne concrètement
+| # | Dérive | Parade |
+|---|---|---|
+| 1 | « C'est fait », sur une impression | aval explicite avant le code ; un test est une commande dont la sortie a été vue |
+| 2 | L'agent continue quand il devrait s'arrêter | cinq `HALT` nommés ; des hooks bloquent les commandes dangereuses |
+| 3 | Un plan vague | un PDR écrit avant le code, à critères vérifiables par commande |
+| 4 | « Fait à 90 % » | une clôture qui confronte la spec au diff ; aucune dette sans « maison » |
+| 5 | Le fil perdu à la compaction | mémoire à trois horizons ; point de reprise avant chaque compaction |
+| 6 | La même erreur, trois sprints plus tard | trois occurrences en cinq sprints → règle ou hook proposés |
+| 7 | Un `CLAUDE.md` qui enfle | budget à cliquet, qui ne monte que sur décision |
+| 8 | Chaque projet réinvente ses garde-fous | un modèle versionné, aligné sans écraser le réglage local |
+| 9 | Des règles que rien ne vérifie | le modèle testé comme du code |
+| 10 | Une règle contournée sous pression | forme de la règle choisie d'après l'échec visé |
 
-Un projet gouverné par ce toolkit possède :
+Détail et emplacement de chaque parade : [Les dix mécanismes](#concepts).
 
-- Un **`CLAUDE.md`** — les règles permanentes d'exécution (rôle, limites, workflow, points d'arrêt `HALT`).
-- Un skill **`/wrap-up`** — clôture chaque sprint en une séquence stricte : bilan → rétrospective → doc → commit.
-- Un skill **`/retrospective`** — détecte les patterns récurrents et propose de nouveaux hooks ou règles.
-- Un skill **`/sdlc-sync`** — aligne le projet sur une version plus récente du modèle sans écraser le réglage local.
-- Une **boucle de rétroaction terrain** : incident → `LESSONS_LEARNED` → `/retrospective` → hook ou règle permanente.
+## Trois boucles
+
+| Boucle | Rythme | Circuit | Ce qu'elle évite |
+|---|---|---|---|
+| Sprint | quelques heures | PDR → analyse → aval → code → test → `/wrap-up` | un « fait » sans preuve |
+| Projet | tous les ~5 sprints | `/wrap-up` → `LESSONS_LEARNED` → `/retrospective` → règle ou hook | la même erreur deux fois |
+| Modèle | à chaque version | `REMONTEE_SDLC` des projets → décision dans le dépôt SDLC → `/sdlc-sync` | que chaque projet réapprenne seul |
+
+Voir [la boucle de rétroaction](#boucle) et [le cycle de sprint](#cycle-sprint).
+
+## Deux dépôts
+
+Le dépôt SDLC porte les **patterns** : le cycle, ses règles, les gabarits que chaque projet adapte et les skills qui font tourner le cycle en lisant les fichiers du projet. Le dépôt `laurentGELY/skills` porte des **méthodes** : des skills autonomes, comme `/epure`, qui ne lisent aucun fichier du modèle et fonctionnent dans n'importe quel dépôt. La frontière suit le couplage : ce qui change ensemble vit ensemble (`M-ARCH-12`). Voir [le catalogue des templates](#templates).
 
 ## Par où commencer
 
-Ce site suit trois niveaux de lecture. Restez en surface, ou suivez les liens pour aller au fond.
-
-- **Niveau 1 — comprendre.** [Les quatre invariants](#invariants) fondent tout le modèle. [Démarrage rapide](#demarrage) pour l'installer.
-- **Niveau 2 — le fonctionnement.** [Deux surfaces](#deux-surfaces), [la boucle de rétroaction](#boucle), [le cycle de sprint](#cycle-sprint), [le contexte chirurgical](#contexte).
-- **Niveau 3 — la référence.** [Les skills](#skill-wrapup) en détail, le [catalogue des templates](#templates), le [registre des décisions](#decisions).
-
-À la fin, un projet passe de « l'agent fait de son mieux » à « l'agent suit un contrat vérifiable, et le contrat s'améliore à chaque sprint ».
+- **Comprendre** : [Deux surfaces](#deux-surfaces), [Les dix mécanismes](#concepts), [les quatre invariants](#invariants).
+- **Installer** : [Démarrage rapide](#demarrage).
+- **Aller au fond** : [/wrap-up](#skill-wrapup), [/retrospective](#skill-retro), le [registre des décisions](#decisions).

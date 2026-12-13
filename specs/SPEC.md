@@ -5,10 +5,11 @@
 ## §Vue d'ensemble
 
 Le SDLC toolkit est un modèle de gouvernance reproductible pour projets
-pilotés par Claude Code : un ensemble de templates numérotés (`01` à `11`)
-qui, une fois copiés dans un projet cible, lui donnent des règles
-permanentes d'exécution, des skills de clôture/rétrospective/synchronisation,
-et une boucle de rétroaction terrain → règle permanente.
+pilotés par Claude Code : des templates et des skills (`modele/templates/`,
+`modele/skills/`) qui, une fois installés dans un projet cible, lui donnent
+des règles permanentes d'exécution, des skills de clôture, de rétrospective,
+de reprise et de synchronisation, et une boucle de rétroaction terrain → règle
+permanente.
 
 **Quatre invariants** (détail complet : `00-CONTEXT.md §3`) :
 - **INV-1 · Vérification exécutable** — tout test = une commande exacte, jamais une estimation
@@ -16,13 +17,16 @@ et une boucle de rétroaction terrain → règle permanente.
 - **INV-3 · Contexte chirurgical** — Claude Code charge uniquement les fichiers listés dans `§Handoff`, pas le repo entier
 - **INV-4 · Boucle de rétroaction** — toute observation terrain a un chemin vers une règle permanente
 
-**Découpage à deux surfaces** (M-SCOPE-04, Sprint SDLC-12) :
-- **Claude.ai (amont, optionnel)** — idéation, PRD, décisions d'architecture,
-  instruit par `modele/templates/10-AMONT-TEMPLATE.md`. Ne vérifie rien contre du code réel —
-  ne peut pas, n'a pas accès au repo.
-- **Claude Code (aval, gouverné)** — à partir du Sprint 0, seul endroit où
+**Découpage à deux surfaces** (M-SCOPE-04, Sprint SDLC-12, mis à jour SDLC-41) :
+- **Claude.ai (piloter)** — cadrage et architecture avant le Sprint 0
+  (optionnel, `modele/templates/10-AMONT-TEMPLATE.md`), puis PDR de chaque
+  sprint et PDR d'alignement (`M-PROC-25`), à partir des fichiers du dépôt
+  synchronisés (`docs/CLAUDE_PROJECT.md`). Ne vérifie rien contre du code réel —
+  ne peut pas, n'a pas accès au repo : ce qu'il produit est une hypothèse.
+- **Claude Code (exécuter et prouver)** — à partir du Sprint 0, seul endroit où
   une hypothèse peut être confrontée au code réel (`HALT-ARCH`,
-  `§Dépendances vérifiées`).
+  `§Dépendances vérifiées`) ; `/wrap-up` se clôt sur la liste des fichiers à
+  resynchroniser dans Claude.ai.
 
 ---
 

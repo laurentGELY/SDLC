@@ -56,4 +56,4 @@ C'est cette séquence qui garantit qu'une session ne démarre jamais « à froid
 
 ## Vérifié, pas supposé
 
-Ce diagramme n'est pas une intention : il a été confronté à l'état réel des fichiers `01-…§Démarrage`, `03-wrap-up` (étapes 0a-0f, 1-6) et `09-retrospective` (étapes 1-6, dont 2b) au moment de sa rédaction. C'est `INV-1` appliqué à la documentation elle-même — un cas de *dogfooding* assumé (Sprint SDLC-13).
+Ce diagramme n'est pas une intention : il a été confronté à l'état réel des fichiers `01-…§Démarrage`, `03-wrap-up` (étapes 0a-0f, 1-6) et `retrospective` (alors `09` ; étapes 1-6, dont 2b) au moment de sa rédaction. C'est `INV-1` appliqué à la documentation elle-même — un cas de *dogfooding* assumé (Sprint SDLC-13).

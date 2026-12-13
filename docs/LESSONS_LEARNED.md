@@ -63,6 +63,11 @@
 
 ## §Entrées par sprint
 
+### Sprint SDLC-41 — 13/12/2026 — README : la méthode à deux surfaces, les dérives corrigées, deux dépôts
+**Code :** N/A (documentation) — textes du PDR appliqués par script, essayé d'abord sur un clone jetable · 12/12, 39/39, 80/80
+**Processus :** rétro : RAS · les critères du PDR étaient verts alors qu'un renvoi restait cassé (`00-CONTEXT.md` §1 → titre supprimé du README, trouvé par `grep` en 4c) et que trois phrases du README étaient inexactes (revue adversariale)
+**Lien pattern :** confirme `LL-T10` (Blind Hunter : 10 constats, 3 corrigés, 2 en ROADMAP, 5 écartés en couche 2) · confirme `LL-T04` (imprécisions du PDR rattrapées côté Claude Code) — index à mettre à jour à la prochaine `/retrospective`
+
 ### Sprint SDLC-37 — 11/12/2026 — Trois familles : `modele/templates/`, `modele/skills/`, skills autonomes
 **Code :** 11 `git mv` vers `modele/` · `sdlc-validate.sh` énumère racine + `modele/templates/` + `modele/skills/` (`model_files`), compteurs affichés et garde « répertoire vide » · liste des skills attendus lue dans les deux familles · bootstrap avant/après comparé par `diff -r` (vide après les scripts)
 **Processus :** pre-mortem confirmé en 4c avant tout code : C2, C10 et la liste du test seraient restés verts sur 4, 4 et 0 éléments · Blind Hunter délégué : 10 constats réels sur 10, dont un bug pipefail dans la garde ajoutée ce sprint

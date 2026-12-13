@@ -4,6 +4,11 @@
 
 ## §Actif
 
+### [Sprint SDLC-41 — readme-deux-surfaces] · 2026-12-13
+**Commit :** commit unique de wrap-up `docs(readme): SDLC-41 …` sur `main`, parent `e20f218` (non poussé à la clôture)
+**Bloquants en suspens :** aucun. Action humaine après le push : voir le diagramme du README sur GitHub et appliquer les réglages du texte J de la spec (description, site, topics) — échéance dans `.claude/reprise.md`.
+**Fil fonctionnel :** Le README et le site présentent la méthode à deux surfaces (Claude.ai pilote, Claude Code exécute et prouve), les dix mécanismes (`docs/pages/concepts.md`) et la frontière avec le dépôt `skills` ; l'historique ne vit plus que dans `CHANGELOG.md` et `docs/pages/versions.md` (`M-PROC-63`). En §Next : SDLC-38, SDLC-39, SDLC-40, P-15 et le Fix `sdlc-delta.sh` (chemin en dur).
+
 ### [Sprint SDLC-37 — trois-familles] · 2026-12-11
 **Commit :** commit unique de wrap-up `docs(modele): SDLC-37 …` sur `main`, parent `5cbf324` (non poussé à la clôture)
 **Bloquants en suspens :** aucun. Action humaine après fusion : étendre le filtre GitHub du projet Claude.ai « SDLC » à `/modele/` et retirer les anciens chemins racine (sinon le projet perd les 11 fichiers déplacés).
@@ -14,12 +19,12 @@
 **Bloquants en suspens :** aucun.
 **Fil fonctionnel :** Un projet bootstrappé reçoit désormais un skill par template `NN-*-SKILL-TEMPLATE.md`, `/help` compris (promis depuis SDLC-11, jamais livré), et `tests/sdlc-init-test.sh` lit cette liste dans les templates — un template de skill non déployé fait échouer le test (`M-ARCH-11`) ; un projet existant récupère `/help` par `/sdlc-sync` (`04b` v2.4, `sdlc-delta.sh`). Prochain sprint prêt : P-15 (§Next) ; l'échéance Job search du 2026-12-04 reste ouverte dans `.claude/reprise.md`.
 
+## §Archive
+
 ### [Sprint SDLC-35 — hygiene-post-retro] · 2026-11-20
 **Commit :** wrap-up de la branche `sdlc-35` (lot `df4d063`), intégrée à `main` en fast-forward
 **Bloquants en suspens :** aucun.
 **Fil fonctionnel :** Après la `/retrospective` et le prompt-audit du 20/11, C12 exige « Modèle exécutant » dans toute spec ouverte, `sdlc-delta.sh` est réparé et testé, le wrap-up fait relancer chaque total cité, et le `CLAUDE.md` de ce dépôt est aligné sur `01` v2.10 (338 lignes, plus de doublon avec `/reprise`). Prochain sprint prêt : P-15 (wrap-up et rétro en fichiers d'étapes, `03` à 511 lignes) ; échéance du 2026-12-04 dans `.claude/reprise.md` (validation terrain dans Job search).
-
-## §Archive
 
 ### [Sprint SDLC-34 — suite-agregation-remontees] · 2026-11-20
 **Commit :** wrap-up de la branche `sdlc-34` (lots `1af91e1`, `72abdc6`, `999b68d`), intégrée à `main` en fast-forward et poussée

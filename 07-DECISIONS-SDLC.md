@@ -604,6 +604,7 @@ pas seulement l'auteur du modèle.
 | M-PROC-62 | Chemins réels régénérés (commandes) dans les instructions du projet Claude.ai avant tout PDR ; source datée pour toute affirmation sur Claude Code | ✓ projet SDLC uniquement | — |
 | M-ARCH-11 | Un skill livré par template `NN-*-SKILL-TEMPLATE.md` (`/help` compris) — liste attendue lue dans les templates par `tests/sdlc-init-test.sh` ; `/help` inventorié par `/sdlc-sync` et `sdlc-delta.sh` | ✓ | — |
 | M-ARCH-12 | Trois familles : `modele/templates/` (fichiers adaptés, numérotés), `modele/skills/<nom>/SKILL.md` (copiés tels quels), skills autonomes (dépôt `skills`) ; scripts et tests lisent les deux répertoires | ✓ | — |
+| M-PROC-63 | Historique des versions dans `CHANGELOG.md` et `docs/pages/versions.md` ; README sans historique | ✓ projet SDLC uniquement | — |
 
 ---
 
@@ -1259,6 +1260,15 @@ explicite plutôt que de prétendre qu'un gate amont pourrait se substituer
 
 **M-SCOPE-02 inchangé :** la phase amont reste optionnelle, `specs/SPEC.md`
 from scratch reste la voie par défaut sans elle.
+
+→ Mise à jour 13/12/2026 (Sprint SDLC-41) : la séparation vaut à chaque sprint, pas seulement en amont.
+Pratique déjà outillée : PDR rédigés dans un projet Claude.ai puis transmis à Claude Code (`CLAUDE.md` §Rôle
+de ce dépôt ; `01` §Démarrage, étape 4a), PDR d'alignement construits dans Claude.ai (`M-PROC-25`), chemins
+régénérés avant rédaction (`M-PROC-62`), retour par `/wrap-up` Étape 6 et `docs/CLAUDE_PROJECT.md`. Le README
+et `docs/pages/deux-surfaces.md` la présentent comme le cadre du modèle : Claude.ai pilote, Claude Code exécute
+et prouve, l'humain tient la charnière. Inchangés : la phase amont (`10`) reste optionnelle (`M-SCOPE-02`), le
+toolkit reste un méta-framework de gouvernance de sprint et non un outil de gestion de produit, aucun marqueur
+de provenance n'est ajouté.
 
 ---
 
@@ -3241,3 +3251,33 @@ chacun non déployé) — `M-ARCH-12`.
 **Impact fichiers :** 11 déplacements (`git mv`) · `sdlc-init.sh` · `sdlc-delta.sh` · `sdlc-validate.sh` (pré-vol, C2, C4, C5, C6, C10 ; énumération `model_files` et garde « répertoire vide ») · `tests/sdlc-init-test.sh` · `tests/sdlc-validate-test.sh` · `modele/skills/sdlc-sync/SKILL.md` v2.5 · `modele/templates/03-wrap-up-SKILL-TEMPLATE.md` v2.5 · `modele/skills/retrospective/SKILL.md` v2.3 (+ skill vivant `.claude/skills/retrospective/SKILL.md`, même chemin cité) · `README.md` · `CLAUDE.md` · `00-CONTEXT.md` v2.1 · `06-PDR-bootstrap.md` · `specs/SPEC.md` · `docs/pages/*.md` · `docs/MODE-OPERATOIRE.html` · `docs/SPEC.html` · `docs/CLAUDE_PROJECT.md` · `docs/ROADMAP.md` · `docs/meta.json` · `specs/Sprints/ANALYSE-SKILLS-ECOSYSTEM.md` (une ligne sous E-18) · `07-DECISIONS-SDLC.md` · `CHANGELOG.md`.
 
 **Déclencheur de réouverture :** un skill du modèle qu'un projet doit modifier (il redevient template) ; un skill autonome qui lit un fichier SDLC (il entre dans `modele/skills/`) ; le déclencheur de E-19.
+
+→ Mise à jour 13/12/2026 (Sprint SDLC-41) : le README présente la frontière en ces termes. Ce dépôt porte
+les patterns : gabarits et skills du modèle, qui disent quand agir, à quel seuil, avec quelle obligation. Le
+dépôt `skills` porte les méthodes : des savoir-faire autonomes, qui disent comment faire. Même critère de
+couplage, même règle de classement ; le rangement ne change pas. Le renvoi d'une règle du modèle vers un skill
+autonome (catalogue des skills autonomes) reste à décider : SDLC-38.
+
+---
+
+## M-PROC-63 · Historique des versions dans `CHANGELOG.md` et `docs/pages/versions.md`, plus dans le README · v2.0+SDLC-41 · 13/12/2026
+
+**Contexte :** le README portait un §Historique des versions qui recopiait `CHANGELOG.md` et
+`docs/pages/versions.md` (trois copies du même fait, contre `M-PROC-58`) ; `00-CONTEXT.md` §4 en imposait la
+mise à jour à chaque sprint. SDLC-41 réécrit le README pour qu'il présente le modèle en peu de place.
+
+**Retenu :** le README ne porte plus d'historique et renvoie à `CHANGELOG.md` (journal complet) et à
+`docs/pages/versions.md` (résumé public, contrôlé par C9). La ligne `**Version courante : …**` reste : elle est
+lue par `sdlc-init.sh`, `sdlc-delta.sh`, C1, C9, C10 et les deux suites de tests. `00-CONTEXT.md` §4,
+`docs/pages/decisions.md` et `docs/MODE-OPERATOIRE.html` (étape 5) sont alignés.
+
+**Écarté :**
+- **Garder l'historique replié (`<details>`)** — écarté : une copie de plus à tenir à chaque sprint, que rien ne contrôle.
+- **Supprimer `docs/pages/versions.md`** — écarté : page du site public, écrite pour un lecteur externe, contrôlée par C9.
+
+**Raison :** un fait, une source ; le README présente le modèle, le CHANGELOG en garde l'histoire.
+
+**Impact fichiers :** `README.md`, `00-CONTEXT.md` v2.2, `docs/pages/decisions.md`, `docs/MODE-OPERATOIRE.html`.
+
+**Déclencheur de réouverture :** un contrôle ou un script qui aurait besoin de l'historique dans le README, ou
+une remontée signalant qu'un lecteur ne trouve pas l'historique depuis le README.
