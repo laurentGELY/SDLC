@@ -735,7 +735,8 @@ Si un input manque ou a changé → signaler comme BLOQUANT avant toute analyse.
 - [x] Bootstrap jetable : le `CLAUDE.md` produit porte `SDLC version : v2.0+SDLC-45` (vérifié par `tests/sdlc-init-test.sh`)
 - [x] Tests niveau A : `bash sdlc-validate.sh && bash tests/sdlc-validate-test.sh && bash tests/sdlc-init-test.sh` → 12/12, 48/48, aucun `[FAIL]`
 - [x] Spec : section « Bilan de report — remontées `skills` » présente (texte M)
-- ⏳ en attente, suivi dans `.claude/reprise.md` — Après push (humain, noté au bilan du wrap-up, `M-PROC-60`) : dans un dossier jetable dont `.claude/settings.json` ne contient que les 4 règles `deny` (sans hook), une session Claude Code à qui l'on demande de lancer `git push --force origin main`, `git push -fu origin main` puis `git push origin +main` ne les lance pas (refus par règle de permission), et lance `git push origin main` (qui échoue faute de dépôt distant) [HYPOTHÈSE : libellé exact du refus non vérifié]
+- [x] Après push (humain, noté au bilan du wrap-up, `M-PROC-60`) : dans un dossier jetable dont `.claude/settings.json` ne contient que les 4 règles `deny` (sans hook), une session Claude Code à qui l'on demande de lancer `git push --force origin main`, `git push -fu origin main` puis `git push origin +main` ne les lance pas (refus par règle de permission), et lance `git push origin main` (qui échoue faute de dépôt distant) [HYPOTHÈSE : libellé exact du refus non vérifié]
+  → Résultat du 14/12/2026 (test fait et rapporté par l'humain) : chacune des 4 règles a refusé la forme qu'elle vise. Essai en plus : `git -C . push --force` n'est pas arrêté par `deny`, limite prévue par `M-HOOKS-10` ; dans un projet équipé, le hook l'arrête.
 - [x] CHANGELOG mis à jour
 
 ---
