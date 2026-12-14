@@ -260,6 +260,13 @@ check "projet en retard sans /help → « ❌ .claude/skills/help/SKILL.md »" b
 check "projet en retard avec /help → « ✅ .claude/skills/help/SKILL.md »" bash -c "$(declare -f delta); REPO_ROOT='$REPO_ROOT'; delta '$OLD' | grep -qF '✅ .claude/skills/help/SKILL.md'"
 DOC="$TEST_ROOT/delta-doc"; cp -r "$OLD" "$DOC"; mkdir -p "$DOC/doc"; mv "$DOC/docs/REMONTEE_SDLC.md" "$DOC/doc/"
 check "variante doc/REMONTEE_SDLC.md → réglage local, pas ABSENT" bash -c "$(declare -f delta); REPO_ROOT='$REPO_ROOT'; delta '$DOC' | grep -q 'doc/REMONTEE_SDLC.md  (réglage local'"
+# Toolkit hors de son chemin habituel : copie ailleurs (espace dans le chemin) avec une version propre
+MOVED="$TEST_ROOT/toolkit deplace"; mkdir -p "$MOVED"; cp -r "$REPO_ROOT/sdlc-delta.sh" "$REPO_ROOT/README.md" "$REPO_ROOT/modele" "$MOVED/"
+sed -i 's/^\*\*Version courante.*/**Version courante : v9.9+DEMO**/' "$MOVED/README.md"
+moved_out=$(cd "$TEST_ROOT" && bash "$MOVED/sdlc-delta.sh" "$OLD" 2>&1)
+check "toolkit déplacé → sa propre version" grep -qF 'Toolkit  : v9.9+DEMO' <<<"$moved_out"
+check "toolkit déplacé → ses propres templates" grep -qF "TEMPLATES SOURCE  ($MOVED)" <<<"$moved_out"
+check "toolkit déplacé → aucun template MANQUANT" bash -c '! grep -q MANQUANT <<<"$1"' _ "$moved_out"
 
 # ─── BILAN ───────────────────────────────────────────────────────────────────
 

@@ -63,6 +63,11 @@
 
 ## §Entrées par sprint
 
+### Sprint SDLC-42 — 13/12/2026 — `sdlc-delta.sh` lit le toolkit dont il fait partie
+**Code :** `SDLC_SRC` = répertoire du script · depuis un clone, l'ancien script lisait sans avertir le toolkit du chemin habituel et les tests restaient verts (80/80) · 3 cas « toolkit déplacé », 2 vus rouges avant le correctif
+**Processus :** rétro : RAS
+**Lien pattern :** proche de `LL-T15` (mécanisme à vérifier dans ses conditions réelles) — index à mettre à jour à la prochaine `/retrospective`
+
 ### Sprint SDLC-41 — 13/12/2026 — README : la méthode à deux surfaces, les dérives corrigées, deux dépôts
 **Code :** N/A (documentation) — textes du PDR appliqués par script, essayé d'abord sur un clone jetable · 12/12, 39/39, 80/80
 **Processus :** rétro : RAS · les critères du PDR étaient verts alors qu'un renvoi restait cassé (`00-CONTEXT.md` §1 → titre supprimé du README, trouvé par `grep` en 4c) et que trois phrases du README étaient inexactes (revue adversariale)

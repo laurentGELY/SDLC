@@ -102,3 +102,6 @@ Delta vérifié : 11 fichiers synchronisés ou exclus **déplacés** (`M-ARCH-12
 
 ## Dernière vérification : 13/12/2026 · Sprint SDLC-41 wrap-up
 Delta vérifié : aucun nouveau fichier à synchroniser (`docs/pages/concepts.md` suit la règle des pages du site, la spec SDLC-41 celle des specs). Fichiers déjà synchronisés modifiés ce sprint (`00-CONTEXT.md`, `07-DECISIONS-SDLC.md`, `CHANGELOG.md`) : "Sync now" après le push.
+
+## Dernière vérification : 13/12/2026 · Sprint SDLC-42 wrap-up
+Delta vérifié : aucun nouveau fichier à synchroniser (la spec SDLC-42 suit la règle des specs). Fichier déjà synchronisé modifié ce sprint (`07-DECISIONS-SDLC.md`) : "Sync now" après le push.

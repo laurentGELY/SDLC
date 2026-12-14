@@ -1,14 +1,14 @@
 #!/bin/bash
 # sdlc-delta.sh — Pré-calcul delta SDLC · Co-construction PDR dans Claude.ai
 # Version : 1.0.0 · 2026-06-14
-# Usage   : bash ~/Downloads/Sandbox/SDLC/sdlc-delta.sh <chemin-projet>
+# Usage   : bash <toolkit>/sdlc-delta.sh <chemin-projet>
 # Sortie  : bloc structuré à coller dans Claude.ai pour co-construire le PDR SDLC-Sync
 #
-# Décision M-PROC-25 — emplacament toolkit : ~/Downloads/Sandbox/SDLC/
+# Décision M-PROC-25 — le toolkit lu est le répertoire de ce script (M-ENV-01, SDLC-42)
 
 set -euo pipefail
 
-SDLC_SRC="$HOME/Downloads/Sandbox/SDLC"
+SDLC_SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="${1:-.}"
 DATE=$(date +%Y-%m-%d)
 

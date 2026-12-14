@@ -1155,6 +1155,8 @@ Ne pas inclure dans les repos de projets cibles — information locale uniquemen
 - `sdlc-delta.sh` (variable `SDLC_SRC`)
 - `sdlc-init.sh` (référencé dans `06-PDR-bootstrap.md`)
 
+→ Mise à jour 13/12/2026 (Sprint SDLC-42) : le chemin n'est plus encodé dans `sdlc-delta.sh`, qui lit son propre répertoire comme `sdlc-init.sh` ; déplacer ou cloner le toolkit ne demande plus de modifier le script. Avant, un clone placé ailleurs lisait sans avertir le toolkit de ce chemin, ou affichait `INCONNU`. L'emplacement ci-dessus reste celui de cette machine.
+
 ---
 
 ## M-PROC-25 · Co-construction PDR SDLC-Sync dans Claude.ai · 2026-06-14

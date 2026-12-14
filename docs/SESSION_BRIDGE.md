@@ -4,6 +4,11 @@
 
 ## §Actif
 
+### [Sprint SDLC-42 — delta-chemin] · 2026-12-13
+**Commit :** commit unique de wrap-up `fix(delta): SDLC-42 …` sur `main`, parent `50bbd77` (non poussé à la clôture)
+**Bloquants en suspens :** aucun.
+**Fil fonctionnel :** `sdlc-delta.sh` lit le toolkit dont il fait partie, où qu'il soit installé ; 3 cas « toolkit déplacé » le vérifient (note sous `M-ENV-01`). Hors bump : version courante `v2.0+SDLC-41`. SDLC-41 est soldé (README, site et réglages GitHub contrôlés après push). En §Next : SDLC-38, SDLC-39, SDLC-40, P-15.
+
 ### [Sprint SDLC-41 — readme-deux-surfaces] · 2026-12-13
 **Commit :** commit unique de wrap-up `docs(readme): SDLC-41 …` sur `main`, parent `e20f218` (non poussé à la clôture)
 **Bloquants en suspens :** aucun. Action humaine après le push : voir le diagramme du README sur GitHub et appliquer les réglages du texte J de la spec (description, site, topics) — échéance dans `.claude/reprise.md`.
@@ -14,12 +19,12 @@
 **Bloquants en suspens :** aucun. Action humaine après fusion : étendre le filtre GitHub du projet Claude.ai « SDLC » à `/modele/` et retirer les anciens chemins racine (sinon le projet perd les 11 fichiers déplacés).
 **Fil fonctionnel :** Les templates que chaque projet adapte vivent dans `modele/templates/` (numéros conservés), les skills copiés tels quels dans `modele/skills/<nom>/SKILL.md`, les skills autonomes dans le dépôt `skills` (`M-ARCH-12`) ; scripts et tests lisent les deux répertoires, et un bootstrap produit les mêmes fichiers qu'avant. Prochains sprints prêts en §Next : SDLC-38 (catalogue des skills autonomes), SDLC-39 (contrat des sections), SDLC-40 (sortir les adaptations de `wrap-up`/`reprise`), P-15 débloqué.
 
+## §Archive
+
 ### [Sprint SDLC-36 — deploiement-help] · 2026-12-09
 **Commit :** wrap-up de la branche locale `sdlc-36` (lot `36c124c`, réapplication du commit Claude.ai `3677756`) — fast-forward vers `main` et push à la demande de l'humain
 **Bloquants en suspens :** aucun.
 **Fil fonctionnel :** Un projet bootstrappé reçoit désormais un skill par template `NN-*-SKILL-TEMPLATE.md`, `/help` compris (promis depuis SDLC-11, jamais livré), et `tests/sdlc-init-test.sh` lit cette liste dans les templates — un template de skill non déployé fait échouer le test (`M-ARCH-11`) ; un projet existant récupère `/help` par `/sdlc-sync` (`04b` v2.4, `sdlc-delta.sh`). Prochain sprint prêt : P-15 (§Next) ; l'échéance Job search du 2026-12-04 reste ouverte dans `.claude/reprise.md`.
-
-## §Archive
 
 ### [Sprint SDLC-35 — hygiene-post-retro] · 2026-11-20
 **Commit :** wrap-up de la branche `sdlc-35` (lot `df4d063`), intégrée à `main` en fast-forward
