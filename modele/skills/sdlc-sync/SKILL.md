@@ -3,7 +3,7 @@ name: sdlc-sync
 description: Alignement du projet sur une nouvelle version du modèle SDLC. Utiliser quand le modèle a évolué ou sur demande.
 ---
 # sdlc-sync — SKILL
-<!-- Template SDLC v2.5 · Destination : .claude/skills/sdlc-sync/SKILL.md dans le repo cible -->
+<!-- Template SDLC v2.6 · Destination : .claude/skills/sdlc-sync/SKILL.md dans le repo cible -->
 <!-- Générique — copier tel quel, zéro adaptation -->
 
 Aligne la gouvernance du projet courant sur la version SDLC indiquée dans les sources.
@@ -46,6 +46,7 @@ ls CLAUDE.md Claude.md STANDARDS.md CHANGELOG.md .gitignore 2>/dev/null
 ls docs/DECISIONS.md docs/ROADMAP.md docs/LESSONS_LEARNED.md docs/DIAGNOSTIC_CMDS.md docs/REMONTEE_SDLC.md 2>/dev/null
 ls -d doc/ specs/Sprints/sprint-template.md doc/DECISIONS*.md docs/DECISIONS-*.md doc/REPRISE.md doc/REMONTEE_SDLC.md 2>/dev/null   # réglages locaux (ci-dessous)
 ls .claude/skills/wrap-up/SKILL.md \
+   .claude/skills/wrap-up/etapes/*.md \
    .claude/skills/retrospective/SKILL.md \
    .claude/skills/sdlc-sync/SKILL.md \
    .claude/skills/reprise/SKILL.md \
@@ -63,6 +64,12 @@ frontmatter `name`/`description` de chaque skill · `pre-compact.sh` et ses entr
 un skill par skill du modèle (`modele/skills/<nom>/SKILL.md`) et par template de skill
 (`modele/templates/NN-*-SKILL-TEMPLATE.md`), dont `/help` (`modele/skills/help/SKILL.md`, copié tel quel —
 `M-ARCH-11`, `M-ARCH-12`).
+
+**Étapes de `/wrap-up` (`M-ARCH-14`)** — `.claude/skills/wrap-up/etapes/` absent : le projet a encore l'ancien
+`SKILL.md` unique, qui fonctionne. Pour migrer : copier le nouveau `SKILL.md` et les 5 fichiers de
+`modele/templates/03-wrap-up-etapes/`, puis replacer chaque réglage local de l'ancien fichier dans le fichier
+d'étape de même titre. Vérifier avant de valider : toute ligne locale de l'ancien fichier se retrouve dans le
+nouveau, ou figure dans la liste de décisions de l'Étape B.
 
 **Mémoire de reprise (`M-PROC-55`)** — trois mécanismes, chacun un écart s'il manque :
 skill `.claude/skills/reprise/SKILL.md` (copié de `modele/templates/13-reprise-SKILL-TEMPLATE.md`, adapter seulement

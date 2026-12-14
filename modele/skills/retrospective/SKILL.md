@@ -3,7 +3,7 @@ name: retrospective
 description: Analyse des patterns sur plusieurs sprints. Utiliser toutes les ~5 sprints, après un incident majeur, ou quand /wrap-up la recommande ; pas à chaque sprint.
 ---
 # retrospective — SKILL
-<!-- Template SDLC v2.3 · Destination : .claude/skills/retrospective/SKILL.md dans le repo cible -->
+<!-- Template SDLC v2.4 · Destination : .claude/skills/retrospective/SKILL.md dans le repo cible -->
 
 Analyse de patterns sur l'ensemble des sprints complétés.
 Déclencher toutes les ~5 sprints, ou immédiatement après un incident grave.
@@ -255,8 +255,8 @@ reste de la rétro.
 # M1 — plancher de contexte permanent (CLAUDE.md + STANDARDS.md)
 wc -w CLAUDE.md STANDARDS.md
 
-# M2 — coût de la procédure wrap-up
-wc -w .claude/skills/wrap-up/SKILL.md
+# M2 — coût de la procédure wrap-up (SKILL.md + etapes/ ; avant SDLC-43 : un seul fichier)
+cat .claude/skills/wrap-up/SKILL.md .claude/skills/wrap-up/etapes/*.md 2>/dev/null | wc -w
 ```
 
 Comparer M1/M2 au sprint précédent ainsi mesuré (chercher dans

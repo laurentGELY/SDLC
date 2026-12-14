@@ -4,6 +4,12 @@ La procédure de clôture de sprint. Une **séquence stricte**, exécutée dans 
 
 > **Principe d'exécution :** Claude fait le travail et rapporte ce qu'il a fait. Pas de questions quand l'info est accessible dans la conversation ou les fichiers. La seule vraie question à l'utilisateur est la rétrospective (Étape 1).
 
+## Un fichier par étape
+
+`SKILL.md` ne contient que le déroulé, les règles bloquantes et la référence rapide. Chaque groupe d'étapes a son fichier dans `etapes/`, lu au moment où l'étape commence : `0-bilan.md`, `0f-revue-adversariale.md` (tailles M et L seulement), `1-retrospective.md`, `3-documentation.md`, `4-cloture.md`.
+
+La raison : après une compaction de la conversation, Claude Code ne garde que les 5 000 premiers tokens d'un skill. Dans un fichier unique, la fin de la procédure (commit, passation, synchronisation) pouvait disparaître en pleine clôture (`M-ARCH-14`).
+
 ---
 
 ## Étape 0 — Bilan de session

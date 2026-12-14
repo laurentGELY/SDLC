@@ -44,7 +44,8 @@ CLAUDE.md gouverne chaque session (modele/templates/01-Claude-md-TEMPLATE.md §D
 Boucle de sprint : Analyse → Demande d'aval (verdict PASS/CONCERNS/FAIL)
                     → Code → Test → /wrap-up
         ↓
-/wrap-up (modele/templates/03-wrap-up-SKILL-TEMPLATE.md) :
+/wrap-up (modele/templates/03-wrap-up-SKILL-TEMPLATE.md,
+          une étape = un fichier lu dans 03-wrap-up-etapes/) :
   Étape 0 — bilan (0a mémoire sprint → 0c ancrage git → 0d bilan structuré
             → 0e revue objectif → 0f Adversarial Review si Taille M/L)
         ↓
@@ -65,7 +66,7 @@ Boucle de sprint : Analyse → Demande d'aval (verdict PASS/CONCERNS/FAIL)
 ```
 
 Vérifié contre l'état réel de `modele/templates/01-Claude-md-TEMPLATE.md §Démarrage`,
-`modele/templates/03-wrap-up-SKILL-TEMPLATE.md` (étapes 0a-0f, 1-6 confirmées présentes) et
+`modele/templates/03-wrap-up-SKILL-TEMPLATE.md` (étapes 0a-0f, 1-6 confirmées présentes, dans `modele/templates/03-wrap-up-etapes/` depuis SDLC-43) et
 `modele/skills/retrospective/SKILL.md` (étapes 1-6, dont 2b confirmée
 présente) au moment de la rédaction (Sprint SDLC-13, 18/06/2026).
 
@@ -88,6 +89,7 @@ consommateurs) se lit et se met à jour uniquement ici.
 | `modele/templates/01-Claude-md-TEMPLATE.md` | Règles permanentes d'exécution | `CLAUDE.md` (racine) | `modele/templates/02-STANDARDS-TEMPLATE.md` (DoD référencée) | Chaque session Claude Code |
 | `modele/templates/02-STANDARDS-TEMPLATE.md` | DoD, types de sprint, niveaux de test | `STANDARDS.md` (racine) | — | `03-wrap-up`, `modele/templates/04-sprint-PDR-TEMPLATE.md` |
 | `modele/templates/03-wrap-up-SKILL-TEMPLATE.md` | Clôture de sprint | `.claude/skills/wrap-up/SKILL.md` | `02` (DoD), `09` (index patterns) | Fin de chaque sprint |
+| `modele/templates/03-wrap-up-etapes/*.md` | Étapes de la clôture, lues une par une (`M-ARCH-14`) | `.claude/skills/wrap-up/etapes/` | `modele/templates/03-wrap-up-SKILL-TEMPLATE.md` | Fin de chaque sprint |
 | `modele/templates/04-sprint-PDR-TEMPLATE.md` | Spec de sprint — copier tel quel | `specs/sprint-template.md` | `10` (optionnel, si amont utilisé) | Chaque sprint, copié tel quel |
 | `modele/skills/sdlc-sync/SKILL.md` | Alignement version | `.claude/skills/sdlc-sync/SKILL.md` | Tableau de compatibilité `07-DECISIONS-SDLC.md` | Évolution du modèle |
 | `modele/templates/05-ROADMAP-TEMPLATE.md` | Backlog Now/Next/Later | `docs/ROADMAP.md` | — | `/retrospective`, `/wrap-up` |

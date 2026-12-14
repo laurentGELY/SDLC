@@ -63,12 +63,14 @@ hook_rc() {
 }
 
 # Aucun $<chiffre> dans les skills d'un répertoire (Claude Code les remplace par les arguments).
-no_digit_args() { ! grep -nE '\$[0-9]' "$1"/*/SKILL.md; }
+# Récursif : couvre les fichiers d'étapes (etapes/*.md, SDLC-43) comme les SKILL.md.
+no_digit_args() { ! grep -rnE --include='*.md' '\$[0-9]' "$1"; }
 
 # skill_dests <dépôt SDLC> : destinations attendues dans le projet, une par ligne (M-ARCH-12) :
 # - modele/skills/<nom>/SKILL.md → .claude/skills/<nom>/SKILL.md (destination = nom du dossier) ;
 # - modele/templates/NN-*-SKILL-TEMPLATE.md → destination de son en-tête
-#   (« Destination : .claude/skills/<nom>/SKILL.md »).
+#   (« Destination : .claude/skills/<nom>/SKILL.md ») ;
+# - fichiers d'étapes (modele/skills/<nom>/etapes/, modele/templates/NN-<nom>-etapes/) → .claude/skills/<nom>/etapes/ (SDLC-43).
 # La liste attendue vient du modèle : un skill ou un template ajouté sans déploiement fait
 # échouer le test (M-ARCH-11). [ -f ] évite qu'un motif sans correspondance passe pour un fichier.
 skill_dests() {
@@ -80,6 +82,14 @@ skill_dests() {
   for f in "$1"/modele/templates/[0-9]*-SKILL-TEMPLATE.md; do
     [ -f "$f" ] || continue
     grep -m1 -oE '\.claude/skills/[^/ `]+/SKILL\.md' "$f" || echo "SANS-DESTINATION:$(basename "$f")"
+  done
+  for f in "$1"/modele/skills/*/etapes/*.md; do
+    [ -f "$f" ] || continue
+    echo ".claude/skills/$(basename "$(dirname "$(dirname "$f")")")/etapes/$(basename "$f")"
+  done
+  for f in "$1"/modele/templates/[0-9]*-etapes/*.md; do
+    [ -f "$f" ] || continue
+    grep -m1 -oE '\.claude/skills/[^/ `]+/etapes/[^/ `]+\.md' "$f" || echo "SANS-DESTINATION:$(basename "$f")"
   done
 }
 # missing_skills <dépôt SDLC> <projet bootstrappé> : destinations absentes du projet (vide = OK).
@@ -148,7 +158,7 @@ VERSION=$(grep -m1 -oE 'Version courante : [^ *]+' "$REPO_ROOT/README.md" | sed 
 check "marqueur de version courant ($VERSION) dans CLAUDE.md" grep -qF "SDLC version : $VERSION " "$B/CLAUDE.md"
 check "marqueur de version courant ($VERSION) dans STANDARDS.md" grep -qF "SDLC version : $VERSION " "$B/STANDARDS.md"
 check "aucun avertissement « Marqueur SDLC version non trouvé »" bash -c "! grep -qF 'Marqueur SDLC version non trouvé' <<<\"\$1\"" _ "$BOOT_OUT"
-DATES=$(grep -cE 'JJ/MM/AAAA|AAAA-MM-JJ' "$B/.claude/skills/wrap-up/SKILL.md" 2>/dev/null)
+DATES=$(grep -rhE 'JJ/MM/AAAA|AAAA-MM-JJ' "$B/.claude/skills/wrap-up" 2>/dev/null | wc -l)
 # 4 = entrées LESSONS/CHANGELOG (3) + marqueur « Statut : clos — AAAA-MM-JJ » (SDLC-33, M-PROC-55)
 if [ "${DATES:-0}" -eq 4 ]; then pass "4 placeholders de date intacts dans les gabarits du wrap-up"; else fail "4 placeholders de date intacts dans les gabarits du wrap-up (trouvés : ${DATES:-0})"; fi
 
@@ -210,7 +220,7 @@ FX=$(make_fixture skill-sans-deploiement)
 mkdir -p "$FX/modele/skills/demo"
 printf -- '---\nname: demo\ndescription: x\n---\n<!-- Template SDLC v1.0 -->\n' > "$FX/modele/skills/demo/SKILL.md"
 bootstrap "$FX" skill-sans-deploiement-boot
-if missing_skills "$FX" "$TEST_ROOT/skill-sans-deploiement-boot" | grep -qxF ".claude/skills/demo/SKILL.md"; then
+if missing_skills "$FX" "$TEST_ROOT/skill-sans-deploiement-boot" | grep -xF ".claude/skills/demo/SKILL.md" >/dev/null; then
   pass "skill du modèle non déployé (modele/skills/demo/SKILL.md) → signalé absent"
 else
   fail "skill du modèle non déployé (modele/skills/demo/SKILL.md) → signalé absent"
@@ -219,10 +229,23 @@ FX=$(make_fixture tpl-sans-deploiement)
 printf -- '---\nname: demo\ndescription: x\n---\n<!-- Template SDLC v1.0 · Destination : .claude/skills/demo/SKILL.md dans le repo cible -->\n' \
   > "$FX/modele/templates/14-demo-SKILL-TEMPLATE.md"
 bootstrap "$FX" tpl-sans-deploiement-boot
-if missing_skills "$FX" "$TEST_ROOT/tpl-sans-deploiement-boot" | grep -qxF ".claude/skills/demo/SKILL.md"; then
+if missing_skills "$FX" "$TEST_ROOT/tpl-sans-deploiement-boot" | grep -xF ".claude/skills/demo/SKILL.md" >/dev/null; then
   pass "template de skill non déployé (modele/templates/14-demo-SKILL-TEMPLATE.md) → signalé absent"
 else
   fail "template de skill non déployé (modele/templates/14-demo-SKILL-TEMPLATE.md) → signalé absent"
+fi
+# Étapes de /wrap-up (SDLC-43) : toute étape citée par le SKILL.md livré existe, et un déploiement
+# oublié est vu (fixture : lignes de déploiement des étapes retirées de sdlc-init.sh).
+CITED=$(grep -oE 'etapes/[a-z0-9-]+\.md' "$B/.claude/skills/wrap-up/SKILL.md" | sort -u)
+check "étapes citées par /wrap-up : $(grep -c . <<<"$CITED"), toutes livrées" bash -c "[ -n '$(echo $CITED)' ] && cd '$B/.claude/skills/wrap-up' && ls $(echo $CITED) >/dev/null"
+FX=$(make_fixture etapes-sans-deploiement)
+sed -i '/# etapes:début/,/# etapes:fin/d' "$FX/sdlc-init.sh"
+bootstrap "$FX" etapes-sans-deploiement-boot
+# Seules les étapes doivent manquer : un bootstrap cassé par le sed ne compte pas comme un cas réussi.
+if [ "$(missing_skills "$FX" "$TEST_ROOT/etapes-sans-deploiement-boot")" = "$(skill_dests "$FX" | grep /etapes/)" ]; then
+  pass "étapes non déployées par sdlc-init.sh → signalées absentes, et elles seules"
+else
+  fail "étapes non déployées par sdlc-init.sh → signalées absentes"
 fi
 # Frontmatter : chaque skill attendu (templates) + le squelette diagnostic, créé par le script.
 for s in $(skill_dests "$REPO_ROOT" | sed -n 's#^\.claude/skills/\([^/]*\)/SKILL\.md$#\1#p') diagnostic; do
@@ -258,6 +281,9 @@ check "STANDARDS.md absent → version lue, aucune ligne « ABSENT » sous la ve
 NOHELP="$TEST_ROOT/delta-nohelp"; cp -r "$OLD" "$NOHELP"; rm -r "$NOHELP/.claude/skills/help"
 check "projet en retard sans /help → « ❌ .claude/skills/help/SKILL.md »" bash -c "$(declare -f delta); REPO_ROOT='$REPO_ROOT'; delta '$NOHELP' | grep -qF '❌ .claude/skills/help/SKILL.md'"
 check "projet en retard avec /help → « ✅ .claude/skills/help/SKILL.md »" bash -c "$(declare -f delta); REPO_ROOT='$REPO_ROOT'; delta '$OLD' | grep -qF '✅ .claude/skills/help/SKILL.md'"
+NOETP="$TEST_ROOT/delta-noetapes"; cp -r "$OLD" "$NOETP"; rm -rf "$NOETP/.claude/skills/wrap-up/etapes"
+check "projet en retard sans étapes de /wrap-up → « ❌ …/etapes/4-cloture.md »" bash -c "$(declare -f delta); REPO_ROOT='$REPO_ROOT'; delta '$NOETP' | grep -qF '❌ .claude/skills/wrap-up/etapes/4-cloture.md'"
+check "projet en retard avec étapes de /wrap-up → « ✅ …/etapes/4-cloture.md »" bash -c "$(declare -f delta); REPO_ROOT='$REPO_ROOT'; delta '$OLD' | grep -qF '✅ .claude/skills/wrap-up/etapes/4-cloture.md'"
 DOC="$TEST_ROOT/delta-doc"; cp -r "$OLD" "$DOC"; mkdir -p "$DOC/doc"; mv "$DOC/docs/REMONTEE_SDLC.md" "$DOC/doc/"
 check "variante doc/REMONTEE_SDLC.md → réglage local, pas ABSENT" bash -c "$(declare -f delta); REPO_ROOT='$REPO_ROOT'; delta '$DOC' | grep -q 'doc/REMONTEE_SDLC.md  (réglage local'"
 # Toolkit hors de son chemin habituel : copie ailleurs (espace dans le chemin) avec une version propre

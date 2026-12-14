@@ -32,6 +32,7 @@ Claude Code (codes de sortie d'un hook, schéma JSON, chargement d'un fichier) p
 | `modele/templates/01-Claude-md-TEMPLATE.md` | Template principal CLAUDE.md des projets cibles | ✓ |
 | `modele/templates/02-STANDARDS-TEMPLATE.md` | Template STANDARDS (DoD, tests, observabilité) | ✓ |
 | `modele/templates/03-wrap-up-SKILL-TEMPLATE.md` | Skill /wrap-up — procédure de clôture de sprint | ✓ |
+| `modele/templates/03-wrap-up-etapes/*.md` | Étapes de /wrap-up, un fichier chacune (`M-ARCH-14`) | ✓ |
 | `modele/templates/04-sprint-PDR-TEMPLATE.md` | Template spec de sprint (PDR) | ✓ |
 | `06-PDR-bootstrap.md` | Guide opérationnel Sprint 0 | ✓ |
 | `modele/templates/13-reprise-SKILL-TEMPLATE.md` | Skill /reprise — format de `.claude/reprise.md` et marqueur `Statut` (`M-PROC-55`) | ✓ |
@@ -105,3 +106,6 @@ Delta vérifié : aucun nouveau fichier à synchroniser (`docs/pages/concepts.md
 
 ## Dernière vérification : 13/12/2026 · Sprint SDLC-42 wrap-up
 Delta vérifié : aucun nouveau fichier à synchroniser (la spec SDLC-42 suit la règle des specs). Fichier déjà synchronisé modifié ce sprint (`07-DECISIONS-SDLC.md`) : "Sync now" après le push.
+
+## Dernière vérification : 13/12/2026 · Sprint SDLC-43 wrap-up
+Delta vérifié : 5 nouveaux fichiers à synchroniser, `modele/templates/03-wrap-up-etapes/*.md` (couverts par le filtre `/modele/`). Fichiers déjà synchronisés modifiés : `00-CONTEXT.md`, `06-PDR-bootstrap.md`, `07-DECISIONS-SDLC.md`, `CHANGELOG.md`, gabarit `03`. "Sync now" après le push.

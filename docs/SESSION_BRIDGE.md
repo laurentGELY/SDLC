@@ -4,6 +4,11 @@
 
 ## §Actif
 
+### [Sprint SDLC-43 — wrap-up-etapes] · 2026-12-13
+**Commit :** commit unique de wrap-up `refactor(wrap-up): SDLC-43 …` sur `main`, parent `fb345bd` (non poussé à la clôture)
+**Bloquants en suspens :** aucun.
+**Fil fonctionnel :** `/wrap-up` est un `SKILL.md` court (déroulé, règles bloquantes) et cinq fichiers `etapes/` lus un par un, livrés au bootstrap et contrôlés par C2, C4, C6 et C10 (`M-ARCH-14`) ; `/retrospective` reste en un fichier. En §Next : SDLC-38, SDLC-39, SDLC-40 et le Fix du faux « ✅ spec propre » de l'étape 3.
+
 ### [Sprint SDLC-42 — delta-chemin] · 2026-12-13
 **Commit :** commit unique de wrap-up `fix(delta): SDLC-42 …` sur `main`, parent `50bbd77` (non poussé à la clôture)
 **Bloquants en suspens :** aucun.
@@ -14,12 +19,12 @@
 **Bloquants en suspens :** aucun. Action humaine après le push : voir le diagramme du README sur GitHub et appliquer les réglages du texte J de la spec (description, site, topics) — échéance dans `.claude/reprise.md`.
 **Fil fonctionnel :** Le README et le site présentent la méthode à deux surfaces (Claude.ai pilote, Claude Code exécute et prouve), les dix mécanismes (`docs/pages/concepts.md`) et la frontière avec le dépôt `skills` ; l'historique ne vit plus que dans `CHANGELOG.md` et `docs/pages/versions.md` (`M-PROC-63`). En §Next : SDLC-38, SDLC-39, SDLC-40, P-15 et le Fix `sdlc-delta.sh` (chemin en dur).
 
+## §Archive
+
 ### [Sprint SDLC-37 — trois-familles] · 2026-12-11
 **Commit :** commit unique de wrap-up `docs(modele): SDLC-37 …` sur `main`, parent `5cbf324` (non poussé à la clôture)
 **Bloquants en suspens :** aucun. Action humaine après fusion : étendre le filtre GitHub du projet Claude.ai « SDLC » à `/modele/` et retirer les anciens chemins racine (sinon le projet perd les 11 fichiers déplacés).
 **Fil fonctionnel :** Les templates que chaque projet adapte vivent dans `modele/templates/` (numéros conservés), les skills copiés tels quels dans `modele/skills/<nom>/SKILL.md`, les skills autonomes dans le dépôt `skills` (`M-ARCH-12`) ; scripts et tests lisent les deux répertoires, et un bootstrap produit les mêmes fichiers qu'avant. Prochains sprints prêts en §Next : SDLC-38 (catalogue des skills autonomes), SDLC-39 (contrat des sections), SDLC-40 (sortir les adaptations de `wrap-up`/`reprise`), P-15 débloqué.
-
-## §Archive
 
 ### [Sprint SDLC-36 — deploiement-help] · 2026-12-09
 **Commit :** wrap-up de la branche locale `sdlc-36` (lot `36c124c`, réapplication du commit Claude.ai `3677756`) — fast-forward vers `main` et push à la demande de l'humain

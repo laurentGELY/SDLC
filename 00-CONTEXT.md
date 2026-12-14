@@ -1,4 +1,4 @@
-# Modèle de gouvernance SDLC — Claude Code · v2.2
+# Modèle de gouvernance SDLC — Claude Code · v2.3
 <!-- Contexte Claude.ai · Premier fichier lu · Ne pas copier dans les projets cibles -->
 <!-- Mis à jour à chaque évolution structurelle du modèle -->
 
@@ -26,6 +26,12 @@ numérique du repo) :
   `modele/templates/03-wrap-up-SKILL-TEMPLATE.md` → `modele/templates/04-sprint-PDR-TEMPLATE.md` →
   `modele/templates/05-ROADMAP-TEMPLATE.md` → `modele/templates/08-hooks-TEMPLATE.md` →
   `modele/templates/10-AMONT-TEMPLATE.md` → `modele/templates/13-reprise-SKILL-TEMPLATE.md`.
+- Étapes de `/wrap-up`, lues une par une par son `SKILL.md` (`M-ARCH-14`) :
+  `modele/templates/03-wrap-up-etapes/0-bilan.md` →
+  `modele/templates/03-wrap-up-etapes/0f-revue-adversariale.md` →
+  `modele/templates/03-wrap-up-etapes/1-retrospective.md` →
+  `modele/templates/03-wrap-up-etapes/3-documentation.md` →
+  `modele/templates/03-wrap-up-etapes/4-cloture.md`.
 - Skills du modèle, copiés tels quels (`modele/skills/`) : `modele/skills/help/SKILL.md` →
   `modele/skills/retrospective/SKILL.md` → `modele/skills/sdlc-sync/SKILL.md`.
 

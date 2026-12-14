@@ -49,6 +49,7 @@ Puis, dans Claude Code du projet cible :
 | `modele/templates/01-Claude-md-TEMPLATE.md` | `CLAUDE.md` |
 | `modele/templates/02-STANDARDS-TEMPLATE.md` | `STANDARDS.md` |
 | `modele/templates/03-wrap-up-SKILL-TEMPLATE.md` | `.claude/skills/wrap-up/SKILL.md` |
+| `modele/templates/03-wrap-up-etapes/` | `.claude/skills/wrap-up/etapes/` |
 | `modele/templates/04-sprint-PDR-TEMPLATE.md` | `specs/sprint-template.md` |
 | `modele/skills/sdlc-sync/SKILL.md` | `.claude/skills/sdlc-sync/SKILL.md` |
 | `modele/templates/05-ROADMAP-TEMPLATE.md` | `docs/ROADMAP.md` |

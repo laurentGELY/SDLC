@@ -129,6 +129,47 @@ printf '\n## Section parasite\n' >> "$F/.claude/skills/wrap-up/SKILL.md"
 run_validate "$F"
 assert_red 4 "## ajouté à .claude/skills/wrap-up/SKILL.md seulement"
 
+# Fichiers d'étapes d'un skill (P-15, SDLC-43) : absents, divergents, non cités ou sans version → rouge.
+ET_TPL="modele/templates/03-wrap-up-etapes"; ET_LIVE=".claude/skills/wrap-up/etapes"
+F=$(make_fixture c4-etape-absente)
+rm "$F/$ET_LIVE/4-cloture.md"
+run_validate "$F"
+assert_red 4 "étape 4-cloture.md retirée du skill installé"
+
+F=$(make_fixture c4-etapes-dossier-absent)
+rm -r "$F/$ET_LIVE"
+run_validate "$F"
+assert_red 4 "dossier etapes/ retiré du skill installé"
+
+F=$(make_fixture c4-etape-titre)
+printf '\n### Sous-section parasite\n' >> "$F/$ET_LIVE/0-bilan.md"
+run_validate "$F"
+assert_red 4 "### ajouté à une étape du skill installé seulement"
+
+F=$(make_fixture c4-etape-citee-absente)
+rm "$F/$ET_LIVE/1-retrospective.md" "$F/$ET_TPL/1-retrospective.md"
+run_validate "$F"
+assert_red 4 "étape citée par SKILL.md, absente des deux côtés"
+
+F=$(make_fixture etape-non-citee)
+printf '# demo\n<!-- Template SDLC v1.0 -->\n' | tee "$F/$ET_TPL/9-demo.md" > "$F/$ET_LIVE/9-demo.md"
+run_validate "$F"
+assert_red 4 "étape présente des deux côtés, citée par aucun SKILL.md"
+assert_red 6 "étape du gabarit absente de 00-CONTEXT.md §1"
+assert_red 10 "étape du gabarit citée dans aucun HTML"
+
+F=$(make_fixture c4-etape-hors-deroule)
+for s in "$F/modele/templates/03-wrap-up-SKILL-TEMPLATE.md" "$F/.claude/skills/wrap-up/SKILL.md"; do
+  sed -i '/^| .*etapes\/4-cloture\.md/d' "$s"; printf '<!-- voir etapes/4-cloture.md -->\n' >> "$s"
+done
+run_validate "$F"
+assert_red 4 "étape retirée du tableau du déroulé, encore citée en commentaire"
+
+F=$(make_fixture c2-etape)
+sed -i '/<!-- Template SDLC v/d' "$F/$ET_TPL/3-documentation.md"
+run_validate "$F"
+assert_red 2 "commentaire de version retiré d'une étape du gabarit"
+
 # C5 — un hook actif lit une clé JSON que le template ne documente pas
 F=$(make_fixture c5)
 printf "\n# data.get('zz_cle_fantome')\n" >> "$F/.claude/hooks/pre-tool-bash.sh"

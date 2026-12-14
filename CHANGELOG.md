@@ -2,6 +2,16 @@
 
 ---
 
+## [v2.0+SDLC-43] — 2026-12-13 · Sprint Refactor M · `/wrap-up` découpé en fichiers d'étapes
+- **`modele/templates/03-wrap-up-SKILL-TEMPLATE.md` v2.6** et **`modele/templates/03-wrap-up-etapes/`** (5 fichiers) : `SKILL.md` garde le déroulé, les règles bloquantes et la référence rapide ; chaque étape est lue à son tour · même découpage dans `.claude/skills/wrap-up/` (`M-ARCH-14`)
+- **`sdlc-init.sh`** livre les étapes · **`sdlc-delta.sh`** et **`modele/skills/sdlc-sync/SKILL.md` v2.6** les inventorient, avec la migration d'un projet existant
+- **`sdlc-validate.sh`** : C4 compare noms, titres et fichiers cités des étapes ; C2, C6 et C10 les énumèrent
+- **`modele/skills/retrospective/SKILL.md` v2.4** : M2 additionne `SKILL.md` et `etapes/`
+- **`07-DECISIONS-SDLC.md`** : `M-ARCH-14` · **`00-CONTEXT.md` v2.3**, **`06-PDR-bootstrap.md`**, **`specs/SPEC.md`**, **`docs/pages/`**, **`docs/SPEC.html`**, **`docs/MODE-OPERATOIRE.html`**, **`docs/meta.json`**, **`docs/CLAUDE_PROJECT.md`**
+- **Tests** : `bash sdlc-validate.sh` 12/12 · `bash tests/sdlc-validate-test.sh` 48/48 (9 cas ajoutés) · `bash tests/sdlc-init-test.sh` 87/87 (4 cas ajoutés) · texte ancien/nouveau comparé ligne à ligne
+- **Corrections ajustées vs spec** — un renvoi et le rappel des règles bloquantes modifiés, marqueur `[→ ADAPTER]` ajouté à l'étape 0b, `LC_ALL=C` dans C6 (détail dans la spec)
+  - Fichiers à relire dans Claude.ai : `00-CONTEXT.md`, `06-PDR-bootstrap.md`, gabarit `03` et ses étapes
+
 ## [v2.0+SDLC-41] — 2026-12-13 · Sprint Doc M · README : la méthode à deux surfaces, les dérives corrigées, deux dépôts
 - **`README.md`** réécrit : la méthode (diagramme de séquence Claude.ai / vous / Claude Code / dépôt git), dix dérives et leurs parades, trois boucles, frontière avec le dépôt `skills`, essai, origines et limites ; §Historique des versions retiré (`M-PROC-63`)
 - **`docs/pages/concepts.md`** (nouveau, « Les dix mécanismes ») · **`docs/pages/intro.md`** et **`docs/pages/deux-surfaces.md`** réécrits · **`docs/nav.json`** : entrée `concepts`, titre de `deux-surfaces` · **`docs/pages/modules.md`**, **`flux.md`**, **`decisions.md`** : anciens noms de skills et renvoi à l'historique corrigés

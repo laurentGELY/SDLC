@@ -152,7 +152,7 @@ Format : Semantic Versioning adapté aux sprints.
 - **\`CLAUDE.md\` v1.0** : instructions permanentes Claude Code — à compléter (§Rôle · §Limites bash)
 - **\`STANDARDS.md\` v1.0** : Definition of Done · types de sprint · niveaux de test
 - **\`specs/sprint-template.md\`** : template PDR générique
-- **\`.claude/skills/wrap-up/SKILL.md\` v1.0** : procédure clôture sprint
+- **\`.claude/skills/wrap-up/SKILL.md\` v1.0** et ses \`etapes/\` : procédure clôture sprint
 - **\`.claude/skills/sdlc-sync/SKILL.md\` v1.0** : skill alignement modèle SDLC
 - **\`.claude/skills/retrospective/SKILL.md\` v1.0** : procédure rétrospective
 - **\`.claude/skills/reprise/SKILL.md\` v1.0** : reprise des sprints ouverts (\`.claude/reprise.md\`, non versionné)
@@ -349,6 +349,11 @@ echo ""
 echo "📄 Skills Claude Code..."
 deploy_named "${TPL_DIR}/03-wrap-up-SKILL-TEMPLATE.md" \
   "${TARGET_DIR}/.claude/skills/wrap-up/SKILL.md"
+# etapes:début — fichiers d'étapes de /wrap-up, lus un par un par son SKILL.md (SDLC-43)
+for step in "${TPL_DIR}"/03-wrap-up-etapes/*.md; do
+  deploy_named "${step}" "${TARGET_DIR}/.claude/skills/wrap-up/etapes/$(basename "${step}")"
+done
+# etapes:fin
 deploy_copy "${SKL_DIR}/retrospective/SKILL.md" \
   "${TARGET_DIR}/.claude/skills/retrospective/SKILL.md"
 deploy_copy "${SKL_DIR}/sdlc-sync/SKILL.md" \

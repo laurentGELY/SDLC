@@ -86,6 +86,11 @@ fi
 check_file "docs/SESSION_BRIDGE.md"                 "$PROJECT_DIR/docs/SESSION_BRIDGE.md"
 check_file "docs/CLAUDE_PROJECT.md"                 "$PROJECT_DIR/docs/CLAUDE_PROJECT.md"
 check_file ".claude/skills/wrap-up/SKILL.md"       "$PROJECT_DIR/.claude/skills/wrap-up/SKILL.md"
+# Étapes de /wrap-up (SDLC-43) : liste lue dans le toolkit
+for s in "$SDLC_SRC"/modele/templates/03-wrap-up-etapes/*.md; do
+  [ -f "$s" ] || continue
+  check_file ".claude/skills/wrap-up/etapes/$(basename "$s")" "$PROJECT_DIR/.claude/skills/wrap-up/etapes/$(basename "$s")"
+done
 check_file ".claude/skills/retrospective/SKILL.md"  "$PROJECT_DIR/.claude/skills/retrospective/SKILL.md"
 check_file ".claude/skills/sdlc-sync/SKILL.md"     "$PROJECT_DIR/.claude/skills/sdlc-sync/SKILL.md"
 check_file ".claude/skills/reprise/SKILL.md"       "$PROJECT_DIR/.claude/skills/reprise/SKILL.md"
@@ -132,6 +137,7 @@ for f in \
   modele/templates/01-Claude-md-TEMPLATE.md \
   modele/templates/02-STANDARDS-TEMPLATE.md \
   modele/templates/03-wrap-up-SKILL-TEMPLATE.md \
+  $(cd "$SDLC_SRC" && ls modele/templates/03-wrap-up-etapes/*.md 2>/dev/null) \
   modele/templates/04-sprint-PDR-TEMPLATE.md \
   modele/skills/sdlc-sync/SKILL.md \
   modele/skills/retrospective/SKILL.md \

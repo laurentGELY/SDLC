@@ -605,6 +605,7 @@ pas seulement l'auteur du modèle.
 | M-ARCH-11 | Un skill livré par template `NN-*-SKILL-TEMPLATE.md` (`/help` compris) — liste attendue lue dans les templates par `tests/sdlc-init-test.sh` ; `/help` inventorié par `/sdlc-sync` et `sdlc-delta.sh` | ✓ | — |
 | M-ARCH-12 | Trois familles : `modele/templates/` (fichiers adaptés, numérotés), `modele/skills/<nom>/SKILL.md` (copiés tels quels), skills autonomes (dépôt `skills`) ; scripts et tests lisent les deux répertoires | ✓ | — |
 | M-PROC-63 | Historique des versions dans `CHANGELOG.md` et `docs/pages/versions.md` ; README sans historique | ✓ projet SDLC uniquement | — |
+| M-ARCH-14 | `/wrap-up` en fichiers d'étapes : `SKILL.md` court (déroulé, règles bloquantes) + `etapes/` lus un par un ; étapes contrôlées (C2, C4, C6, C10) et livrées au bootstrap | ✓ | — |
 
 ---
 
@@ -3260,6 +3261,9 @@ dépôt `skills` porte les méthodes : des savoir-faire autonomes, qui disent co
 couplage, même règle de classement ; le rangement ne change pas. Le renvoi d'une règle du modèle vers un skill
 autonome (catalogue des skills autonomes) reste à décider : SDLC-38.
 
+→ Mise à jour 13/12/2026 (Sprint SDLC-43) : un template de skill peut avoir ses fichiers d'étapes, dans
+`modele/templates/NN-<nom>-etapes/` ; un skill du modèle, dans `modele/skills/<nom>/etapes/` (`M-ARCH-14`).
+
 ---
 
 ## M-PROC-63 · Historique des versions dans `CHANGELOG.md` et `docs/pages/versions.md`, plus dans le README · v2.0+SDLC-41 · 13/12/2026
@@ -3283,3 +3287,39 @@ lue par `sdlc-init.sh`, `sdlc-delta.sh`, C1, C9, C10 et les deux suites de tests
 
 **Déclencheur de réouverture :** un contrôle ou un script qui aurait besoin de l'historique dans le README, ou
 une remontée signalant qu'un lecteur ne trouve pas l'historique depuis le README.
+
+---
+
+## M-ARCH-14 · `/wrap-up` découpé en fichiers d'étapes · v2.0+SDLC-43 · 13/12/2026
+
+**Contexte :** le gabarit `03` faisait 511 lignes. La documentation de Claude Code
+(https://code.claude.com/docs/en/skills, lue le 13/12/2026) demande moins de 500 lignes par `SKILL.md` et
+précise qu'après une compaction seuls les 5 000 premiers tokens de chaque skill sont conservés. Estimé entre
+6 300 et 8 900 tokens, `/wrap-up` pouvait perdre ses dernières étapes (commit, passation, synchronisation) en
+pleine clôture. Risque documenté ; aucun cas réel relevé. Origine : P-15 (`ANALYSE-BMAD-TACTIQUE.md`).
+
+**Retenu :** `SKILL.md` garde les principes, la table des étapes avec leur condition de fin, les règles
+bloquantes et la référence rapide. Cinq fichiers d'étapes, lus à l'entrée de chaque étape et relus après une
+compaction : `0-bilan`, `0f-revue-adversariale` (tailles M et L), `1-retrospective`, `3-documentation`,
+`4-cloture`. Source : `modele/templates/03-wrap-up-etapes/` ; destination : `.claude/skills/wrap-up/etapes/`.
+Numéros d'étapes inchangés ; consignes déplacées sans réécriture, sauf un renvoi (« Template de skill modifié »
+cite aussi `etapes/`) et le rappel des règles bloquantes. C4 compare noms, titres et fichiers cités ; C2, C6 et C10
+énumèrent les étapes ; `tests/sdlc-init-test.sh` vérifie leur livraison.
+
+**Écarté :**
+- **Découper aussi `/retrospective`** : 3 500 à 4 900 tokens, sous la limite ; le découpage n'apporterait que des lectures.
+- **Un fichier par sous-étape** : une dizaine de lectures par clôture, pour des étapes toujours enchaînées.
+- **Raccourcir le texte** : retirerait des consignes issues d'incidents, sans mesure de leur utilité.
+- **Déplacer dans `modele/skills/`** : des réglages `[→ ADAPTER]` restent dans trois étapes (SDLC-40).
+
+**Raison :** fiabilité, pas économie. La protection tient à une consigne de relecture : elle réduit le risque, elle ne le supprime pas. Le total de mots du skill augmente (en-têtes, table, rappel des règles) ;
+seule la revue adversariale n'est plus lue en taille XS et S.
+
+**Impact fichiers :** gabarit `03` v2.6 et skill installé · `sdlc-init.sh` · `sdlc-delta.sh` · `sdlc-validate.sh` ·
+`tests/sdlc-init-test.sh` · `tests/sdlc-validate-test.sh` · `modele/skills/sdlc-sync/SKILL.md` v2.6 ·
+`modele/skills/retrospective/SKILL.md` v2.4 (mesure M2) et skill installé · `00-CONTEXT.md` v2.3 ·
+`06-PDR-bootstrap.md` · `specs/SPEC.md` · site `docs/`.
+
+**Déclencheur de réouverture :** une étape sautée en clôture parce que son fichier n'a pas été lu ;
+`/retrospective` au-delà de 400 lignes ; `/reprise` au-delà de 5 000 tokens ; un changement de la limite de
+compaction de Claude Code.

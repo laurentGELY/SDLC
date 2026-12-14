@@ -14,6 +14,7 @@ Cette carte est construite depuis l'état réel du repo (`ls *.md modele/templat
 | 01 | `modele/templates/01-Claude-md-TEMPLATE.md` | Règles permanentes d'exécution | `CLAUDE.md` |
 | 02 | `modele/templates/02-STANDARDS-TEMPLATE.md` | DoD, types de sprint, niveaux de test | `STANDARDS.md` |
 | 03 | `modele/templates/03-wrap-up-SKILL-TEMPLATE.md` | Procédure de clôture de sprint | `.claude/skills/wrap-up/` |
+| 03 | `modele/templates/03-wrap-up-etapes/` | Étapes de la clôture, lues une par une | `.claude/skills/wrap-up/etapes/` |
 | 04 | `modele/templates/04-sprint-PDR-TEMPLATE.md` | Spec de sprint | `specs/sprint-template.md` |
 | 04b | `modele/skills/sdlc-sync/SKILL.md` | Skill `/sdlc-sync` | `.claude/skills/sdlc-sync/` |
 | 05 | `modele/templates/05-ROADMAP-TEMPLATE.md` | Backlog Now/Next/Later | `docs/ROADMAP.md` |

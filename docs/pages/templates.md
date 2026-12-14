@@ -16,7 +16,7 @@ Le fichier le plus important : rôle de l'agent, règles absolues, conditions `H
 
 ## 03 · wrap-up (skill)
 
-**Procédure de clôture** → `.claude/skills/wrap-up/SKILL.md`. Séquence stricte en 6 étapes. On adapte `§Étape 0b` (référence de session) et `§Étape 6` (sync). Voir [Le skill /wrap-up](#skill-wrapup).
+**Procédure de clôture** → `.claude/skills/wrap-up/`. Séquence stricte en 6 étapes : un `SKILL.md` court et un fichier par groupe d'étapes (`etapes/`). On adapte `§Étape 0b` (référence de session) et `§Étape 6` (sync). Voir [Le skill /wrap-up](#skill-wrapup).
 
 ## 04 · sprint-PDR (template)
 

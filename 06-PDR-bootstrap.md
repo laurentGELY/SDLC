@@ -60,14 +60,15 @@ Ils contiennent des placeholders `[entre crochets]` et des marqueurs `[→ ADAPT
 | `docs/LESSONS_LEARNED.md` | *(créer from scratch)* | **Créer** : §Index vide + format entrée sprint, zéro contenu |
 | `docs/DIAGNOSTIC_CMDS.md` | *(créer from scratch)* | **Créer** : header + format, zéro entrée |
 | `docs/REMONTEE_SDLC.md` | *(créé par `sdlc-init.sh`)* | **Créer** : 3 sections vides (Entrées · Remontées en attente · Décisions demandées au projet SDLC) — `M-PROC-61` |
-| `docs/SESSION_BRIDGE.md` | `modele/templates/03-wrap-up-SKILL-TEMPLATE.md` §Étape 5 | **Créé automatiquement** au premier `/wrap-up` — format accumulatif, entrées en tête |
+| `docs/SESSION_BRIDGE.md` | `modele/templates/03-wrap-up-etapes/4-cloture.md` §Étape 5 | **Créé automatiquement** au premier `/wrap-up` — format accumulatif, entrées en tête |
 | `docs/CLAUDE_PROJECT.md` | `sdlc-project-check.sh` | **Généré** par le script — compléter l'avis Claude, valider, commiter |
 
 ### Groupe 3 — Dossier `.claude/skills/`
 
 | Destination | Source template | Action |
 |-------------|-----------------|--------|
-| `.claude/skills/wrap-up/SKILL.md` | `modele/templates/03-wrap-up-SKILL-TEMPLATE.md` | **Adapter** : §Étape 0b (chemins git) · §Étape 6 (nom projet Claude.ai) · déclencheurs §Étape 3 conditionnels |
+| `.claude/skills/wrap-up/SKILL.md` | `modele/templates/03-wrap-up-SKILL-TEMPLATE.md` | **Copier** : déroulé, règles bloquantes, référence rapide |
+| `.claude/skills/wrap-up/etapes/*.md` | `modele/templates/03-wrap-up-etapes/*.md` | **Adapter** : §Étape 0b dans `0-bilan.md` (chemins git) · §Étape 6 dans `4-cloture.md` (nom projet Claude.ai) · déclencheurs conditionnels de §Étape 3 dans `3-documentation.md` |
 | `.claude/skills/retrospective/SKILL.md` | `modele/skills/retrospective/SKILL.md` | **Copier** tel quel — générique, zéro adaptation |
 | `.claude/skills/diagnostic/SKILL.md` | *(créer from scratch)* | **Créer** : liste des commandes de diagnostic du nouveau système |
 | `.claude/skills/help/SKILL.md` | `modele/skills/help/SKILL.md` | **Copier** tel quel — générique, zéro adaptation |
@@ -170,7 +171,7 @@ Voir `docs/MODE-OPERATOIRE.html §Initialiser` pour le détail complet
 5. `CHANGELOG.md` contient une entrée Sprint 0
 6. `docs/ROADMAP.md` contient Sprint 1 en §Now
 7. `docs/DECISIONS.md` existe avec header
-8. `.claude/skills/wrap-up/SKILL.md` existe
+8. `.claude/skills/wrap-up/SKILL.md` et ses 5 fichiers `etapes/` existent
 9. `specs/SPEC.md` existe (structure vide du domaine)
 10. `grep "Description\|Fichiers synchronisés" docs/CLAUDE_PROJECT.md` → présent (complété après sdlc-project-check.sh)
 
@@ -182,7 +183,7 @@ Voir `docs/MODE-OPERATOIRE.html §Initialiser` pour le détail complet
 - Ce fichier (06-PDR-bootstrap.md) — guide complet
 - `modele/templates/01-Claude-md-TEMPLATE.md` — source principale à adapter
 - `modele/templates/02-STANDARDS-TEMPLATE.md` — source principale à adapter
-- `modele/templates/03-wrap-up-SKILL-TEMPLATE.md` — source à copier + adapter §Étape 0b · §Étape 6
+- `modele/templates/03-wrap-up-SKILL-TEMPLATE.md` et `modele/templates/03-wrap-up-etapes/` — source à copier + adapter §Étape 0b · §Étape 6
 
 **Instructions spécifiques :**
 - Exécuter le plan en ordre strict (étape 1 → 9)

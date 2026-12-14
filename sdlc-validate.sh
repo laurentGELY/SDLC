@@ -79,14 +79,16 @@ C6_EXCEPTIONS=()
 
 # ─── FICHIERS DU MODÈLE (M-ARCH-12) ──────────────────────────────────────────
 # Trois emplacements : racine (00, 06, 07, 12), modele/templates/ (fichiers qu'un
-# projet adapte), modele/skills/<nom>/SKILL.md (skills copiés tels quels).
+# projet adapte), modele/skills/<nom>/SKILL.md (skills copiés tels quels) — plus les
+# fichiers d'étapes d'un skill : modele/templates/NN-<nom>-etapes/, modele/skills/<nom>/etapes/ (SDLC-43).
 # Chemins relatifs à $ROOT, un par ligne. C2, C6 et C10 les énumèrent : un
 # répertoire vide fait échouer le contrôle au lieu de le laisser vert sur rien
 # (pre-mortem SDLC-37).
 model_files() {
   # « ; true » : sous pipefail, un glob vide fait sortir ls en 2 même quand les autres ont listé —
   # model_guard conclurait alors que les deux répertoires sont vides.
-  ( cd "$ROOT" && ls -1 [0-9][0-9]*.md modele/templates/*.md modele/skills/*/SKILL.md 2>/dev/null; true )
+  ( cd "$ROOT" && ls -1 [0-9][0-9]*.md modele/templates/*.md modele/skills/*/SKILL.md \
+      modele/templates/*-etapes/*.md modele/skills/*/etapes/*.md 2>/dev/null; true )
 }
 # Message d'échec si un des deux répertoires du modèle est vide (sinon rien).
 model_guard() {
@@ -237,10 +239,38 @@ check_c3() {
   return $fail
 }
 
+# Fichiers d'étapes d'un skill (SDLC-43) : une ligne par écart, rien si tout concorde.
+# $1 = source du modèle (SKILL) · $2 = skill vivant. Un skill sans étapes des deux côtés ne sort rien.
+# Compare les noms, les titres (## et ###) et les fichiers cités par chaque SKILL.md (« etapes/<x>.md ») :
+# une étape que son SKILL.md ne cite pas n'est jamais lue. Seules les lignes de tableau (déroulé) comptent :
+# une mention en commentaire ou en prose ne fait pas lire le fichier.
+steps_diff() {
+  local src="$ROOT/$1" live="$ROOT/$2" sdir ldir names f side dir cited
+  case "$1" in
+    *-SKILL-TEMPLATE.md) sdir="${src%-SKILL-TEMPLATE.md}-etapes" ;;
+    *) sdir="$(dirname "$src")/etapes" ;;
+  esac
+  ldir="$(dirname "$live")/etapes"
+  names=$(ls "$sdir" "$ldir" 2>/dev/null | grep '\.md$' | sort -u)
+  for f in $names; do
+    if [ ! -f "$sdir/$f" ]; then echo "étape $f absente du modèle"
+    elif [ ! -f "$ldir/$f" ]; then echo "étape $f absente du skill vivant"
+    elif ! diff <(grep -E '^##+ ' "$sdir/$f") <(grep -E '^##+ ' "$ldir/$f") >/dev/null 2>&1; then
+      echo "étape $f — titres divergents"
+    fi
+  done
+  for side in "$src|$sdir" "$live|$ldir"; do
+    dir="${side##*|}"
+    cited=$(grep '^|' "${side%%|*}" | grep -oE 'etapes/[A-Za-z0-9-]+\.md' | sed 's#^etapes/##' | LC_ALL=C sort -u)
+    LC_ALL=C comm -3 <(ls "$dir" 2>/dev/null | grep '\.md$' | LC_ALL=C sort) <(echo "$cited" | grep . | LC_ALL=C sort) \
+      | sed -E "s#^\t(.*)#étape \1 citée par le déroulé de SKILL.md mais absente de ${dir#"$ROOT"/}#; t; s#^(.*)#étape \1 de ${dir#"$ROOT"/} non citée par le déroulé de SKILL.md#"
+  done
+}
+
 # Incident : M-TMPL-04 — un template et son skill vivant ont divergé sans que
 #   personne ne le voie ; aucune relecture ne compare les deux copies.
 check_c4() {
-  # Parité structurelle (liste ordonnée des titres ^## ) entre 5 paires
+  # Parité structurelle (liste ordonnée des titres ^## , plus fichiers d'étapes — steps_diff) entre 5 paires
   # template ↔ skill vivant. Une paire sans skill installée est signalée
   # ⚠️ non applicable si listée dans C4_EXCEPTIONS — pas un échec.
   local pairs=(
@@ -250,7 +280,7 @@ check_c4() {
     "modele/skills/help/SKILL.md|.claude/skills/help/SKILL.md"
     "modele/templates/13-reprise-SKILL-TEMPLATE.md|.claude/skills/reprise/SKILL.md"
   )
-  local fail=0 detail="" p tmpl live known ex extmpl
+  local fail=0 detail="" p tmpl live known ex extmpl steps
   for p in "${pairs[@]}"; do
     tmpl="${p%%|*}"
     live="${p##*|}"
@@ -282,12 +312,20 @@ check_c4() {
       detail="$detail
 ✓ $tmpl ↔ $live"
     fi
+    if [ -f "$ROOT/$tmpl" ]; then
+      steps=$(steps_diff "$tmpl" "$live")
+      if [ -n "$steps" ]; then
+        fail=1
+        detail="$detail
+$(sed 's/^/❌ /' <<<"$steps")"
+      fi
+    fi
   done
   if [ "$fail" -eq 0 ]; then
     report "C4 · Parité structurelle template ↔ skill vivant" 0 "$detail"
   else
     report "C4 · Parité structurelle template ↔ skill vivant" 1 "$detail
-→ Correctif : reporter les titres « ## » manquants d'un côté à l'autre — voir : diff <(grep '^## ' <template>) <(grep '^## ' <skill>). Skill absente : l'installer, ou la justifier dans C4_EXCEPTIONS avec renvoi 07-DECISIONS-SDLC.md."
+→ Correctif : reporter les titres « ## » manquants d'un côté à l'autre — voir : diff <(grep '^## ' <template>) <(grep '^## ' <skill>). Étape : même fichier, mêmes titres des deux côtés, et citée « etapes/<fichier>.md » dans le tableau du déroulé de SKILL.md. Skill absente : l'installer, ou la justifier dans C4_EXCEPTIONS avec renvoi 07-DECISIONS-SDLC.md."
   fi
   return $fail
 }
@@ -329,15 +367,15 @@ check_c6() {
   # cités dans l'index de §1 par leur chemin relatif (modele/…) — un ancien nom à plat y devient orphelin.
   local disk ctx diffout ex exfile guard n
   guard=$(model_guard)
-  disk=$(model_files | sort)
+  disk=$(model_files | LC_ALL=C sort)
   n=$(echo "$disk" | grep -c .)
   for ex in "${C6_EXCEPTIONS[@]}"; do
     exfile="${ex%%|*}"
     disk=$(echo "$disk" | grep -v "^${exfile}$")
   done
   ctx=$(sed -n '/^## 1\. Carte des fichiers/,/^## 2\./p' "$ROOT/00-CONTEXT.md" | \
-    grep -oE '`(modele/templates/[^`/]+\.md|modele/skills/[^`/]+/SKILL\.md|[0-9]{2}[a-zA-Z0-9-]*\.md)`' | tr -d '`' | sort -u)
-  diffout=$(comm -3 <(echo "$disk") <(echo "$ctx"))
+    grep -oE '`(modele/templates/([^`/]+-etapes/)?[^`/]+\.md|modele/skills/[^`/]+/(SKILL|etapes/[^`/]+)\.md|[0-9]{2}[a-zA-Z0-9-]*\.md)`' | tr -d '`' | LC_ALL=C sort -u)
+  diffout=$(LC_ALL=C comm -3 <(echo "$disk") <(echo "$ctx"))
   if [ -z "$diffout" ] && [ -z "$guard" ]; then
     report "C6 · Carte des fichiers ↔ disque ↔ 00-CONTEXT.md" 0 "$n fichier(s) du modèle sur disque, tous dans l'index de §1"
     return 0
