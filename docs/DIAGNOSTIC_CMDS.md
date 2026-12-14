@@ -320,3 +320,9 @@ Date : 13/12/2026 (Sprint SDLC-41)
 Commande : `grep -n 'highlightElement' docs/index.html`, puis capture de la page
 Résultat observé : highlight.js devine la langue d'un bloc sans langue ; une apostrophe colore tout ce qui suit comme une chaîne
 Conclusion : déclarer le bloc en `text`
+
+## Symptôme : le site GitHub Pages est blanc alors que le déploiement est « success »
+Date : 13/12/2026 (Sprint SDLC-41)
+Commande : `(cd docs && for f in index.html nav.json meta.json pages/*.md; do curl -sL "https://laurentgely.github.io/SDLC/$f?v=$(date +%s)" | cmp -s - "$f" || echo "DIFF $f"; done)` → vide attendu, dépôt aligné sur `origin/main`
+Résultat observé : 9 fichiers servis vides (code 200, 0 octet), dont `nav.json`, alors qu'ils étaient complets dans le dépôt et dans l'artefact `github-pages` du run ; cause côté GitHub non identifiée
+Conclusion : après un push qui touche `docs/`, comparer les fichiers servis, pas le statut du build ; en cas d'écart, republier sans commit : `gh api -X POST repos/laurentGELY/SDLC/pages/builds`

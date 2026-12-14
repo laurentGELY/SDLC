@@ -657,7 +657,7 @@ Si un input manque ou a changé → signaler comme BLOQUANT avant toute analyse.
 - [x] `grep -c 'templates numérotés' specs/SPEC.md` → `0` ; `grep -c 'Claude.ai (piloter)' specs/SPEC.md` → `1`
 - [x] `grep -c 'sdlc-delta.sh. lit son propre répertoire' docs/ROADMAP.md` → `1` ; `grep -c "gabarit d.instructions du projet Claude.ai de pilotage" docs/ROADMAP.md` → `1`
 - [x] Bootstrap jetable : le `CLAUDE.md` produit porte `SDLC version : v2.0+SDLC-41` (vérifié par `tests/sdlc-init-test.sh`)
-- ⏳ (échéance dans `.claude/reprise.md`) Après push (critère humain, noté au bilan du wrap-up) : rendu GitHub du diagramme de séquence vu ; réglages du texte J appliqués
+- ✅ Après push (critère humain, confirmé le 2026-12-13) : diagramme de séquence vu sur GitHub et « Sync now » fait, déclarés par l'utilisateur ; réglages du texte J relus par `gh api repos/laurentGELY/SDLC`. Le premier déploiement Pages de `502861d` servait 9 fichiers vides (code 200, 0 octet), page d'accueil blanche ; publication relancée (run 49192274537), fichiers servis identiques à `docs/`.
 - [x] Tests niveau A : `bash sdlc-validate.sh && bash tests/sdlc-validate-test.sh && bash tests/sdlc-init-test.sh` (79/80 accepté hors du poste habituel, voir §Dépendances)
 - [x] CHANGELOG mis à jour
 
