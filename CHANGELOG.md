@@ -2,6 +2,12 @@
 
 ---
 
+## [v2.0+SDLC-44] — 2026-12-13 · Sprint Fix XS/S · `/wrap-up` étape 3 : plus de « ✅ spec propre » sur une spec absente ou vide
+- **`modele/templates/03-wrap-up-etapes/3-documentation.md` v2.7** et skill installé : la recherche de placeholders vérifie d'abord que la spec existe et n'est pas vide
+- **`tests/sdlc-init-test.sh`** : la commande livrée est extraite puis exécutée sur 4 specs (absente, vide, sans marqueur, avec case ouverte)
+- **`07-DECISIONS-SDLC.md`** : mise à jour sous `M-PROC-21` · **`docs/ROADMAP.md`** : marqueurs cités entre backticks en §Later
+- **Tests** : `bash sdlc-validate.sh` 12/12 · `bash tests/sdlc-validate-test.sh` 48/48 · `bash tests/sdlc-init-test.sh` 92/92 (5 cas ajoutés ; 90/92 avant le correctif)
+
 ## [v2.0+SDLC-43] — 2026-12-13 · Sprint Refactor M · `/wrap-up` découpé en fichiers d'étapes
 - **`modele/templates/03-wrap-up-SKILL-TEMPLATE.md` v2.6** et **`modele/templates/03-wrap-up-etapes/`** (5 fichiers) : `SKILL.md` garde le déroulé, les règles bloquantes et la référence rapide ; chaque étape est lue à son tour · même découpage dans `.claude/skills/wrap-up/` (`M-ARCH-14`)
 - **`sdlc-init.sh`** livre les étapes · **`sdlc-delta.sh`** et **`modele/skills/sdlc-sync/SKILL.md` v2.6** les inventorient, avec la migration d'un projet existant

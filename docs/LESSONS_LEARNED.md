@@ -63,6 +63,11 @@
 
 ## §Entrées par sprint
 
+### Sprint SDLC-44 — 13/12/2026 — `/wrap-up` étape 3 : plus de « ✅ spec propre » sur une spec absente ou vide
+**Code :** `grep … && "⚠️" || "✅"` prenait une erreur de `grep` pour un succès · commande extraite du skill livré et exécutée sur 4 specs, 2 vues rouges avant le correctif
+**Processus :** rétro : RAS · défaut trouvé par la revue adversariale de SDLC-43, présent depuis `M-PROC-21`
+**Lien pattern :** confirme `LL-T15` (commande d'un skill jamais exécutée sur le cas d'erreur) — index à mettre à jour à la prochaine `/retrospective`
+
 ### Sprint SDLC-43 — 13/12/2026 — `/wrap-up` découpé en fichiers d'étapes
 **Code :** découpage par script à partir des titres, puis comparaison ligne à ligne avec l'original · avant correctif, `sdlc-validate.sh` restait vert sans aucun fichier d'étape (8 cas rouges sur 8 ajoutés) · `comm`/`sort` fixés à `LC_ALL=C`
 **Processus :** rétro : RAS · Blind Hunter : 12 constats, 9 retenus, 1 en ROADMAP, 2 écartés — dont un trou dans le contrôle ajouté ce sprint (citation en commentaire comptée comme déroulé)

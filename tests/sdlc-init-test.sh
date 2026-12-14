@@ -247,6 +247,22 @@ if [ "$(missing_skills "$FX" "$TEST_ROOT/etapes-sans-deploiement-boot")" = "$(sk
 else
   fail "étapes non déployées par sdlc-init.sh → signalées absentes"
 fi
+# Recherche de placeholders de l'étape 3 (SDLC-44) : la commande livrée est extraite puis exécutée.
+# « ✅ » n'est permis que sur une spec lue, non vide et sans marqueur.
+SPC="$TEST_ROOT/spec-propre"; mkdir -p "$SPC/specs/Sprints"
+awk '/^```bash$/ { b = ""; f = 1; next } /^```$/ { if (f && b ~ /spec propre/) printf "%s", b; f = 0 } f { b = b $0 "\n" }' \
+  "$B/.claude/skills/wrap-up/etapes/3-documentation.md" > "$SPC/cmd.sh"
+check "commande de recherche de placeholders extraite de l'étape 3" test -s "$SPC/cmd.sh"
+spec_case() {   # <libellé> <✅|⚠️ attendu>
+  local out; out=$(cd "$SPC" && bash cmd.sh 2>/dev/null)
+  if grep -q "^$2" <<<"$out" && { [ "$2" = "✅" ] || ! grep -q '✅' <<<"$out"; }; then pass "spec $1 → $2"
+  else fail "spec $1 → $2 (obtenu : $(echo $out))"; fi
+}
+SPF="$SPC/specs/Sprints/sprint-N-slug.md"
+spec_case "absente" "⚠️"
+: > "$SPF"; spec_case "vide" "⚠️"
+printf '# Spec\nContenu.\n' > "$SPF"; spec_case "sans marqueur" "✅"
+printf '# Spec\n- [ ] reste\n' > "$SPF"; spec_case "avec case ouverte" "⚠️"
 # Frontmatter : chaque skill attendu (templates) + le squelette diagnostic, créé par le script.
 for s in $(skill_dests "$REPO_ROOT" | sed -n 's#^\.claude/skills/\([^/]*\)/SKILL\.md$#\1#p') diagnostic; do
   f="$B/.claude/skills/$s/SKILL.md"

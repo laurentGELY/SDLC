@@ -1,5 +1,5 @@
 # wrap-up — Étapes 3 et 3.5 : documentation et vérification pré-commit
-<!-- Adapté depuis modele/templates/03-wrap-up-etapes/3-documentation.md (SDLC v2.6) · Sprint SDLC-43 -->
+<!-- Adapté depuis modele/templates/03-wrap-up-etapes/3-documentation.md (SDLC v2.7) · Sprint SDLC-43 -->
 
 Fait partie du skill `/wrap-up` (`SKILL.md`). Étape suivante : `4-cloture.md`.
 
@@ -39,9 +39,14 @@ Si présent : compléter la section §Corrections ajustées vs spec si ≥ 1 div
 Si aucune divergence : confirmer explicitement "✅ spec sprint — aucune correction ajustée".
 Enforcement placeholders résiduels :
 ```bash
-grep -En "\[À REMPLIR\]|\[ \]|\[→ ADAPTER\]|TBD|à implémenter plus tard|gestion d'erreur appropriée|cas limites appropriés|similaire à la tâche" specs/Sprints/sprint-N-slug.md \
-  && echo "⚠️ placeholders résiduels — corriger avant commit" \
-  || echo "✅ spec propre"
+SPEC=specs/Sprints/sprint-N-slug.md
+if [ ! -s "$SPEC" ]; then
+  echo "⚠️ spec introuvable ou vide : $SPEC — corriger le chemin avant commit"
+elif grep -En "\[À REMPLIR\]|\[ \]|\[→ ADAPTER\]|TBD|à implémenter plus tard|gestion d'erreur appropriée|cas limites appropriés|similaire à la tâche" "$SPEC"; then
+  echo "⚠️ placeholders résiduels — corriger avant commit"
+else
+  echo "✅ spec propre"
+fi
 ```
 Résultat attendu : `✅ spec propre`. Une ligne `⚠️` est une erreur bloquante.
 

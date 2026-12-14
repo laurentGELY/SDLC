@@ -338,3 +338,9 @@ Date : 13/12/2026 (Sprint SDLC-43)
 Commande : remplacer `grep -qxF <ligne>` par `grep -xF <ligne> >/dev/null`, relancer `bash tests/sdlc-init-test.sh`
 Résultat observé : deux cas en échec dès que la liste a dépassé une ligne, verts ensuite
 Conclusion : `grep -q` s'arrête à la première correspondance ; sous `pipefail`, la commande amont tuée par SIGPIPE fait échouer le pipeline
+
+## Symptôme : un contrôle écrit `grep … && echo "⚠️" || echo "✅"` est vert sur un fichier absent
+Date : 13/12/2026 (Sprint SDLC-44)
+Commande : `grep -rnE '\|\| echo "✅' modele .claude/skills` → vide attendu
+Résultat observé : `grep` sort en 2 si le fichier manque et en 1 s'il est vide ; la branche `||` affiche le succès dans les deux cas
+Conclusion : tester d'abord `[ -s <fichier> ]`, puis `if / elif / else` ; `&& … ||` n'est pas un `if`

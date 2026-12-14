@@ -4,6 +4,11 @@
 
 ## §Actif
 
+### [Sprint SDLC-44 — spec-propre] · 2026-12-13
+**Commit :** commit unique de wrap-up `fix(wrap-up): SDLC-44 …` sur `main`, parent `f87d5a1` (non poussé à la clôture)
+**Bloquants en suspens :** aucun.
+**Fil fonctionnel :** L'étape 3 de `/wrap-up` n'affiche « ✅ spec propre » que sur une spec lue, non vide et sans marqueur ; la commande livrée aux projets est exécutée par `tests/sdlc-init-test.sh`. En §Next : SDLC-38, SDLC-39, SDLC-40.
+
 ### [Sprint SDLC-43 — wrap-up-etapes] · 2026-12-13
 **Commit :** commit unique de wrap-up `refactor(wrap-up): SDLC-43 …` sur `main`, parent `fb345bd` (non poussé à la clôture)
 **Bloquants en suspens :** aucun.
@@ -14,12 +19,12 @@
 **Bloquants en suspens :** aucun.
 **Fil fonctionnel :** `sdlc-delta.sh` lit le toolkit dont il fait partie, où qu'il soit installé ; 3 cas « toolkit déplacé » le vérifient (note sous `M-ENV-01`). Hors bump : version courante `v2.0+SDLC-41`. SDLC-41 est soldé (README, site et réglages GitHub contrôlés après push). En §Next : SDLC-38, SDLC-39, SDLC-40, P-15.
 
+## §Archive
+
 ### [Sprint SDLC-41 — readme-deux-surfaces] · 2026-12-13
 **Commit :** commit unique de wrap-up `docs(readme): SDLC-41 …` sur `main`, parent `e20f218` (non poussé à la clôture)
 **Bloquants en suspens :** aucun. Action humaine après le push : voir le diagramme du README sur GitHub et appliquer les réglages du texte J de la spec (description, site, topics) — échéance dans `.claude/reprise.md`.
 **Fil fonctionnel :** Le README et le site présentent la méthode à deux surfaces (Claude.ai pilote, Claude Code exécute et prouve), les dix mécanismes (`docs/pages/concepts.md`) et la frontière avec le dépôt `skills` ; l'historique ne vit plus que dans `CHANGELOG.md` et `docs/pages/versions.md` (`M-PROC-63`). En §Next : SDLC-38, SDLC-39, SDLC-40, P-15 et le Fix `sdlc-delta.sh` (chemin en dur).
-
-## §Archive
 
 ### [Sprint SDLC-37 — trois-familles] · 2026-12-11
 **Commit :** commit unique de wrap-up `docs(modele): SDLC-37 …` sur `main`, parent `5cbf324` (non poussé à la clôture)

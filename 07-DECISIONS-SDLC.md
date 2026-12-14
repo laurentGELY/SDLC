@@ -995,6 +995,10 @@ explicite. Cohérent avec INV-1 (vérification exécutable).
 
 **Impact fichiers :** `03-wrap-up-SKILL-TEMPLATE.md` (§Étape 3 + tableau conditionnels, +8 lignes).
 
+→ Mise à jour 13/12/2026 (Sprint SDLC-44) : la forme `grep … && … || …` affichait « ✅ spec propre » quand la spec
+était absente (`grep` sort en 2) ou vide. Remplacée par un `if / elif / else` qui vérifie d'abord le fichier ; mots
+recherchés inchangés. `tests/sdlc-init-test.sh` exécute la commande telle que livrée à un projet.
+
 ---
 
 ## M-PROC-22 · SESSION_BRIDGE accumulatif + vérification CLAUDE_PROJECT delta · v1.8 · 14/06/2026

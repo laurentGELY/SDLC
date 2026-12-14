@@ -109,3 +109,6 @@ Delta vérifié : aucun nouveau fichier à synchroniser (la spec SDLC-42 suit la
 
 ## Dernière vérification : 13/12/2026 · Sprint SDLC-43 wrap-up
 Delta vérifié : 5 nouveaux fichiers à synchroniser, `modele/templates/03-wrap-up-etapes/*.md` (couverts par le filtre `/modele/`). Fichiers déjà synchronisés modifiés : `00-CONTEXT.md`, `06-PDR-bootstrap.md`, `07-DECISIONS-SDLC.md`, `CHANGELOG.md`, gabarit `03`. "Sync now" après le push.
+
+## Dernière vérification : 13/12/2026 · Sprint SDLC-44 wrap-up
+Delta vérifié : aucun nouveau fichier à synchroniser (la spec SDLC-44 suit la règle des specs). Fichiers déjà synchronisés modifiés : `07-DECISIONS-SDLC.md`, `CHANGELOG.md`, `modele/templates/03-wrap-up-etapes/3-documentation.md`. "Sync now" après le push.
