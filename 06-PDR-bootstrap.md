@@ -162,12 +162,13 @@ Voir `docs/MODE-OPERATOIRE.html §Initialiser` pour le détail complet
 
 ---
 
-## Critères d'acceptation (9)
+## Critères d'acceptation (10)
 
 1. `grep "SDLC version" CLAUDE.md STANDARDS.md` → affiche vX.Y
 2. `grep "\[→ ADAPTER\]" CLAUDE.md STANDARDS.md` → vide
 3. `grep "\[À REMPLIR\]" STANDARDS.md` → vide (§Observabilité et §Barre qualité complétées)
-4. `echo '{"tool":"bash","input":{"command":"echo ok"}}' | bash .claude/hooks/pre-tool-bash.sh` → exit 0
+4. Hook au schéma réel, un cas permis et un cas bloqué : `echo '{"tool_name":"Bash","tool_input":{"command":"echo ok"}}' | bash .claude/hooks/pre-tool-bash.sh; echo $?` → `0` ;
+   `echo '{"tool":"bash","input":{"command":"echo ok"}}' | bash .claude/hooks/pre-tool-bash.sh; echo $?` → `2` (ancien schéma refusé, M-HOOKS-10)
 5. `CHANGELOG.md` contient une entrée Sprint 0
 6. `docs/ROADMAP.md` contient Sprint 1 en §Now
 7. `docs/DECISIONS.md` existe avec header

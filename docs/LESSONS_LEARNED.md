@@ -63,6 +63,11 @@
 
 ## §Entrées par sprint
 
+### Sprint SDLC-45 — 14/12/2026 — Hook durci, entrée illisible refusée, deuxième couche `deny`, inventaire versé
+**Code :** la règle `rm` du PDR passait ses 40 cas mais laissait passer des formes bloquées avant (sous-chemins de `.git`, `\rm`, redirection collée, `/.git`) ; vu en comparant ancien et nouveau hook, puis par la revue
+**Processus :** rétro : RAS · Blind Hunter : 10 constats, 8 traités (en tout ou partie), formes jamais couvertes en ROADMAP §Later, 1 sans objet
+**Lien pattern :** proche de `LL-T15` (mécanisme à vérifier dans ses conditions réelles) ; `LL-T10` : constats rejoués sur les fichiers réels avant correction — index à mettre à jour à la prochaine `/retrospective`
+
 ### Sprint SDLC-44 — 13/12/2026 — `/wrap-up` étape 3 : plus de « ✅ spec propre » sur une spec absente ou vide
 **Code :** `grep … && "⚠️" || "✅"` prenait une erreur de `grep` pour un succès · commande extraite du skill livré et exécutée sur 4 specs, 2 vues rouges avant le correctif
 **Processus :** rétro : RAS · défaut trouvé par la revue adversariale de SDLC-43, présent depuis `M-PROC-21`

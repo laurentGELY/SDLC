@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Modèle de gouvernance SDLC · Claude Code · v2.0+SDLC-32</title>
-<!-- SDLC version : v2.0+SDLC-44 · aligné le 13/12/2026 -->
+<!-- SDLC version : v2.0+SDLC-45 · aligné le 14/12/2026 -->
 <style>
   @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,wght@0,300;0,600;0,900;1,300&family=DM+Sans:wght@300;400;500&display=swap');
 
@@ -714,7 +714,7 @@
 
     </div>
 
-    <p class="section-intro" style="margin-top:32px">Cinq scripts bash à la racine outillent le modèle.</p>
+    <p class="section-intro" style="margin-top:32px">Six scripts bash à la racine outillent le modèle.</p>
 
     <div class="files-grid">
 
@@ -747,7 +747,7 @@
         <div class="file-number">sh</div>
         <div class="file-name">sdlc-project-check.sh</div>
         <div class="file-role">Fichiers Claude.ai</div>
-        <div class="file-desc">Génère ou met à jour docs/CLAUDE_PROJECT.md, la liste des fichiers de gouvernance à synchroniser.</div>
+        <div class="file-desc">Génère docs/CLAUDE_PROJECT.md, la liste des fichiers de gouvernance à synchroniser, s'il est absent ; sinon affiche le delta.</div>
         <span class="file-dest meta">racine du toolkit</span>
       </div>
       <div class="file-card">
@@ -756,6 +756,14 @@
         <div class="file-name">sdlc-token-usage.sh</div>
         <div class="file-role">Consommation réelle</div>
         <div class="file-desc">Mesure les tokens consommés depuis les transcripts Claude Code.</div>
+        <span class="file-dest meta">racine du toolkit</span>
+      </div>
+      <div class="file-card">
+        <span class="file-tag tag-scratch">script</span>
+        <div class="file-number">sh</div>
+        <div class="file-name">sdlc-inventaire.sh</div>
+        <div class="file-role">Inventaire des projets</div>
+        <div class="file-desc">Passe en revue les projets d'un dossier parent, en lecture seule : version, hook, état git, composition, remontées ouvertes.</div>
         <span class="file-dest meta">racine du toolkit</span>
       </div>
 

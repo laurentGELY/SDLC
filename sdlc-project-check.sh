@@ -1,5 +1,5 @@
 #!/bin/bash
-# sdlc-project-check.sh — Génère/met à jour docs/CLAUDE_PROJECT.md
+# sdlc-project-check.sh — Génère docs/CLAUDE_PROJECT.md s'il est absent, sinon affiche le delta
 # Usage : bash /chemin/vers/sdlc-toolkit/sdlc-project-check.sh "Nom du projet Claude.ai"
 # Prérequis : répertoire courant = racine du projet cible
 
@@ -51,8 +51,16 @@ echo "━━━━━━━━━━━━━━━━━━━━━━━━�
 echo ""
 
 # ─── GÉNÉRATION docs/CLAUDE_PROJECT.md ────────────────────────────────────────
+# Seulement s'il est absent : un fichier existant porte la description validée et les tables du
+# projet ; le delta ci-dessus dit quoi y ajouter (remontée skills 11/12-1, SDLC-45).
 
-mkdir -p doc
+if [ -f "$TARGET" ]; then
+  echo "ℹ️  ${TARGET} existant conservé — y reporter à la main les fichiers signalés par le delta."
+  echo ""
+  exit 0
+fi
+
+mkdir -p docs
 cat > "$TARGET" << HEREDOC
 # CLAUDE_PROJECT — ${PROJECT_NAME}
 <!-- Versionné · Mis à jour au bootstrap et à chaque sdlc-sync -->

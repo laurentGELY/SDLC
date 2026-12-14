@@ -413,6 +413,14 @@ extract_hook pre-compact "${TARGET_DIR}/.claude/hooks/pre-compact.sh"
 # settings.json
 cat > "${TARGET_DIR}/.claude/settings.json" << 'SETTINGS'
 {
+  "permissions": {
+    "deny": [
+      "Bash(git push *--force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f*)",
+      "Bash(git push * +*)"
+    ]
+  },
   "hooks": {
     "PreToolUse": [
       {

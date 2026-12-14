@@ -4,6 +4,11 @@
 
 ## §Actif
 
+### [Sprint SDLC-45 — hook-durci] · 2026-12-14
+**Commit :** commit unique de wrap-up `fix(hooks): SDLC-45 …` sur `main`, parent `5a3a3e1` (non poussé à la clôture)
+**Bloquants en suspens :** aucun ; trois actions humaines d'après push dans `.claude/reprise.md` §Échéances (règles `deny` à observer, copie de l'inventaire à supprimer, bilan à transmettre à `skills`).
+**Fil fonctionnel :** Le hook livré (`08` v1.8) et celui de ce dépôt (2.3.0) bloquent les six contournements connus et refusent une entrée illisible, 4 règles `deny` doublent la poussée forcée, et `sdlc-inventaire.sh` mesure chaque projet (`M-HOOKS-10`, `M-PROC-64`). En §Next : P1, report dans chaque projet, Job search d'abord.
+
 ### [Sprint SDLC-44 — spec-propre] · 2026-12-13
 **Commit :** commit unique de wrap-up `fix(wrap-up): SDLC-44 …` sur `main`, parent `f87d5a1` (non poussé à la clôture)
 **Bloquants en suspens :** aucun.
@@ -14,12 +19,12 @@
 **Bloquants en suspens :** aucun.
 **Fil fonctionnel :** `/wrap-up` est un `SKILL.md` court (déroulé, règles bloquantes) et cinq fichiers `etapes/` lus un par un, livrés au bootstrap et contrôlés par C2, C4, C6 et C10 (`M-ARCH-14`) ; `/retrospective` reste en un fichier. En §Next : SDLC-38, SDLC-39, SDLC-40 et le Fix du faux « ✅ spec propre » de l'étape 3.
 
+## §Archive
+
 ### [Sprint SDLC-42 — delta-chemin] · 2026-12-13
 **Commit :** commit unique de wrap-up `fix(delta): SDLC-42 …` sur `main`, parent `50bbd77` (non poussé à la clôture)
 **Bloquants en suspens :** aucun.
 **Fil fonctionnel :** `sdlc-delta.sh` lit le toolkit dont il fait partie, où qu'il soit installé ; 3 cas « toolkit déplacé » le vérifient (note sous `M-ENV-01`). Hors bump : version courante `v2.0+SDLC-41`. SDLC-41 est soldé (README, site et réglages GitHub contrôlés après push). En §Next : SDLC-38, SDLC-39, SDLC-40, P-15.
-
-## §Archive
 
 ### [Sprint SDLC-41 — readme-deux-surfaces] · 2026-12-13
 **Commit :** commit unique de wrap-up `docs(readme): SDLC-41 …` sur `main`, parent `e20f218` (non poussé à la clôture)

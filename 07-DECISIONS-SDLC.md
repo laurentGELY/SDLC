@@ -606,6 +606,8 @@ pas seulement l'auteur du modèle.
 | M-ARCH-12 | Trois familles : `modele/templates/` (fichiers adaptés, numérotés), `modele/skills/<nom>/SKILL.md` (copiés tels quels), skills autonomes (dépôt `skills`) ; scripts et tests lisent les deux répertoires | ✓ | — |
 | M-PROC-63 | Historique des versions dans `CHANGELOG.md` et `docs/pages/versions.md` ; README sans historique | ✓ projet SDLC uniquement | — |
 | M-ARCH-14 | `/wrap-up` en fichiers d'étapes : `SKILL.md` court (déroulé, règles bloquantes) + `etapes/` lus un par un ; étapes contrôlées (C2, C4, C6, C10) et livrées au bootstrap | ✓ | — |
+| M-HOOKS-10 | Hook durci : entrée illisible refusée (échappatoire `SDLC_HOOK_ENTREE_ILLISIBLE=avertir`), poussée forcée et `rm` récursif sous leurs formes connues, `pgrep -f -l` ; `permissions.deny` sur la poussée forcée | ✓ | — |
+| M-PROC-64 | `sdlc-inventaire.sh` versé : critère de sortie des phases, hook mesuré `N/6 · témoins` | ✓ projet SDLC uniquement | — |
 
 ---
 
@@ -1079,6 +1081,8 @@ travail mécanique (inventaire + génération template).
 
 **Impact fichiers :** `sdlc-project-check.sh` (nouveau) · `06-PDR-bootstrap.md` (§Étape 1b + carte + critère 10) · `04b-sdlc-sync-SKILL-TEMPLATE.md` (§D4 nouveau).
 
+→ Mise à jour 14/12/2026 (Sprint SDLC-45) : `sdlc-project-check.sh` crée `docs/` (et non `doc/`) et ne réécrit plus un `docs/CLAUDE_PROJECT.md` existant ; il en affiche le delta (remontées `skills` 10/12-2 et 11/12-1).
+
 ---
 
 ## M-ARCH-08 · §Observabilité STANDARDS — checklist Q/R actionnable · v1.9 · 14/06/2026
@@ -1466,6 +1470,9 @@ hypothèse.
 
 
 → Mise à jour 19/11/2026 : le correctif n'avait jamais atteint la copie inline du hook dans `sdlc-init.sh` — tout projet bootstrappé recevait un hook qui lisait `input` et ne bloquait rien. Depuis ELAG-1b (`M-ARCH-10`), le hook livré est extrait de `08-hooks-TEMPLATE.md` (source unique) et `tests/sdlc-init-test.sh` vérifie son comportement au schéma réel.
+
+→ Mise à jour 14/12/2026 (Sprint SDLC-45) : une entrée que le hook ne sait pas lire est désormais refusée (`M-HOOKS-10`) ; le mode d'échec silencieux de cette entrée se voit au premier appel.
+
 ---
 
 ## M-HOOKS-06 · Allowlist Bash lecture seule pendant blocage M-HOOKS-04 · v1.9+SDLC-18 · 19/06/2026
@@ -3160,6 +3167,8 @@ relecture.
 
 **Déclencheur de réouverture :** un faux positif qui bloque un usage légitime → affiner la regex.
 
+→ Mise à jour 14/12/2026 (Sprint SDLC-45) : la limite « une option placée entre `-f` et le motif (`pgrep -f -l x`) passe » est levée (`M-HOOKS-10`).
+
 ---
 
 ## M-PROC-62 · Chemins réels régénérés dans les PDR rédigés dans Claude.ai · v2.0+SDLC-34 · 20/11/2026
@@ -3327,3 +3336,88 @@ seule la revue adversariale n'est plus lue en taille XS et S.
 **Déclencheur de réouverture :** une étape sautée en clôture parce que son fichier n'a pas été lu ;
 `/retrospective` au-delà de 400 lignes ; `/reprise` au-delà de 5 000 tokens ; un changement de la limite de
 compaction de Claude Code.
+
+---
+
+## M-HOOKS-10 · Hook durci : entrée illisible refusée, poussée forcée et `rm` récursif sous leurs formes connues, deuxième couche `permissions.deny` · v2.0+SDLC-45 · 14/12/2026
+
+**Contexte :** inventaire du 13/12/2026, re-mesuré le 14/12 : aucun hook des projets du modèle ne bloquait les
+six contournements de la remontée `skills` 10/12-3 (`git -C . push --force`, `git push -fu`, `rm -fr .git`,
+`rm -r -f .git`, `rm -rf .claude`, JSON illisible) ; Job search laissait aussi passer `rm -rf .git`. Le hook de
+`skills` avait durci la poussée forcée, celui de Mangas le `rm` récursif ; aucun ne refusait une entrée
+illisible, qui sortait en 0 sans message — le mode d'échec de `M-HOOKS-05`.
+
+**Retenu :**
+1. Entrée illisible refusée (exit 2) : pas du JSON, `python3` absent, `tool_name` absent, ou Bash sans
+   `tool_input.command`. Échappatoire réservée à l'humain : `SDLC_HOOK_ENTREE_ILLISIBLE=avertir` dans
+   l'environnement de lancement de Claude Code, dont le hook hérite (https://code.claude.com/docs/en/hooks,
+   lu le 14/12/2026) ; en dernier recours `disableAllHooks`. Décision humaine du 14/12/2026.
+2. Poussée forcée : options globales de git avant `push` (`GIT_PUSH`, repris de `skills`), `-f` groupé,
+   continuation `\` recollée avant analyse.
+3. `rm` récursif : options avant la cible, dans tout ordre, cible n'importe où après elles dans le segment ; cibles
+   toujours protégées `/`, `/*`, `~`, `.`, `*`, `.git`, `.claude`, plus `DOSSIERS_CRITIQUES` propre au projet ;
+   sous-chemins couverts pour `.git` et `DOSSIERS_CRITIQUES` (`.git/hooks`, `src/*`), comme avant ce sprint ;
+   borne de fin qui laisse passer `src-old` (repris de Mangas, élargi).
+4. `pgrep -f` : une option entre `-f` et le motif ne masque plus le motif (limite de `M-HOOKS-09` levée).
+   La valeur d'une option courte (`-u root`) n'est pas prise pour le motif.
+5. Section `[ACTIVER]` venv : la commande doit passer par `.venv/bin/` ; `$VIRTUAL_ENV` n'est plus testé.
+6. Deuxième couche : 4 règles `permissions.deny` sur la poussée forcée dans le `settings.json` livré (`08` §2,
+   `sdlc-init.sh`) et dans celui de ce dépôt. Claude Code applique une règle `deny` quel que soit le résultat
+   d'un hook PreToolUse (https://code.claude.com/docs/en/permissions, lu le 14/12/2026). Décision humaine du
+   14/12/2026.
+7. Hook livré et hook de ce dépôt : 50 cas dans `tests/sdlc-init-test.sh` (28 bloqués, 15 permis, 6 entrées, 1 sous-dossier critique),
+   chaînes dangereuses en deux morceaux.
+
+**Écarté :**
+- **Avertir seulement sur une entrée illisible** (hook de Mangas) — le hook redeviendrait muet sans que rien ne le signale.
+- **Refuser sans échappatoire** — un `python3` absent verrouillerait toute session sans recours écrit (`M-HOOKS-04`).
+- **Livrer un banc de test avec le gabarit** (proposition de 10/12-3) — décision humaine du 14/12/2026 : les cas
+  restent dans `tests/sdlc-init-test.sh` ; un projet se vérifie par `sdlc-inventaire.sh` (`M-PROC-64`).
+- **`CMDPOS` de `skills`** — aucune règle universelle n'en a besoin : la règle `rm` a sa propre classe de
+  préfixes (début, séparateur, espace, guillemet, `/`) ; il reste un réglage local de `skills` (npm, sudo).
+- **`deny` sans hook** — une règle `deny` ne voit que la forme écrite : `git -C . push` lui échappe (doc citée).
+- **Réécrire le hook en Python avec un vrai découpage shell** — changement de conception, hors portée d'un correctif.
+
+**Limites connues :** le hook lit le texte : un motif cité (message de commit, `echo`) est bloqué ;
+`git rm -r --cached .` et `git rm -r` sur un dossier critique sont bloqués ; passent : `rm -rf .claude/hooks`, un `rm` appelé par une variable,
+`find … -delete`, une option après la cible (`rm .git -rf`), le dépôt désigné autrement (`..`, chemin absolu,
+`"$PWD/.git"`), `.claude/*`, une option de push entre guillemets (`"+main"`), et `git push -uf` pour la couche `deny` (le hook le bloque). L'échappatoire n'est réservée à
+l'humain que tant que l'agent ne modifie pas les réglages de Claude Code (`disableAllHooks`, clé `env`) : un
+filet, pas un confinement (`08` §4).
+
+**Raison :** un garde-fou dont on connaît six contournements n'arrête que l'agent qui ne les cherche pas ; un
+garde-fou qui ne lit plus son entrée n'arrête rien.
+
+**Impact fichiers :** `08` v1.8 (§1, §2, §Critères) · `.claude/hooks/pre-tool-bash.sh` 2.3.0 ·
+`.claude/settings.json` · `sdlc-init.sh` · `tests/sdlc-init-test.sh` · `06-PDR-bootstrap.md` ·
+`docs/MODE-OPERATOIRE.html` · `modele/skills/sdlc-sync/SKILL.md` · `docs/pages/concepts.md`, `hooks.md`.
+
+**Déclencheur de réouverture :** une session verrouillée par « entrée du hook illisible » ; un faux positif qui
+bloque un usage légitime (affiner la regex) ; un contournement nouveau relevé par une remontée ou par l'inventaire.
+
+---
+
+## M-PROC-64 · `sdlc-inventaire.sh` versé au dépôt : critère de sortie commun des phases · v2.0+SDLC-45 · 14/12/2026
+
+**Contexte :** l'inventaire du 13/12/2026 a été produit par un script resté sur le poste
+(`~/Downloads/Sandbox/sdlc-inventaire.sh`) ; le plan de match (`claude/plan-de-match-SDLC.md`, projet Claude.ai)
+en fait le critère de sortie de chaque phase. Hors dépôt, il n'était ni relu ni testé, et sa colonne
+« Remontées » comptait 0 pour Job search.
+
+**Retenu :** le script vit à la racine, à côté de `sdlc-project-check.sh` ; lecture seule (aucune écriture,
+aucun `git fetch`) ; sans 2e argument, il lit le dépôt SDLC qui le contient (même correctif que
+`sdlc-delta.sh`, SDLC-42) ; « Remontées » compte les lignes au statut ouvert et les entrées
+`[SDLC_CANDIDATE] JJ/MM-N`, même en gras ; trois cas dans `tests/sdlc-init-test.sh` sur un projet bootstrappé.
+Décision humaine du 14/12/2026 (versé dans ce sprint, avec le hook qu'il mesure).
+
+**Écarté :**
+- **Sprint séparé** — décision humaine : le versement accompagne le hook qu'il mesure.
+- **Garder l'outil sur le poste** — l'outil qui dit qu'une phase est finie ne serait ni versionné ni testé.
+
+**Raison :** l'outil qui décide qu'une phase est finie se relit et se teste comme le reste.
+
+**Impact fichiers :** `sdlc-inventaire.sh` (nouveau), `tests/sdlc-init-test.sh`, `README.md` (arbre),
+`docs/pages/modules.md`, `modele/skills/sdlc-sync/SKILL.md`.
+
+**Déclencheur de réouverture :** une colonne qui ne compte pas ce qu'elle annonce sur un projet réel ; un
+projet tenu hors du dossier parent.

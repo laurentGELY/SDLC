@@ -2,6 +2,17 @@
 
 ---
 
+## [v2.0+SDLC-45] — 2026-12-14 · Sprint Fix S (total M) · Hook durci, entrée illisible refusée, deuxième couche `deny`, inventaire versé
+- **`modele/templates/08-hooks-TEMPLATE.md` v1.8** et **`.claude/hooks/pre-tool-bash.sh` 2.3.0** : entrée illisible refusée (échappatoire humaine `SDLC_HOOK_ENTREE_ILLISIBLE=avertir`) ; poussée forcée vue après les options globales de git, avec `-f` groupé ou sur une ligne continuée ; `rm` récursif vu dans tout ordre d'options, `.claude` et la racine protégés ; `pgrep -f -l` ; section venv fondée sur `.venv/bin/` (`M-HOOKS-10`)
+- **`sdlc-init.sh`**, **`.claude/settings.json`** : 4 règles `permissions.deny` sur la poussée forcée (aucune clé `permissions` auparavant)
+- **`sdlc-inventaire.sh`** (nouveau à la racine) : inventaire en lecture seule des projets, compte des remontées corrigé (`M-PROC-64`)
+- **`sdlc-project-check.sh`** : crée `docs/` et ne réécrit plus un `docs/CLAUDE_PROJECT.md` existant
+- **`06-PDR-bootstrap.md`**, **`docs/MODE-OPERATOIRE.html`** : smoke test au schéma réel, avec un cas refusé · **`modele/skills/sdlc-sync/SKILL.md` v2.7** : blocs `[UNIVERSEL]` et règles `deny` vérifiés par l'inventaire
+- **`07-DECISIONS-SDLC.md`** : `M-HOOKS-10`, `M-PROC-64`, mises à jour sous `M-HOOKS-05`, `M-HOOKS-09`, `M-PROC-24` · **`docs/pages/`**, **`docs/SPEC.html`**, **`README.md`**, **`docs/ROADMAP.md`**, **`docs/CLAUDE_PROJECT.md`**
+- **Tests** : `bash sdlc-validate.sh` 12/12 · `bash tests/sdlc-validate-test.sh` 48/48 · `bash tests/sdlc-init-test.sh` 165/165 (73 cas ajoutés) · inventaire : ce dépôt passe de `0/6` à `6/6 · témoins OK` · effet des règles `deny` en session réelle : à voir après le push
+- **Corrections ajustées vs spec** — sous-chemins de `.git` et des dossiers critiques gardés bloqués, trois formes de `rm` et un faux positif `pgrep` corrigés après la revue adversariale (détail dans la spec)
+  - Fichiers à relire dans Claude.ai : `06-PDR-bootstrap.md`, `07-DECISIONS-SDLC.md`
+
 ## [v2.0+SDLC-44] — 2026-12-13 · Sprint Fix XS/S · `/wrap-up` étape 3 : plus de « ✅ spec propre » sur une spec absente ou vide
 - **`modele/templates/03-wrap-up-etapes/3-documentation.md` v2.7** et skill installé : la recherche de placeholders vérifie d'abord que la spec existe et n'est pas vide
 - **`tests/sdlc-init-test.sh`** : la commande livrée est extraite puis exécutée sur 4 specs (absente, vide, sans marqueur, avec case ouverte)

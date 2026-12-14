@@ -344,3 +344,15 @@ Date : 13/12/2026 (Sprint SDLC-44)
 Commande : `grep -rnE '\|\| echo "✅' modele .claude/skills` → vide attendu
 Résultat observé : `grep` sort en 2 si le fichier manque et en 1 s'il est vide ; la branche `||` affiche le succès dans les deux cas
 Conclusion : tester d'abord `[ -s <fichier> ]`, puis `if / elif / else` ; `&& … ||` n'est pas un `if`
+
+## Symptôme : une regex de hook « durcie » laisse passer une forme que l'ancienne bloquait
+Date : 14/12/2026 (Sprint SDLC-45)
+Commande : `git show HEAD:.claude/hooks/pre-tool-bash.sh > <dossier temporaire>/avant.sh`, puis passer la même liste de commandes (en JSON, depuis un fichier) à `avant.sh` et au hook actuel, et comparer les codes de sortie
+Résultat observé : la suite de tests était verte, alors que les sous-chemins de `.git`, `\rm`, une redirection collée et `/.git` étaient passés de 2 à 0
+Conclusion : une règle réécrite se compare à la précédente sur une liste de formes voisines, pas seulement aux cas prévus ; tout passage de 2 à 0 est voulu et écrit, ou corrigé
+
+## Symptôme : un script « en lecture seule » modifie `.git/index` des dépôts qu'il lit
+Date : 14/12/2026 (Sprint SDLC-45)
+Commande : `stat -c '%i %Y' .git/index` avant et après `git status --porcelain`
+Résultat observé : inode et date changés quand les dates de fichiers avaient bougé
+Conclusion : `export GIT_OPTIONAL_LOCKS=0` dans un script qui ne fait que lire

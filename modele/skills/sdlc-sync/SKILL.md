@@ -3,7 +3,7 @@ name: sdlc-sync
 description: Alignement du projet sur une nouvelle version du modèle SDLC. Utiliser quand le modèle a évolué ou sur demande.
 ---
 # sdlc-sync — SKILL
-<!-- Template SDLC v2.6 · Destination : .claude/skills/sdlc-sync/SKILL.md dans le repo cible -->
+<!-- Template SDLC v2.7 · Destination : .claude/skills/sdlc-sync/SKILL.md dans le repo cible -->
 <!-- Générique — copier tel quel, zéro adaptation -->
 
 Aligne la gouvernance du projet courant sur la version SDLC indiquée dans les sources.
@@ -58,8 +58,11 @@ ls specs/sprint-template.md specs/SPEC.md 2>/dev/null
 ```
 
 **Mécanismes du bootstrap à aligner (`M-ARCH-10`)** — chacun est un écart s'il manque :
-regex de poussée forcée du bloc `[UNIVERSEL]` de `08` (option cherchée dans le seul segment
-du push) · `.gitignore` avec `.env`, `.claude/sprint-memory.md`, `.claude/settings.local.json` ·
+blocs `[UNIVERSEL]` de `08` (entrée illisible refusée, poussée forcée y compris `git -C . push` et
+`-fu`, `rm` récursif, `pkill`/`pgrep` — `M-HOOKS-10`) : fusionnés dans le hook du projet sans toucher à
+ses règles propres, puis vérifiés par `bash <toolkit>/sdlc-inventaire.sh <dossier parent>` →
+`6/6 · témoins OK` sur la ligne du projet · `permissions.deny` de `08` §2 dans `.claude/settings.json` ·
+`.gitignore` avec `.env`, `.claude/sprint-memory.md`, `.claude/settings.local.json` ·
 frontmatter `name`/`description` de chaque skill · `pre-compact.sh` et ses entrées `PreCompact` ·
 un skill par skill du modèle (`modele/skills/<nom>/SKILL.md`) et par template de skill
 (`modele/templates/NN-*-SKILL-TEMPLATE.md`), dont `/help` (`modele/skills/help/SKILL.md`, copié tel quel —

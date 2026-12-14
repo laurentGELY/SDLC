@@ -4,7 +4,7 @@
 
 Pour mener des projets avec Claude Code sur la durée (plusieurs sprints, plusieurs projets) avec des preuves plutôt que des promesses. Markdown et bash, sans autre dépendance. Extrait d'un pipeline LLM en production quotidienne, où les mêmes erreurs d'agent revenaient d'un sprint à l'autre.
 
-**Version courante : v2.0+SDLC-44** · Licence MIT
+**Version courante : v2.0+SDLC-45** · Licence MIT
 
 ---
 
@@ -122,7 +122,7 @@ bash sdlc-validate.sh && bash tests/sdlc-validate-test.sh && bash tests/sdlc-ini
 sdlc-toolkit/
 ├── 00-CONTEXT.md · 06-PDR-bootstrap.md · 07-DECISIONS-SDLC.md · 12-audit-externe-TEMPLATE.md
 ├── modele/templates/ · modele/skills/     # ce que reçoivent les projets (M-ARCH-12)
-├── sdlc-init.sh · sdlc-validate.sh · sdlc-delta.sh · sdlc-project-check.sh · sdlc-token-usage.sh
+├── sdlc-init.sh · sdlc-validate.sh · sdlc-delta.sh · sdlc-project-check.sh · sdlc-token-usage.sh · sdlc-inventaire.sh
 ├── tests/                                 # suites du validateur et du bootstrap
 ├── CLAUDE.md · STANDARDS.md · CHANGELOG.md · .claude/ · specs/   # le modèle appliqué à ce dépôt
 └── docs/                                  # site, audits externes, SPEC.html, MODE-OPERATOIRE.html

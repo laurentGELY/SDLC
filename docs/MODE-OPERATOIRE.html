@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- SDLC version : v2.0+SDLC-44 · aligné le 13/12/2026 -->
+<!-- SDLC version : v2.0+SDLC-45 · aligné le 14/12/2026 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SDLC Toolkit — Mode opératoire</title>
@@ -629,7 +629,7 @@
 │       └── sdlc-sync/SKILL.md        <span class="comment"># → .claude/skills/sdlc-sync/SKILL.md</span>
 ├── <span class="cmd">sdlc-init.sh</span>                      <span class="comment"># Script bootstrap — point d'entrée principal</span>
 ├── <span class="cmd">sdlc-validate.sh</span>                  <span class="comment"># Vérifie la cohérence du modèle</span>
-├── sdlc-delta.sh · sdlc-project-check.sh · sdlc-token-usage.sh
+├── sdlc-delta.sh · sdlc-project-check.sh · sdlc-token-usage.sh · sdlc-inventaire.sh
 └── docs/
     ├── <span class="ok">MODE-OPERATOIRE.html</span>          <span class="comment"># Ce document</span>
     ├── SPEC.html                     <span class="comment"># Spec fonctionnelle du modèle</span>
@@ -749,8 +749,10 @@ grep "\[→ ADAPTER\]\|\[Nom du projet\]\|\[ACTIVER\|\[À REMPLIR\]" \
       <pre><span class="comment"># Vérification finale</span>
 grep "SDLC version" CLAUDE.md STANDARDS.md   <span class="comment"># doit afficher vX.Y</span>
 grep "\[→ ADAPTER\]" CLAUDE.md STANDARDS.md  <span class="comment"># doit être vide</span>
+echo '{"tool_name":"Bash","tool_input":{"command":"echo ok"}}' \
+  | bash .claude/hooks/pre-tool-bash.sh; echo $?   <span class="comment"># 0 attendu</span>
 echo '{"tool":"bash","input":{"command":"echo ok"}}' \
-  | bash .claude/hooks/pre-tool-bash.sh       <span class="comment"># doit retourner exit 0</span>
+  | bash .claude/hooks/pre-tool-bash.sh; echo $?   <span class="comment"># 2 attendu : ancien schéma refusé (M-HOOKS-10)</span>
 
 <span class="comment"># Commit</span>
 git add -A
@@ -762,7 +764,7 @@ git commit -m "chore: bootstrap SDLC vX.Y"  <span class="comment"># vX.Y = versi
       <div class="callout-icon">✅</div>
       <div class="callout-body">
         <strong>Critères d'acceptation</strong>
-        <p>Marqueur <code>SDLC version</code> présent · zéro placeholder résiduel (dont <code>[À REMPLIR]</code> de la barre qualité) · hook smoke test exit 0 · <code>CHANGELOG.md</code> avec entrée Sprint 0 · <code>docs/ROADMAP.md</code> avec Sprint 1 en §Now.</p>
+        <p>Marqueur <code>SDLC version</code> présent · zéro placeholder résiduel (dont <code>[À REMPLIR]</code> de la barre qualité) · hook : <code>echo ok</code> → 0, ancien schéma → 2 · <code>CHANGELOG.md</code> avec entrée Sprint 0 · <code>docs/ROADMAP.md</code> avec Sprint 1 en §Now.</p>
       </div>
     </div>
   </section>
@@ -1038,8 +1040,9 @@ Remontées ?  : [candidats SDLC_CANDIDATE si trouvés]</pre>
         <tr><td>sdlc-init.sh</td><td>Bootstrap mécanique d'un nouveau projet — lancé depuis la racine du projet cible</td></tr>
         <tr><td>sdlc-validate.sh</td><td>Vérifie la cohérence du modèle lui-même — lecture seule</td></tr>
         <tr><td>sdlc-delta.sh</td><td>Pré-calcule l'écart de version d'un projet cible pour le PDR de <code>/sdlc-sync</code></td></tr>
-        <tr><td>sdlc-project-check.sh</td><td>Génère ou met à jour <code>docs/CLAUDE_PROJECT.md</code></td></tr>
+        <tr><td>sdlc-project-check.sh</td><td>Génère <code>docs/CLAUDE_PROJECT.md</code> s'il est absent, sinon affiche le delta</td></tr>
         <tr><td>sdlc-token-usage.sh</td><td>Mesure la consommation de tokens réelle depuis les transcripts Claude Code</td></tr>
+        <tr><td>sdlc-inventaire.sh</td><td>Inventaire en lecture seule des projets d'un dossier parent : version du modèle, hook (contournements bloqués · témoins), état git, composition, remontées ouvertes</td></tr>
       </tbody>
     </table>
   </section>

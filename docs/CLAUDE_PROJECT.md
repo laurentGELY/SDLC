@@ -55,6 +55,7 @@ copiée dans ce dépôt (public).
 | `docs/SPEC.html` | HTML — non chargeable comme Project File |
 | `sdlc-init.sh` | Script bash — contexte limité dans Claude.ai (taille : `wc -l sdlc-init.sh`) |
 | `sdlc-project-check.sh` | Script bash — contenu dans 06-PDR-bootstrap.md |
+| `sdlc-inventaire.sh` | Script bash — sa sortie se transmet, pas son code |
 | `sdlc-validate.sh` | Script bash — contexte limité dans Claude.ai, sa spec complète est dans `specs/Sprints/sprint-ECO-1-sdlc-validate.md` |
 | `tests/sdlc-validate-test.sh` | Script bash — suite de tests du validateur, spec dans `specs/Sprints/sprint-ECO-7-durcissement-validate.md` |
 | `tests/sdlc-init-test.sh` | Script bash — test de bout en bout du bootstrap, spec dans `specs/Sprints/sprint-ELAG-1b-fix-bootstrap.md` |
@@ -112,3 +113,6 @@ Delta vérifié : 5 nouveaux fichiers à synchroniser, `modele/templates/03-wrap
 
 ## Dernière vérification : 13/12/2026 · Sprint SDLC-44 wrap-up
 Delta vérifié : aucun nouveau fichier à synchroniser (la spec SDLC-44 suit la règle des specs). Fichiers déjà synchronisés modifiés : `07-DECISIONS-SDLC.md`, `CHANGELOG.md`, `modele/templates/03-wrap-up-etapes/3-documentation.md`. "Sync now" après le push.
+
+## Dernière vérification : 14/12/2026 · Sprint SDLC-45 wrap-up
+Delta vérifié : `sdlc-inventaire.sh` (nouveau) ajouté aux fichiers exclus ci-dessus ; la spec SDLC-45 suit la règle des specs. Fichiers déjà synchronisés modifiés : `06-PDR-bootstrap.md`, `07-DECISIONS-SDLC.md`, `CHANGELOG.md`, gabarit `08` et `modele/skills/sdlc-sync/SKILL.md` (filtre `/modele/`). "Sync now" après le push.

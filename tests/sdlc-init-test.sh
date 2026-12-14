@@ -98,8 +98,9 @@ missing_skills() {
   skill_dests "$1" | while read -r d; do [ -f "$2/$d" ] || echo "$d"; done
 }
 
-P="git pu""sh"; F="--for""ce"
+P="git pu""sh"; F="--for""ce"; Q="pu""sh"
 K="pk""ill"; G="pg""rep"   # M-HOOKS-09 (S56-3)
+R="r""m"                   # M-HOOKS-10 : rm récursif écrit en deux morceaux, comme la poussée forcée
 BLOCKED=(
   "$P $F"
   "$P origin main $F"
@@ -108,19 +109,66 @@ BLOCKED=(
   "$P origin main -f"
   "$P ${F}-with-lease origin main"
   "$P origin +main"
+  "git -C . $Q $F origin main"
+  "$P -fu origin main"
+  "$P origin main \\"$'\n'"  $F"
   "$K -f foo"
   "$G -f foo"
   "$K -9f foo"
   "/usr/bin/$G -f foo"
+  "$G -f -l foo"
+  "$G -f -l -u root foo"
+  "$R -rf .git"
+  "$R -fr .git"
+  "$R -r -f .git"
+  "$R --recursive --force .git"
+  "$R -rf build .git"
+  "$R -rf .git/hooks"
+  "$R -rf .git/*"
+  "\\$R -rf .git"
+  "$R -rf .git>/dev/null"
+  "$R -rf /.git"
+  "$R -rf .claude"
+  "$R -rf ."
 )
 ALLOWED=(
   "$P origin main"
   "$P origin main && git worktree remove $F ../x"
   "$P origin main; rm -f origin.txt"
+  "$P --follow-tags origin main"
+  "$P origin feature-fix"
   "echo ok"
+  "ls -la"
   "$K foo"
   "$G -f '^foo'"
+  "$G -f -l '^foo'"
+  "$G -f -u root '^foo'"
+  "$G -f -P 123 '^foo'"
+  "$R -rf build"
+  "$R -rf .git-old"
+  "$R -rf node_modules/.cache"
 )
+
+# entree_rc <hook> <entrée brute> [VAR=valeur] : code de sortie du hook sur une entrée passée telle quelle.
+entree_rc() {
+  printf '%s' "$2" | env ${3:-} bash "$1" >/dev/null 2>&1
+  echo $?
+}
+entree_case() { # entree_case <étiquette> <exit attendu> <hook> <entrée brute> [VAR=valeur]
+  local rc; rc=$(entree_rc "$3" "$4" "${5:-}")
+  if [ "$rc" = "$2" ]; then pass "$1"; else fail "$1 (exit=$rc, attendu $2)"; fi
+}
+# M-HOOKS-10 : une entrée que le hook ne sait pas lire est refusée ; l'échappatoire humaine la laisse passer.
+entree_cases() { # entree_cases <hook> <étiquette>
+  local h="$1" tag="$2" rc
+  entree_case "$tag refuse un JSON illisible" 2 "$h" 'pas du json'
+  entree_case "$tag refuse l'ancien schéma {tool, input}" 2 "$h" '{"tool":"bash","input":{"command":"echo ok"}}'
+  entree_case "$tag laisse passer un autre outil sans command (Edit)" 0 "$h" '{"hook_event_name":"PreToolUse","tool_name":"Edit","tool_input":{"file_path":"/tmp/x"}}'
+  entree_case "$tag : SDLC_HOOK_ENTREE_ILLISIBLE=avertir → laisse passer" 0 "$h" 'pas du json' SDLC_HOOK_ENTREE_ILLISIBLE=avertir
+  rc=$( python3() { return 127; }; export -f python3; entree_rc "$h" '{"tool_name":"Bash","tool_input":{"command":"ls"}}' )
+  if [ "$rc" = "2" ]; then pass "$tag refuse quand python3 manque"; else fail "$tag refuse quand python3 manque (exit=$rc)"; fi
+  entree_case "$tag bloque malgré un caractère non encodable (\\ud800)" 2 "$h" '{"tool_name":"Bash","tool_input":{"command":"'"$R"' -rf .git # \ud800"}}'
+}
 
 hook_cases() { # hook_cases <hook> <étiquette>
   local h="$1" tag="$2" c rc
@@ -167,10 +215,14 @@ if [ "${DATES:-0}" -eq 4 ]; then pass "4 placeholders de date intacts dans les g
 echo ""
 echo "Hook pre-tool-bash livré"
 hook_cases "$B/.claude/hooks/pre-tool-bash.sh" "livré"
+entree_cases "$B/.claude/hooks/pre-tool-bash.sh" "livré"
+entree_case "livré bloque un sous-chemin de dossier critique (src/module)" 2 "$B/.claude/hooks/pre-tool-bash.sh" '{"tool_name":"Bash","tool_input":{"command":"'"$R"' -rf src/module"}}'
 
 echo ""
 echo "Hook pre-tool-bash vivant (dépôt SDLC)"
 hook_cases "$REPO_ROOT/.claude/hooks/pre-tool-bash.sh" "vivant"
+entree_cases "$REPO_ROOT/.claude/hooks/pre-tool-bash.sh" "vivant"
+entree_case "vivant bloque un sous-chemin de dossier critique (specs/Sprints)" 2 "$REPO_ROOT/.claude/hooks/pre-tool-bash.sh" '{"tool_name":"Bash","tool_input":{"command":"'"$R"' -rf specs/Sprints"}}'
 
 echo ""
 echo "Source unique et pre-compact"
@@ -186,6 +238,15 @@ h=json.load(open(sys.argv[1]))['hooks']
 m={e.get('matcher') for e in h['PreCompact']}
 assert {'manual','auto'} <= m
 " "$B/.claude/settings.json"
+# M-HOOKS-10 : deuxième couche permissions.deny, mêmes règles dans 08 §2, le projet livré et ce dépôt.
+check "settings.json : 4 règles permissions.deny sur la poussée forcée, identiques dans 08 §2, livré et vivant" python3 -c "
+import json,re,sys
+ref=[json.loads(b) for b in re.findall(r'\x60\x60\x60json\n(.*?)\n\x60\x60\x60', open(sys.argv[1]).read(), re.S) if '\"deny\"' in b]
+assert len(ref)==1, len(ref)
+d=ref[0]['permissions']['deny']
+assert len(d)==4 and all(r.startswith('Bash(git '+'pu'+'sh') for r in d), d
+assert all(json.load(open(f))['permissions']['deny']==d for f in sys.argv[2:]), d
+" "$REPO_ROOT/modele/templates/08-hooks-TEMPLATE.md" "$B/.claude/settings.json" "$REPO_ROOT/.claude/settings.json"
 
 # Smoke test : un hook inopérant dans 08 doit faire échouer le bootstrap.
 FX=$(make_fixture smoke)
@@ -309,6 +370,27 @@ moved_out=$(cd "$TEST_ROOT" && bash "$MOVED/sdlc-delta.sh" "$OLD" 2>&1)
 check "toolkit déplacé → sa propre version" grep -qF 'Toolkit  : v9.9+DEMO' <<<"$moved_out"
 check "toolkit déplacé → ses propres templates" grep -qF "TEMPLATES SOURCE  ($MOVED)" <<<"$moved_out"
 check "toolkit déplacé → aucun template MANQUANT" bash -c '! grep -q MANQUANT <<<"$1"' _ "$moved_out"
+
+# ─── sdlc-project-check.sh (remontées skills 10/12-2 et 11/12-1) ─────────────
+
+echo ""
+echo "sdlc-project-check.sh"
+PCK="$TEST_ROOT/project-check"; mkdir -p "$PCK"
+( cd "$PCK" && bash "$REPO_ROOT/sdlc-project-check.sh" "Test" ) >/dev/null 2>&1
+check "projet sans docs/ → docs/CLAUDE_PROJECT.md créé" test -s "$PCK/docs/CLAUDE_PROJECT.md"
+check "aucun dossier doc/ créé" test ! -e "$PCK/doc"
+echo "réglage local du projet" >> "$PCK/docs/CLAUDE_PROJECT.md"; cp "$PCK/docs/CLAUDE_PROJECT.md" "$TEST_ROOT/claude-project-avant.md"
+( cd "$PCK" && bash "$REPO_ROOT/sdlc-project-check.sh" "Test" ) >/dev/null 2>&1
+check "docs/CLAUDE_PROJECT.md existant conservé au 2e lancement" cmp -s "$TEST_ROOT/claude-project-avant.md" "$PCK/docs/CLAUDE_PROJECT.md"
+
+# ─── sdlc-inventaire.sh (M-PROC-64 : critère de sortie des phases) ──────────
+
+echo ""
+echo "sdlc-inventaire.sh"
+INV=$(bash "$REPO_ROOT/sdlc-inventaire.sh" "$TEST_ROOT" 2>/dev/null)
+check "inventaire sans 2e argument → version du dépôt qui le contient ($VERSION)" grep -qF "modèle courant : **$VERSION**" <<<"$INV"
+check "inventaire : projet bootstrappé → hook 6/6 · témoins OK" bash -c 'grep -F "| \`ref\` | dépôt |" <<<"$1" | grep -qF "| 6/6 · témoins OK |"' _ "$INV"
+check "inventaire : projet bootstrappé → Remontées « 0 ouvertes · 0 entrées »" bash -c 'grep -F "| \`ref\` |" <<<"$1" | grep -qF "| 0 ouvertes · 0 entrées |"' _ "$INV"
 
 # ─── BILAN ───────────────────────────────────────────────────────────────────
 
