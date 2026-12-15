@@ -37,7 +37,7 @@ Six scripts bash à la racine, chacun autonome :
 | `sdlc-delta.sh` | Pré-calcule l'écart de version d'un projet cible pour co-construire le PDR de `/sdlc-sync` (`M-PROC-25`) |
 | `sdlc-project-check.sh` | Génère `docs/CLAUDE_PROJECT.md` s'il est absent, sinon affiche le delta (fichiers de gouvernance à synchroniser dans Claude.ai) |
 | `sdlc-token-usage.sh` | Mesure la consommation de tokens réelle depuis les transcripts Claude Code (`M-PROC-36`) |
-| `sdlc-inventaire.sh` | Inventaire en lecture seule des projets d'un dossier parent : version du modèle, hook (contournements bloqués · témoins), état git, composition, remontées ouvertes (`M-PROC-64`) |
+| `sdlc-inventaire.sh` | Inventaire en lecture seule des projets d'un dossier parent : version du modèle, hook (contournements bloqués · témoins, déclaration relative signalée), état git, composition, remontées ouvertes (`M-PROC-64`) |
 
 ### Les contrôles de `sdlc-validate.sh`
 

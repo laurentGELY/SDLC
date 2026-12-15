@@ -4,7 +4,7 @@
 
 Pour mener des projets avec Claude Code sur la durée (plusieurs sprints, plusieurs projets) avec des preuves plutôt que des promesses. Markdown et bash, sans autre dépendance. Extrait d'un pipeline LLM en production quotidienne, où les mêmes erreurs d'agent revenaient d'un sprint à l'autre.
 
-**Version courante : v2.0+SDLC-45** · Licence MIT
+**Version courante : v2.0+SDLC-46** · Licence MIT
 
 ---
 

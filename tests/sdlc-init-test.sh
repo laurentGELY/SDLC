@@ -219,6 +219,26 @@ entree_cases "$B/.claude/hooks/pre-tool-bash.sh" "livré"
 entree_case "livré bloque un sous-chemin de dossier critique (src/module)" 2 "$B/.claude/hooks/pre-tool-bash.sh" '{"tool_name":"Bash","tool_input":{"command":"'"$R"' -rf src/module"}}'
 
 echo ""
+echo "Sections d'installation [ACTIVER] décommentées (copie du hook livré)"
+# apt-first, venv, npm : motif en position de commande ; une phrase qui cite la commande passe
+# (remontée LettreInfo 14/12-1, mise à jour de M-HOOKS-10).
+ACT="$TEST_ROOT/hook-installation.sh"
+awk '/\[ACTIVER si politique apt-first\]/{f=1} f && /^# \[ACTIVER/ && !/apt-first|venv|npm/{f=0} f && /^# (POS_CMD=|if |fi$|  )/{sub(/^# /, "")} {print}' \
+  "$B/.claude/hooks/pre-tool-bash.sh" > "$ACT"
+check "sections d'installation décommentées : 3 POS_CMD actifs" test "$(grep -c '^POS_CMD=' "$ACT")" -eq 3
+for c in "pip install requests" "cd src && pip install -r requirements.txt" "sudo -u root pip3 install x" \
+         "/usr/bin/pip3 install x" "python3 -m pip install x" "PIP_INDEX_URL=x pip install y" \
+         "for p in a b; do pip install \$p; done" "pip install --break-system-packages x" "cd web && yarn add x" \
+         "timeout 120 pip install x" "if pip install x; then echo ok; fi" "! pip install x"; do
+  rc=$(hook_rc "$ACT" "$c"); if [ "$rc" = "2" ]; then pass "installation bloque : $c"; else fail "installation bloque : $c (exit=$rc)"; fi
+done
+for c in ".venv/bin/pip install x" "source .venv/bin/activate && pip install x" "echo \"pip install x\"" \
+         "git commit -m \"doc : pip install interdit hors venv\"" "grep -n \"pip install\" README.md" \
+         "echo 'npm install est interdit'" "pip show x" "timeout 120 .venv/bin/pip install x"; do
+  rc=$(hook_rc "$ACT" "$c"); if [ "$rc" = "0" ]; then pass "installation laisse passer : $c"; else fail "installation laisse passer : $c (exit=$rc)"; fi
+done
+
+echo ""
 echo "Hook pre-tool-bash vivant (dépôt SDLC)"
 hook_cases "$REPO_ROOT/.claude/hooks/pre-tool-bash.sh" "vivant"
 entree_cases "$REPO_ROOT/.claude/hooks/pre-tool-bash.sh" "vivant"
@@ -229,9 +249,17 @@ echo "Source unique et pre-compact"
 check "sdlc-init.sh ne lit plus le champ input" bash -c "! grep -qF \"get('input'\" '$REPO_ROOT/sdlc-init.sh'"
 check "sdlc-init.sh sans copie inline du hook (heredoc HOOK)" bash -c "! grep -qE \"<< *'HOOK'\" '$REPO_ROOT/sdlc-init.sh'"
 check "pre-compact.sh présent et exécutable" test -x "$B/.claude/hooks/pre-compact.sh"
-PC_RC=$(echo '{"hook_event_name":"PreCompact","compaction_reason":"manual","context_used_tokens":1,"context_limit_tokens":2,"estimated_tokens_freed":1,"transcript_path":"-"}' \
-  | ( cd "$B" && bash .claude/hooks/pre-compact.sh ) >/dev/null 2>&1; echo $?)
+# Schéma de la doc Claude Code lue le 14/12/2026 (trigger, custom_instructions) ; hook lancé depuis un
+# sous-dossier, comme après un cd dans la session : le checkpoint va dans la mémoire de la racine (M-HOOKS-11).
+mkdir -p "$B/specs"; printf '# Sprint T\n# Spec : t\n' > "$B/.claude/sprint-memory.md"
+PC_RC=$(echo '{"hook_event_name":"PreCompact","trigger":"manual","custom_instructions":null,"transcript_path":"/tmp/a b/t.jsonl"}' \
+  | ( cd "$B/specs" && CLAUDE_PROJECT_DIR="$B" bash -c '"$CLAUDE_PROJECT_DIR"/.claude/hooks/pre-compact.sh' ) >/dev/null 2>&1; echo $?)
 if [ "$PC_RC" = "0" ]; then pass "pre-compact.sh sort en 0 sur un JSON PreCompact"; else fail "pre-compact.sh sort en 0 sur un JSON PreCompact (exit=$PC_RC)"; fi
+check "pre-compact.sh lancé depuis un sous-dossier : CHECKPOINT trigger=manual dans la mémoire de la racine" \
+  grep -qF 'CHECKPOINT — compaction trigger=manual — transcript : `/tmp/a b/t.jsonl`' "$B/.claude/sprint-memory.md"
+echo '{"hook_event_name":"PreCompact","compaction_reason":"auto","transcript_path":"-"}' | ( cd "$B" && bash .claude/hooks/pre-compact.sh ) >/dev/null 2>&1
+check "pre-compact.sh : compaction_reason lu en repli (schéma SDLC-23)" grep -qF 'CHECKPOINT — compaction trigger=auto' "$B/.claude/sprint-memory.md"
+rm -f "$B/.claude/sprint-memory.md"; rmdir "$B/specs" 2>/dev/null
 check "settings.json valide avec PreCompact manual et auto" python3 -c "
 import json,sys
 h=json.load(open(sys.argv[1]))['hooks']
@@ -247,6 +275,25 @@ d=ref[0]['permissions']['deny']
 assert len(d)==4 and all(r.startswith('Bash(git '+'pu'+'sh') for r in d), d
 assert all(json.load(open(f))['permissions']['deny']==d for f in sys.argv[2:]), d
 " "$REPO_ROOT/modele/templates/08-hooks-TEMPLATE.md" "$B/.claude/settings.json" "$REPO_ROOT/.claude/settings.json"
+# M-HOOKS-11 : toute déclaration de hook part de "$CLAUDE_PROJECT_DIR" (un chemin relatif est introuvable après un cd).
+check "hooks déclarés par \"\$CLAUDE_PROJECT_DIR\", aucun chemin relatif (08, livré, vivant)" python3 -c "
+import json,re,sys
+txt=open(sys.argv[1]).read()
+cmds=re.findall(r'\"command\": (\"(?:[^\"\\\\]|\\\\.)*\")', txt)
+cmds=[json.loads(c) for c in cmds if '.claude/hooks/' in c]
+for f in sys.argv[2:]:
+    for e in json.load(open(f))['hooks'].values():
+        cmds+=[k['command'] for x in e for k in x['hooks']]
+assert len(cmds)>=9 and all(c.startswith('\"\$CLAUDE_PROJECT_DIR\"/.claude/hooks/') for c in cmds), cmds
+" "$REPO_ROOT/modele/templates/08-hooks-TEMPLATE.md" "$B/.claude/settings.json" "$REPO_ROOT/.claude/settings.json"
+# onFailure (Claude Code ≥ 2.1.295) : « block » sur PreToolUse au plus ; jamais sur PreCompact (bloquerait la compaction).
+check "onFailure : « block » au plus sur PreToolUse, absent de PreCompact (livré, vivant)" python3 -c "
+import json,sys
+for f in sys.argv[1:]:
+    h=json.load(open(f))['hooks']
+    assert all('onFailure' not in k for x in h['PreCompact'] for k in x['hooks']), f
+    assert all(k.get('onFailure','block')=='block' for x in h['PreToolUse'] for k in x['hooks']), f
+" "$B/.claude/settings.json" "$REPO_ROOT/.claude/settings.json"
 
 # Smoke test : un hook inopérant dans 08 doit faire échouer le bootstrap.
 FX=$(make_fixture smoke)
@@ -387,10 +434,23 @@ check "docs/CLAUDE_PROJECT.md existant conservé au 2e lancement" cmp -s "$TEST_
 
 echo ""
 echo "sdlc-inventaire.sh"
+# Copie du projet bootstrappé avec des déclarations de hook relatives (état d'avant SDLC-46)
+cp -a "$B" "$TEST_ROOT/rel"
+python3 - "$TEST_ROOT/rel/.claude/settings.json" <<'PY'
+import json, sys
+p = sys.argv[1]; d = json.load(open(p))
+for e in d["hooks"].values():
+    for x in e:
+        for k in x["hooks"]:
+            k["command"] = k["command"].replace('"$CLAUDE_PROJECT_DIR"/', "")
+json.dump(d, open(p, "w"), indent=2)
+PY
 INV=$(bash "$REPO_ROOT/sdlc-inventaire.sh" "$TEST_ROOT" 2>/dev/null)
 check "inventaire sans 2e argument → version du dépôt qui le contient ($VERSION)" grep -qF "modèle courant : **$VERSION**" <<<"$INV"
 check "inventaire : projet bootstrappé → hook 6/6 · témoins OK" bash -c 'grep -F "| \`ref\` | dépôt |" <<<"$1" | grep -qF "| 6/6 · témoins OK |"' _ "$INV"
 check "inventaire : projet bootstrappé → Remontées « 0 ouvertes · 0 entrées »" bash -c 'grep -F "| \`ref\` |" <<<"$1" | grep -qF "| 0 ouvertes · 0 entrées |"' _ "$INV"
+check "inventaire : projet bootstrappé → câblé « oui »" bash -c 'grep -F "| \`ref\` | dépôt |" <<<"$1" | grep -qF "| 6/6 · témoins OK | oui | oui |"' _ "$INV"
+check "inventaire : déclaration relative → câblé « **relatif** » (M-HOOKS-11)" bash -c 'grep -F "| \`rel\` | dépôt |" <<<"$1" | grep -qF "| oui | **relatif** |"' _ "$INV"
 
 # ─── BILAN ───────────────────────────────────────────────────────────────────
 

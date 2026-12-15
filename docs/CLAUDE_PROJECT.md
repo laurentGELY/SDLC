@@ -116,3 +116,6 @@ Delta vérifié : aucun nouveau fichier à synchroniser (la spec SDLC-44 suit la
 
 ## Dernière vérification : 14/12/2026 · Sprint SDLC-45 wrap-up
 Delta vérifié : `sdlc-inventaire.sh` (nouveau) ajouté aux fichiers exclus ci-dessus ; la spec SDLC-45 suit la règle des specs. Fichiers déjà synchronisés modifiés : `06-PDR-bootstrap.md`, `07-DECISIONS-SDLC.md`, `CHANGELOG.md`, gabarit `08` et `modele/skills/sdlc-sync/SKILL.md` (filtre `/modele/`). "Sync now" après le push.
+
+## Dernière vérification : 14/12/2026 · Sprint SDLC-46 wrap-up
+Delta vérifié : aucun nouveau fichier à synchroniser (la spec SDLC-46 suit la règle des specs). Fichiers déjà synchronisés modifiés : `07-DECISIONS-SDLC.md`, `CHANGELOG.md`, `README.md`, gabarits `01` et `08`, `modele/skills/sdlc-sync/SKILL.md` (filtre `/modele/`). "Sync now" après le push.

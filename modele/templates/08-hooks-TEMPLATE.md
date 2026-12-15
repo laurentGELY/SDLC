@@ -1,5 +1,5 @@
 # Hooks Claude Code — Template Python · v1.0
-<!-- Template SDLC v1.8 · Destination : .claude/hooks/ dans le repo cible -->
+<!-- Template SDLC v1.9 · Destination : .claude/hooks/ dans le repo cible -->
 <!-- Généré au bootstrap · Complété au fil des sprints via boucle LESSONS_LEARNED -->
 
 > Les hooks rendent certaines règles non-négociables — indépendamment de la mémoire du modèle.
@@ -16,7 +16,7 @@
 
 | Hook | Rôle | Effet sur Claude Code | Source |
 |------|------|-----------------------|--------|
-| `PreToolUse` Bash — `pre-tool-bash.sh` | Garde bloquante | `exit 2` : commande refusée, message affiché à Claude Code — seul code qui bloque (`exit 1` ne bloque pas) | §1, en-tête du script et blocs `BLOQUÉ` |
+| `PreToolUse` Bash — `pre-tool-bash.sh` | Garde bloquante | `exit 2` : commande refusée, message affiché à Claude Code — seul code qui bloque (`exit 1` ne bloque pas, sauf `"onFailure": "block"` dans `settings.json` : §2) | §1, en-tête du script et blocs `BLOQUÉ` |
 | `PreToolUse` Bash — `pre-tool-bash.sh` | Avertissement | message `AVERTISSEMENT` sur stderr, la commande s'exécute | §1, bloc `AVERTISSEMENTS NON BLOQUANTS` |
 | `PostToolUse` Edit/Write *(optionnel)* | Transformation | reformate/corrige le fichier écrit (`\|\| true` : jamais bloquant) | §PostToolUse |
 | `PreCompact` *(optionnel)* | Observation | checkpoint dans `.claude/sprint-memory.md`, toujours `exit 0` — pas un gate | §PreCompact |
@@ -52,7 +52,8 @@ Grep de validation post-adaptation : `grep "\[ACTIVER" .claude/hooks/pre-tool-ba
 # Protocole Claude Code :
 #   exit 0  = autoriser
 #   exit 1  = NE bloque PAS — erreur non bloquante, la commande s'exécute
-#             (doc Claude Code hooks, vérifié 23/09/2026) → toujours exit 2 pour bloquer
+#             (doc Claude Code hooks, vérifié 23/09/2026) → toujours exit 2 pour bloquer ;
+#             avec "onFailure": "block" (settings.json), tout code autre que 0 et 2 bloque (M-HOOKS-11)
 #   exit 2  = bloquer avec message d'erreur affiché dans Claude Code
 #
 # Le JSON d'entrée arrive sur stdin (schéma réel confirmé Sprint SDLC-18, M-HOOKS-05) :
@@ -144,9 +145,13 @@ fi
 
 # [ACTIVER si politique apt-first] pip install --break-system-packages
 # Décommenter si le projet interdit pip système au profit de apt/venv.
+# POS_CMD : position de commande (début de ligne ; après ; & | ( { ; après sudo, env, timeout, if, do, !…
+# ou VAR=…) : une phrase qui cite la commande (echo, message de commit) passe (LettreInfo 14/12-1).
+# Limite : une citation précédée de ; & | ( ou en début de ligne (heredoc) reste bloquée.
 # → Documenter dans DECISIONS.md §D-HOOK-01
 #
-# if echo "$CMD" | grep -qE 'pip(3)?\s+install.*--break-system-packages'; then
+# POS_CMD='(^|[;&|({])\s*((((sudo|env|command|exec|nohup|time|timeout|xargs|if|while|until|then|do|else)\b|!)[^;&|()]*\s)|[A-Za-z_][A-Za-z0-9_]*=[^[:space:]]*\s+)*([^[:space:];&|()]*/)?'
+# if echo "$CMD" | grep -qE "${POS_CMD}pip[0-9.]*\s+install\b[^;&|]*--break-system-packages"; then
 #   echo "BLOQUÉ : pip install --break-system-packages interdit dans ce projet." >&2
 #   echo "Ordre d'installation : apt → snap → venv (documenter si venv nécessaire)." >&2
 #   exit 2
@@ -156,11 +161,14 @@ fi
 # Décommenter si tout pip install doit passer par le venv du projet.
 # $VIRTUAL_ENV n'est pas testé : c'est l'environnement du hook, pas celui de la commande (chaque
 # appel Bash part d'un shell neuf) — il bloquait aussi le venv légitime (remontée skills 10/12-3).
-# La commande elle-même doit passer par .venv/bin/ (pip, python ou activate). Limite connue :
-# « .venv/bin/pip install a && pip install b » passe (exemption sur toute la commande).
+# La commande elle-même doit passer par .venv/bin/ (pip, python ou activate). Limites connues :
+# « .venv/bin/pip install a && pip install b » passe (exemption sur toute la commande) ;
+# « bash -c 'pip install x' », pip entre backticks et « uv pip install x » passent (pas en position
+# de commande).
 # → Documenter dans DECISIONS.md §D-HOOK-02
 #
-# if echo "$CMD" | grep -qE '(^|[;&|(`"'"'"'[:space:]/])(pip[0-9.]*|python[0-9.]*\s+-m\s+pip)\s+install\b'; then
+# POS_CMD='(^|[;&|({])\s*((((sudo|env|command|exec|nohup|time|timeout|xargs|if|while|until|then|do|else)\b|!)[^;&|()]*\s)|[A-Za-z_][A-Za-z0-9_]*=[^[:space:]]*\s+)*([^[:space:];&|()]*/)?'
+# if echo "$CMD" | grep -qE "${POS_CMD}(pip[0-9.]*|python[0-9.]*\s+-m\s+pip)\s+install\b"; then
 #   if ! echo "$CMD" | grep -qE '(^|[;&|(`[:space:]])(\./)?\.venv/bin/(pip[0-9.]*|python[0-9.]*|activate)\b'; then
 #     echo "BLOQUÉ : pip install hors du venv .venv/." >&2
 #     echo "Passer par .venv/bin/pip (ou source .venv/bin/activate && pip …)." >&2
@@ -172,7 +180,8 @@ fi
 # Décommenter si le projet est Python uniquement et npm/yarn ne doivent jamais être appelés.
 # → Documenter dans DECISIONS.md §D-HOOK-03
 #
-# if echo "$CMD" | grep -qE '(npm|yarn)\s+(install|add|ci)'; then
+# POS_CMD='(^|[;&|({])\s*((((sudo|env|command|exec|nohup|time|timeout|xargs|if|while|until|then|do|else)\b|!)[^;&|()]*\s)|[A-Za-z_][A-Za-z0-9_]*=[^[:space:]]*\s+)*([^[:space:];&|()]*/)?'
+# if echo "$CMD" | grep -qE "${POS_CMD}(npm|yarn)\s+(install|add|ci)\b"; then
 #   echo "BLOQUÉ : npm/yarn ne sont pas utilisés dans ce projet Python." >&2
 #   exit 2
 # fi
@@ -257,7 +266,13 @@ guillemets (`git push origin "+main"`).
 ## 2. `.claude/settings.json`
 
 Copier tel quel — déclare le hook PreToolUse sur Bash, et une deuxième couche `permissions.deny` sur la
-poussée forcée (M-HOOKS-10). Les règles `deny` sont appliquées par Claude Code quel que soit le résultat du
+poussée forcée (M-HOOKS-10). Chaque hook est déclaré depuis la racine du projet, `"$CLAUDE_PROJECT_DIR"/…`
+entre guillemets : Claude Code lance un hook dans le répertoire courant de la session ; déclaré par un
+chemin relatif, il est introuvable après un `cd` dans un sous-dossier, et un hook qui ne démarre pas
+laisse passer la commande (doc Claude Code hooks, lue le 14/12/2026 ; M-HOOKS-11). `"onFailure": "block"`
+(Claude Code ≥ 2.1.295) fait d'un hook qui ne démarre pas, sort sur un autre code que 0 ou 2 ou dépasse son
+délai un refus, comme `exit 2` ; avant cette version, retirer la clé. Jamais sur `PreCompact` : un échec y
+bloquerait la compaction. Les règles `deny` sont appliquées par Claude Code quel que soit le résultat du
 hook ; elles ne voient que la forme courante (`git push …`) : `git -C . push --force` ou `-uf` ne sont
 arrêtés que par le hook. Ne pas modifier sauf ajout d'un PostToolUse (voir §PostToolUse ci-dessous).
 
@@ -278,7 +293,8 @@ arrêtés que par le hook. Ne pas modifier sauf ajout d'un PostToolUse (voir §P
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/pre-tool-bash.sh"
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/pre-tool-bash.sh",
+            "onFailure": "block"
           }
         ]
       }
@@ -349,15 +365,15 @@ Un hook `PreCompact` est rentable si le projet utilise `sprint-memory.md`
 horaire) ou une compaction automatique suive le même chemin que la reprise
 après crash, sans discipline manuelle pour amorcer la trace.
 
-**Schéma JSON reçu sur stdin** (confirmé verbatim `code.claude.com/docs/en/hooks`,
-Sprint SDLC-23 — **PAS** un champ `trigger` comme une première lecture rapide
-de la doc le suggère) :
+**Schéma JSON reçu sur stdin** (`code.claude.com/docs/en/hooks`, section « PreCompact input », lue le
+14/12/2026) : les champs communs, plus `trigger` et `custom_instructions`. Le schéma lu en SDLC-23
+(`compaction_reason`, compteurs de tokens) n'y figure plus ; le script lit `trigger` et garde
+`compaction_reason` en repli (`M-HOOKS-08`, remontée LettreInfo 11/12-1).
 ```json
 {"session_id":"...","transcript_path":"...","cwd":"...","hook_event_name":"PreCompact",
- "permission_mode":"...","compaction_reason":"manual"|"auto","context_used_tokens":N,
- "context_limit_tokens":N,"estimated_tokens_freed":N}
+ "trigger":"manual"|"auto","custom_instructions":null}
 ```
-`matcher` filtre sur `compaction_reason` (`manual`/`auto`) — pas de valeur par
+`matcher` filtre sur ce qui a déclenché la compaction (`manual`/`auto`) — pas de valeur par
 défaut documentée pour un hook sans matcher : enregistrer explicitement les
 deux plutôt que de supposer qu'omettre `matcher` couvre les deux cas.
 
@@ -375,12 +391,10 @@ SDLC, `07-DECISIONS-SDLC.md M-HOOKS-08`.
 # une pause forcée par tranche horaire suive le même chemin que la reprise
 # après crash (M-PROC-13).
 #
-# Schéma JSON réel reçu sur stdin (PreCompact) — confirmé verbatim
-# code.claude.com/docs/en/hooks (PAS un champ "trigger" comme une lecture
-# rapide de la doc le suggère) :
+# Schéma reçu sur stdin (code.claude.com/docs/en/hooks, lu le 14/12/2026) :
 #   {"session_id":"...","transcript_path":"...","cwd":"...","hook_event_name":"PreCompact",
-#    "permission_mode":"...","compaction_reason":"manual"|"auto","context_used_tokens":N,
-#    "context_limit_tokens":N,"estimated_tokens_freed":N}
+#    "trigger":"manual"|"auto","custom_instructions":null}
+# compaction_reason (schéma lu en SDLC-23) reste lu en repli (M-HOOKS-08).
 #
 # PreCompact peut bloquer via {"decision":"block"} mais ce script ne l'utilise jamais —
 # toujours exit 0, y compris en cas d'échec de parsing JSON ou d'écriture fichier.
@@ -388,22 +402,22 @@ SDLC, `07-DECISIONS-SDLC.md M-HOOKS-08`.
 set -uo pipefail  # pas -e : un échec partiel ne doit jamais empêcher le exit 0 final
 
 INPUT=$(cat)
-read -r REASON USED LIMIT FREED TRANSCRIPT <<< "$(echo "$INPUT" | python3 -c "
+# Une valeur par ligne : le chemin du transcript peut contenir des espaces
+{ read -r TRIGGER; read -r TRANSCRIPT; } <<< "$(echo "$INPUT" | python3 -c "
 import sys, json
 data = json.load(sys.stdin)
-print(data.get('compaction_reason', 'unknown'),
-      data.get('context_used_tokens', '?'),
-      data.get('context_limit_tokens', '?'),
-      data.get('estimated_tokens_freed', '?'),
-      data.get('transcript_path', '-'))
-" 2>/dev/null || echo "unknown ? ? ? -")"
+print(data.get('trigger') or data.get('compaction_reason') or 'unknown')
+print(data.get('transcript_path', '-'))
+" 2>/dev/null || printf 'unknown\n-\n')"
 
-MEMORY_FILE=".claude/sprint-memory.md"
+# Chemin depuis la racine du projet : le hook tourne dans le répertoire courant de la
+# session, qui peut être un sous-dossier après un cd (M-HOOKS-11)
+MEMORY_FILE="${CLAUDE_PROJECT_DIR:-.}/.claude/sprint-memory.md"
 
 # Rien à checkpointer si aucun sprint actif (fichier absent) — ne pas en créer un.
 if [ -f "$MEMORY_FILE" ]; then
   TIMESTAMP=$(date +%H:%M)
-  ENTRY="[$TIMESTAMP] CHECKPOINT — compaction reason=$REASON — tokens ${USED}/${LIMIT} (≈${FREED} libérés) — transcript : \`$TRANSCRIPT\`"
+  ENTRY="[$TIMESTAMP] CHECKPOINT — compaction trigger=$TRIGGER — transcript : \`$TRANSCRIPT\`"
   # Entrée la plus récente en tête, juste sous le header 2 lignes (cohérent
   # avec le format accumulatif déjà utilisé pour SESSION_BRIDGE.md, M-PROC-22).
   HEADER=$(head -2 "$MEMORY_FILE" 2>/dev/null)
@@ -422,11 +436,11 @@ Si activé → ajouter dans `settings.json` :
 "PreCompact": [
   {
     "matcher": "manual",
-    "hooks": [{ "type": "command", "command": ".claude/hooks/pre-compact.sh" }]
+    "hooks": [{ "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/pre-compact.sh" }]
   },
   {
     "matcher": "auto",
-    "hooks": [{ "type": "command", "command": ".claude/hooks/pre-compact.sh" }]
+    "hooks": [{ "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/pre-compact.sh" }]
   }
 ]
 ```
@@ -514,8 +528,9 @@ rm -rf /tmp/hook-test-isolated
 ```
 
 **Piège connu :** un `cd` exécuté sans sous-shell persiste pour les appels d'outil suivants de
-la session — le hook réel (qui gate ces appels suivants) peut alors résoudre ses propres
-chemins relatifs contre ce mauvais répertoire et déclencher un faux blocage. Toujours utiliser
+la session. Déclaré depuis `"$CLAUDE_PROJECT_DIR"` (§2, M-HOOKS-11), le hook réel reste trouvé,
+mais il tourne dans ce répertoire : un chemin relatif lu par le script lui-même se résout contre
+le mauvais dossier et peut déclencher un faux blocage. Toujours utiliser
 `( cd ... && ... )` pour les tests d'isolation, jamais `cd ...` suivi d'une commande séparée.
 
 ---
@@ -523,7 +538,7 @@ chemins relatifs contre ce mauvais répertoire et déclencher un faux blocage. T
 ## §Critères d'acceptation bootstrap hooks
 
 - [ ] `pre-tool-bash.sh` : chmod +x, zéro section `[ACTIVER` non décidée
-- [ ] `settings.json` : hook PreToolUse Bash déclaré
+- [ ] `settings.json` : hook PreToolUse Bash déclaré depuis la racine (`"$CLAUDE_PROJECT_DIR"/.claude/hooks/…`) ; `sdlc-inventaire.sh`, colonne Câblé : `oui`, pas `**relatif**` (M-HOOKS-11)
 - [ ] `settings.local.json` : fichier créé (vide ou avec premières permissions)
 - [ ] Grep de validation : `grep "\[ACTIVER" .claude/hooks/pre-tool-bash.sh` → zéro résultat
 - [ ] Test smoke, un cas permis et un cas bloqué (un hook qui ne lit pas sa commande passerait le premier seul) :

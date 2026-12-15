@@ -63,6 +63,11 @@
 
 ## §Entrées par sprint
 
+### Sprint SDLC-46 — 14/12/2026 — Hooks déclarés depuis la racine, `onFailure`, checkpoint au schéma `trigger`, sections d'installation en position de commande
+**Code :** le motif `POS_CMD` du PDR passait ses 26 cas mais laissait passer `timeout 120 pip install`, `if pip install` et `! pip install`, bloqués avant ; trouvé en rejouant l'ancien et le nouveau motif sur des formes absentes du banc, avant le code
+**Processus :** rétro : RAS · hook de la session modifié en dernier, sauvegarde et commande témoin : la session a vu le défaut (commande passée depuis `specs/`) puis le correctif (refus), `settings.json` étant relu à chaud
+**Lien pattern :** confirme `LL-T04` (exécution à blanc du PDR prise pour preuve) et le constat de SDLC-45 : un banc ne contient que ce que son auteur pense à y mettre ; `LL-T06` évité par l'ordre des lots — index à mettre à jour à la prochaine `/retrospective`
+
 ### Sprint SDLC-45 — 14/12/2026 — Hook durci, entrée illisible refusée, deuxième couche `deny`, inventaire versé
 **Code :** la règle `rm` du PDR passait ses 40 cas mais laissait passer des formes bloquées avant (sous-chemins de `.git`, `\rm`, redirection collée, `/.git`) ; vu en comparant ancien et nouveau hook, puis par la revue
 **Processus :** rétro : RAS · Blind Hunter : 10 constats, 8 traités (en tout ou partie), formes jamais couvertes en ROADMAP §Later, 1 sans objet

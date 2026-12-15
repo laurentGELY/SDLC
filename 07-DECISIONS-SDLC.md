@@ -608,6 +608,7 @@ pas seulement l'auteur du modèle.
 | M-ARCH-14 | `/wrap-up` en fichiers d'étapes : `SKILL.md` court (déroulé, règles bloquantes) + `etapes/` lus un par un ; étapes contrôlées (C2, C4, C6, C10) et livrées au bootstrap | ✓ | — |
 | M-HOOKS-10 | Hook durci : entrée illisible refusée (échappatoire `SDLC_HOOK_ENTREE_ILLISIBLE=avertir`), poussée forcée et `rm` récursif sous leurs formes connues, `pgrep -f -l` ; `permissions.deny` sur la poussée forcée | ✓ | — |
 | M-PROC-64 | `sdlc-inventaire.sh` versé : critère de sortie des phases, hook mesuré `N/6 · témoins` | ✓ projet SDLC uniquement | — |
+| M-HOOKS-11 | Hooks déclarés depuis `"$CLAUDE_PROJECT_DIR"` ; `onFailure: block` sur `PreToolUse` ; Câblé `**relatif**` dans l'inventaire | ✓ | — |
 
 ---
 
@@ -1906,6 +1907,14 @@ documentation hors `Claude.md`.
 
 
 → Mise à jour 19/11/2026 : `pre-compact.sh` est désormais installé par `sdlc-init.sh` (extrait de `08`, entrées `PreCompact` `manual` et `auto`) — la phrase de `01` qui présente le `CHECKPOINT` comme automatique est vraie dans un projet neuf (ELAG-1b, `M-ARCH-10`).
+
+→ Mise à jour 14/12/2026 (Sprint SDLC-46, remontée LettreInfo 11/12-1) : la section « PreCompact input »
+de la doc, lue le 11/12 (LettreInfo) puis le 14/12/2026, donne `trigger` et `custom_instructions`, sans
+`compaction_reason` ni compteurs de tokens. `pre-compact.sh` lit `trigger`, garde `compaction_reason` en repli,
+et la ligne `CHECKPOINT` devient `compaction trigger=[manual/auto] — transcript : …` (`01` §Mémoire de sprint,
+`CLAUDE.md` de ce dépôt). La preuve d'exploitation est le `CHECKPOINT` écrit par un vrai `/compact`. Le fichier
+mémoire est lu depuis la racine (`M-HOOKS-11`).
+
 ---
 
 ## M-PROC-40 · `sdlc-validate.sh` — vérification exécutable du modèle (8 contrôles, tier 1) · v2.0+ECO-1 · 02/09/2026
@@ -3395,6 +3404,14 @@ garde-fou qui ne lit plus son entrée n'arrête rien.
 **Déclencheur de réouverture :** une session verrouillée par « entrée du hook illisible » ; un faux positif qui
 bloque un usage légitime (affiner la regex) ; un contournement nouveau relevé par une remontée ou par l'inventaire.
 
+→ Mise à jour 14/12/2026 (Sprint SDLC-46, remontée LettreInfo 14/12-1) : faux positif constaté (déclencheur
+ci-dessus) : la section `[ACTIVER]` venv bloquait toute phrase citant `pip install` (mise à jour du CHANGELOG
+refusée). Les trois sections d'installation (apt-first, venv, npm) ne cherchent plus leur motif qu'en position
+de commande (`POS_CMD` : début de ligne ; après `;` `&` `|` `(` `{` ; après `sudo`, `env`, `timeout`, `if`, `do`, `!`…
+ou une affectation `VAR=…`). Une citation dans `echo`, un message de commit ou un `grep` passe. Limites : passent aussi
+`bash -c 'pip install x'`, la commande entre backticks et `uv pip install x` ; reste bloquée une citation précédée
+de `;` `&` `|` `(` ou placée en début de ligne (heredoc). Cas de test : sections décommentées sur une copie du hook livré.
+
 ---
 
 ## M-PROC-64 · `sdlc-inventaire.sh` versé au dépôt : critère de sortie commun des phases · v2.0+SDLC-45 · 14/12/2026
@@ -3421,3 +3438,51 @@ Décision humaine du 14/12/2026 (versé dans ce sprint, avec le hook qu'il mesur
 
 **Déclencheur de réouverture :** une colonne qui ne compte pas ce qu'elle annonce sur un projet réel ; un
 projet tenu hors du dossier parent.
+
+---
+
+## M-HOOKS-11 · Hooks déclarés depuis la racine du projet ; `onFailure: block` sur `PreToolUse` · v2.0+SDLC-46 · 14/12/2026
+
+**Contexte :** remontée de Profil 14/12-1 (sprint hook, `f395929`) : déclaré par un chemin relatif
+(`.claude/hooks/…`), un hook est introuvable après un `cd` persistant dans un sous-dossier (`exit 127`
+reproduit depuis `specs/`) et la commande passe. Doc Claude Code hooks, lue le 14/12/2026 : un hook tourne
+dans le répertoire courant de la session ; un hook qui ne démarre pas est une erreur non bloquante, l'action
+continue, sauf si sa déclaration porte `"onFailure": "block"` (Claude Code ≥ 2.1.295). Le modèle (`08` §2 et
+§PreCompact, `sdlc-init.sh`) et quatre dépôts (SDLC, `skills`, Job search, LettreInfo) déclaraient leurs hooks
+ainsi ; Mangas et Profil utilisaient déjà `"$CLAUDE_PROJECT_DIR"`.
+
+**Retenu :**
+1. Chaque déclaration de hook part de la racine : `"\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/<script>.sh"`
+   (forme shell, variable entre guillemets) — `08` §2 et §PreCompact, `sdlc-init.sh`, ce dépôt. Forme
+   vérifiée en session dans Profil (refus depuis `specs/`).
+2. Un fichier lu ou écrit par un hook part aussi de la racine : `pre-compact.sh` écrit dans
+   `${CLAUDE_PROJECT_DIR:-.}/.claude/sprint-memory.md`.
+3. `"onFailure": "block"` sur la déclaration `PreToolUse` : un hook qui ne démarre pas, sort sur un autre
+   code que 0 ou 2 ou dépasse son délai refuse la commande, comme `exit 2`. Jamais sur `PreCompact`, où un
+   échec bloquerait la compaction.
+4. `sdlc-inventaire.sh`, colonne Câblé : `**relatif**` quand une déclaration de `pre-tool-bash` ne part ni de
+   `$CLAUDE_PROJECT_DIR` ni de `/` : le report dans chaque projet se mesure comme le hook.
+
+**Écarté :**
+- **Chemin absolu du poste** — écarté : le dépôt vit aussi en worktree et sur d'autres postes.
+- **Forme exec (`"args": []`)**, recommandée par la doc pour un chemin à variable — écartée pour l'instant :
+  version de Claude Code requise non relevée ; la forme shell entre guillemets est celle vérifiée en session.
+- **Lancer le hook depuis un sous-dossier dans l'inventaire** — écarté : l'inventaire appelle le script
+  lui-même ; seul le texte de la déclaration dit où Claude Code le cherchera.
+
+**Raison :** un garde-fou qu'un `cd` désactive en silence ne garde que les sessions restées à la racine.
+
+**Limites connues :** `CLAUDE_PROJECT_DIR` est le dossier où la session a démarré (le worktree avec
+`--worktree`) : une session ouverte dans la copie principale qui fait `cd` dans un worktree est gardée par le
+hook de la copie principale, pas par celui du worktree. Avant Claude Code 2.1.295, la clé `onFailure` est à
+retirer [HYPOTHÈSE : effet d'une clé inconnue non vérifié]. Une session lancée depuis un sous-dossier n'exécute pas
+les hooks du `settings.json` de la racine : la commande passe (observé le 14/12/2026 avec `claude -p`, 2.1.347) ;
+lancer Claude Code depuis la racine du projet.
+
+**Impact fichiers :** `08` v1.9 (§1 en-tête du script, §2, §PreCompact, §Test, §Critères, table des rôles) ·
+`sdlc-init.sh` · `.claude/settings.json` · `.claude/hooks/pre-tool-bash.sh` 2.3.1 (commentaire) ·
+`.claude/hooks/pre-compact.sh` 1.1.0 · `sdlc-inventaire.sh` · `tests/sdlc-init-test.sh` ·
+`modele/skills/sdlc-sync/SKILL.md` v2.8 · `docs/pages/hooks.md`, `modules.md`.
+
+**Déclencheur de réouverture :** une session où un hook ne démarre pas sans refus ; un refus par `onFailure`
+sur une commande légitime ; un changement de la doc Claude Code sur le répertoire des hooks.

@@ -1,13 +1,14 @@
 #!/bin/bash
 # Hook pre-tool-bash — Projet toolkit SDLC
-# Version : 2.3.0 | 2026-12-14 | Sprint SDLC-45 (entrée illisible, push, rm, pgrep — M-HOOKS-10)
+# Version : 2.3.1 | 2026-12-14 | Sprint SDLC-46 (protocole : onFailure — M-HOOKS-11) · 2.3.0 : SDLC-45 (M-HOOKS-10)
 # Déclenché avant tout Bash/Edit/Write par Claude Code (matcher étendu — settings.json).
 # Bloque les commandes incompatibles avec les contraintes du projet.
 #
 # Protocole Claude Code :
 #   exit 0  = autoriser
 #   exit 1  = NE bloque PAS — erreur non bloquante, la commande s'exécute
-#             (doc Claude Code hooks, vérifié 23/09/2026) → toujours exit 2 pour bloquer
+#             (doc Claude Code hooks, vérifié 23/09/2026) → toujours exit 2 pour bloquer ;
+#             avec "onFailure": "block" (settings.json), tout code autre que 0 et 2 bloque (M-HOOKS-11)
 #   exit 2  = bloquer avec message d'erreur affiché dans Claude Code
 #
 # Schéma JSON réel reçu sur stdin (confirmé empiriquement, Sprint SDLC-18 — capture directe

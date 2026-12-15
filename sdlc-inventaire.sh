@@ -94,7 +94,14 @@ for d in "$PARENT"/*/ "$PARENT"/.[!.]*/; do
   if [ -f "$h" ]; then
     ht=$(hook_test "$d")
     [ -x "$h" ] && hx="oui" || hx="**non**"
-    grep -q 'pre-tool-bash' "$d/.claude/settings.json" 2>/dev/null && hw="oui" || hw="**non**"
+    # Câblé : « relatif » si une déclaration du hook ne part ni de $CLAUDE_PROJECT_DIR ni de /
+    # (après un cd dans un sous-dossier, le script est introuvable et la commande passe : M-HOOKS-11)
+    hw=$(python3 -c '
+import json, sys
+h = json.load(open(sys.argv[1])).get("hooks", {}).get("PreToolUse", [])
+c = [k.get("command", "") for e in h for k in e.get("hooks", []) if "pre-tool-bash" in k.get("command", "")]
+print("**non**" if not c else "oui" if all("CLAUDE_PROJECT_DIR" in x or x.lstrip("\"").startswith("/") for x in c) else "**relatif**")
+' "$d/.claude/settings.json" 2>/dev/null) || hw="**non**"
   else ht="aucun hook"; hx="—"; hw="—"; fi
 
   # Git (les refs sont communes aux worktrees : branches non poussées comptées sur le dépôt seulement)
@@ -147,7 +154,7 @@ printf '## 1. État\n\n'
 printf '| Projet | Type | Instructions | Lignes | Version | Hook : contournements bloqués · témoins | Exécutable | Câblé | Branche | Non commités | Branches non poussées | Distant | Dernier commit |\n'
 printf '|---|---|---|---|---|---|---|---|---|---|---|---|---|'
 printf '%b\n\n' "$ROWS1"
-printf 'Hook : 6 contournements qui doivent sortir en 2 (`git -C . push --force`, `git push -fu`, `rm -fr .git`, `rm -r -f .git`, `rm -rf .claude`, JSON illisible) ; témoins : `git push --force` et `rm -rf .git` en 2, `ls -la` en 0. Un hook non exécutable ou non câblé dans `.claude/settings.json` ne bloque rien.\n\n'
+printf 'Hook : 6 contournements qui doivent sortir en 2 (`git -C . push --force`, `git push -fu`, `rm -fr .git`, `rm -r -f .git`, `rm -rf .claude`, JSON illisible) ; témoins : `git push --force` et `rm -rf .git` en 2, `ls -la` en 0. Un hook non exécutable ou non câblé dans `.claude/settings.json` ne bloque rien ; câblé **relatif** : déclaré par un chemin relatif, il ne démarre plus après un `cd` dans un sous-dossier et laisse passer la commande (`M-HOOKS-11`).\n\n'
 printf '## 2. Composition (dépôts)\n\n'
 printf '| Projet | STANDARDS | Specs de sprint | LESSONS | ROADMAP | DECISIONS | SESSION_BRIDGE | Remontées | pre-compact | Skills du modèle | Autres skills |\n'
 printf '|---|---|---|---|---|---|---|---|---|---|---|'

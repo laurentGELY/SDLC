@@ -268,7 +268,7 @@ Fichier : `.claude/sprint-memory.md` — non versionné (gitignore), créé au �
 [HH:MM] PIVOT    — [ce qui a changé par rapport au plan initial]
 [HH:MM] BLOQUANT — [description] → [RÉSOLU (solution) / EN ATTENTE [humain] (raison)]
                    → alternative : [action concrète possible sans lever ce bloquant] *(optionnel)*
-[HH:MM] CHECKPOINT — compaction reason=[manual/auto] — tokens [used]/[limit] (≈[freed] libérés) — transcript : `<transcript_path>`
+[HH:MM] CHECKPOINT — compaction trigger=[manual/auto] — transcript : `<transcript_path>`
 ```
 
 **Écrire quand :** analyse complète formulée · décision prise · résultat de test · question identifiée ou résolue · pivot · bloquant détecté ou levé.

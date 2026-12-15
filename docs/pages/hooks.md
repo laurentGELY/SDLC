@@ -21,7 +21,7 @@ commande bash proposée
  autorise    refuse + message
 ```
 
-Quatre blocages sont actifs dès le bootstrap (`[UNIVERSEL]`) : la poussée forcée sous ses formes connues (`-f` groupé, options de git avant `push`, `+refspec`), le `rm` récursif sur la racine, le dépôt, `.claude` ou un dossier critique, `pkill -f`, `pgrep -f` à motif non ancré, et l'entrée que le hook ne sait pas lire. Ce dernier refus évite qu'un hook devenu aveugle laisse tout passer en silence ; l'humain peut le lever en lançant Claude Code avec `SDLC_HOOK_ENTREE_ILLISIBLE=avertir` (`M-HOOKS-10`). `sdlc-inventaire.sh` mesure chaque hook d'un dossier de projets : contournements bloqués sur 6, et témoins.
+Quatre blocages sont actifs dès le bootstrap (`[UNIVERSEL]`) : la poussée forcée sous ses formes connues (`-f` groupé, options de git avant `push`, `+refspec`), le `rm` récursif sur la racine, le dépôt, `.claude` ou un dossier critique, `pkill -f`, `pgrep -f` à motif non ancré, et l'entrée que le hook ne sait pas lire. Ce dernier refus évite qu'un hook devenu aveugle laisse tout passer en silence ; l'humain peut le lever en lançant Claude Code avec `SDLC_HOOK_ENTREE_ILLISIBLE=avertir` (`M-HOOKS-10`). `sdlc-inventaire.sh` mesure chaque hook d'un dossier de projets : contournements bloqués sur 6, et témoins. Le hook est déclaré depuis la racine du projet (`"$CLAUDE_PROJECT_DIR"/.claude/hooks/…`) : déclaré par un chemin relatif, il devenait introuvable après un `cd` dans un sous-dossier, et la commande passait ; la colonne Câblé de l'inventaire signale une déclaration **relatif** (`M-HOOKS-11`).
 
 Le circuit vient de la [boucle de rétroaction](#boucle) : un `[HOOK_CANDIDATE]` détecté en rétrospective, vu ≥ 2 fois, devient une ligne de détection dans ce hook. L'incident cesse alors d'être une vigilance humaine pour devenir un mur.
 
@@ -30,8 +30,7 @@ Le circuit vient de la [boucle de rétroaction](#boucle) : un `[HOOK_CANDIDATE]`
 Ajouté au Sprint SDLC-23 (`M-HOOKS-08`), le hook `pre-compact.sh` s'exécute **avant toute compaction** du contexte — manuelle ou automatique. Il écrit une entrée `CHECKPOINT` dans la mémoire de sprint :
 
 ```
-[HH:MM] CHECKPOINT — compaction reason=[manual/auto]
-        tokens [used]/[limit] (≈[freed] libérés)
+[HH:MM] CHECKPOINT — compaction trigger=[manual/auto]
         transcript : <transcript_path>
 ```
 

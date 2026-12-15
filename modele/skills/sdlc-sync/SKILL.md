@@ -3,7 +3,7 @@ name: sdlc-sync
 description: Alignement du projet sur une nouvelle version du modèle SDLC. Utiliser quand le modèle a évolué ou sur demande.
 ---
 # sdlc-sync — SKILL
-<!-- Template SDLC v2.7 · Destination : .claude/skills/sdlc-sync/SKILL.md dans le repo cible -->
+<!-- Template SDLC v2.8 · Destination : .claude/skills/sdlc-sync/SKILL.md dans le repo cible -->
 <!-- Générique — copier tel quel, zéro adaptation -->
 
 Aligne la gouvernance du projet courant sur la version SDLC indiquée dans les sources.
@@ -62,8 +62,9 @@ blocs `[UNIVERSEL]` de `08` (entrée illisible refusée, poussée forcée y comp
 `-fu`, `rm` récursif, `pkill`/`pgrep` — `M-HOOKS-10`) : fusionnés dans le hook du projet sans toucher à
 ses règles propres, puis vérifiés par `bash <toolkit>/sdlc-inventaire.sh <dossier parent>` →
 `6/6 · témoins OK` sur la ligne du projet · `permissions.deny` de `08` §2 dans `.claude/settings.json` ·
+hooks déclarés depuis `"$CLAUDE_PROJECT_DIR"` (même ligne, colonne Câblé : `oui`, pas `**relatif**` — `M-HOOKS-11`) ·
 `.gitignore` avec `.env`, `.claude/sprint-memory.md`, `.claude/settings.local.json` ·
-frontmatter `name`/`description` de chaque skill · `pre-compact.sh` et ses entrées `PreCompact` ·
+frontmatter `name`/`description` de chaque skill · `pre-compact.sh` (lit `trigger`, `M-HOOKS-08`) et ses entrées `PreCompact` ·
 un skill par skill du modèle (`modele/skills/<nom>/SKILL.md`) et par template de skill
 (`modele/templates/NN-*-SKILL-TEMPLATE.md`), dont `/help` (`modele/skills/help/SKILL.md`, copié tel quel —
 `M-ARCH-11`, `M-ARCH-12`).

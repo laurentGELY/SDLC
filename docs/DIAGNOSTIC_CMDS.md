@@ -149,6 +149,9 @@ que `matcher` existe bien. Un troisième `WebFetch` (prompt "tout depuis le head
 jusqu'au heading suivant, verbatim") a enfin donné le schéma exact : le champ réel est
 `compaction_reason`, pas `trigger` ; le payload porte aussi `context_used_tokens`,
 `context_limit_tokens`, `estimated_tokens_freed`.
+→ 14/12/2026 (SDLC-46) : la même section, lue le 11/12 (LettreInfo) puis le 14/12, donne `trigger` et
+`custom_instructions`, sans compteurs de tokens. Le script lit `trigger`, `compaction_reason` en repli ;
+la preuve reste le `CHECKPOINT` écrit par un vrai `/compact` (`M-HOOKS-08`).
 Conclusion : un `WebFetch` avec un prompt de résumé/synthèse sur une page technique peut
 halluciner ou contredire un autre `WebFetch` sur la **même URL** — ne jamais accepter un
 premier résultat de synthèse comme confirmation d'un schéma technique précis (champ,

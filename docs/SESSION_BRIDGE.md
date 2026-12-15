@@ -4,6 +4,11 @@
 
 ## §Actif
 
+### [Sprint SDLC-46 — hook-racine] · 2026-12-14
+**Commit :** commit unique de wrap-up `fix(hooks): SDLC-46 …` sur `main`, parent `b7ae470` (non poussé à la clôture)
+**Bloquants en suspens :** aucun ; deux observations humaines après push dans `.claude/reprise.md` (`CHECKPOINT` sur un vrai `/compact`, refus depuis `specs/` dans une session neuve).
+**Fil fonctionnel :** Les hooks du modèle et de ce dépôt sont déclarés depuis `"$CLAUDE_PROJECT_DIR"` avec `onFailure: block` sur `PreToolUse` ; `pre-compact.sh` lit `trigger` ; les sections d'installation ne bloquent plus une simple mention ; l'inventaire marque `**relatif**` `skills`, Job search et LettreInfo (`M-HOOKS-11`). En §Next : report dans ces trois dépôts, puis SDLC-47 (P1b).
+
 ### [Sprint SDLC-45 — hook-durci] · 2026-12-14
 **Commit :** commit unique de wrap-up `fix(hooks): SDLC-45 …` sur `main`, parent `5a3a3e1` (non poussé à la clôture)
 **Bloquants en suspens :** aucun ; trois actions humaines d'après push dans `.claude/reprise.md` §Échéances (règles `deny` à observer, copie de l'inventaire à supprimer, bilan à transmettre à `skills`).
@@ -14,12 +19,12 @@
 **Bloquants en suspens :** aucun.
 **Fil fonctionnel :** L'étape 3 de `/wrap-up` n'affiche « ✅ spec propre » que sur une spec lue, non vide et sans marqueur ; la commande livrée aux projets est exécutée par `tests/sdlc-init-test.sh`. En §Next : SDLC-38, SDLC-39, SDLC-40.
 
+## §Archive
+
 ### [Sprint SDLC-43 — wrap-up-etapes] · 2026-12-13
 **Commit :** commit unique de wrap-up `refactor(wrap-up): SDLC-43 …` sur `main`, parent `fb345bd` (non poussé à la clôture)
 **Bloquants en suspens :** aucun.
 **Fil fonctionnel :** `/wrap-up` est un `SKILL.md` court (déroulé, règles bloquantes) et cinq fichiers `etapes/` lus un par un, livrés au bootstrap et contrôlés par C2, C4, C6 et C10 (`M-ARCH-14`) ; `/retrospective` reste en un fichier. En §Next : SDLC-38, SDLC-39, SDLC-40 et le Fix du faux « ✅ spec propre » de l'étape 3.
-
-## §Archive
 
 ### [Sprint SDLC-42 — delta-chemin] · 2026-12-13
 **Commit :** commit unique de wrap-up `fix(delta): SDLC-42 …` sur `main`, parent `50bbd77` (non poussé à la clôture)

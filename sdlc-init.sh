@@ -428,7 +428,8 @@ cat > "${TARGET_DIR}/.claude/settings.json" << 'SETTINGS'
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/pre-tool-bash.sh"
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/pre-tool-bash.sh",
+            "onFailure": "block"
           }
         ]
       }
@@ -439,7 +440,7 @@ cat > "${TARGET_DIR}/.claude/settings.json" << 'SETTINGS'
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/pre-compact.sh"
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/pre-compact.sh"
           }
         ]
       },
@@ -448,7 +449,7 @@ cat > "${TARGET_DIR}/.claude/settings.json" << 'SETTINGS'
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/pre-compact.sh"
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/pre-compact.sh"
           }
         ]
       }

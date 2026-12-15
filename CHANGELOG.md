@@ -2,6 +2,16 @@
 
 ---
 
+## [v2.0+SDLC-46] — 2026-12-14 · Sprint Fix S · Hooks déclarés depuis la racine, `onFailure: block`, checkpoint au schéma `trigger`, sections d'installation en position de commande
+- **`modele/templates/08-hooks-TEMPLATE.md` v1.9**, **`sdlc-init.sh`**, **`.claude/settings.json`** : hooks déclarés par `"$CLAUDE_PROJECT_DIR"/.claude/hooks/…` (un `cd` dans un sous-dossier ne les désactive plus) ; `"onFailure": "block"` sur `PreToolUse`, jamais sur `PreCompact` (`M-HOOKS-11`)
+- **`08` §PreCompact**, **`.claude/hooks/pre-compact.sh` 1.1.0** : lit `trigger` (doc lue le 14/12/2026), `compaction_reason` en repli ; mémoire cherchée depuis la racine ; ligne `CHECKPOINT` sans compteurs de tokens (**`01`**, **`CLAUDE.md`**) · remontée LettreInfo 11/12-1
+- **`08` §1** : sections `[ACTIVER]` apt-first, venv et npm en position de commande (`POS_CMD`) : une phrase qui cite la commande passe (remontée LettreInfo 14/12-1)
+- **`sdlc-inventaire.sh`** : colonne Câblé `**relatif**` pour une déclaration qui ne part pas de la racine · **`sdlc-validate.sh`** : budget C11 327/16549 · **`.claude/hooks/pre-tool-bash.sh` 2.3.1** : commentaire `onFailure`
+- **`07-DECISIONS-SDLC.md`** : `M-HOOKS-11`, mises à jour sous `M-HOOKS-08` et `M-HOOKS-10` · **`modele/skills/sdlc-sync/SKILL.md` v2.8** · **`docs/DIAGNOSTIC_CMDS.md`**, **`docs/pages/`**, **`README.md`**, **`docs/ROADMAP.md`** (remontée Profil 14/12-1 et LettreInfo 11/12-1 soldées)
+- **Tests** : `bash sdlc-validate.sh` 12/12 · `bash tests/sdlc-validate-test.sh` 48/48 · `bash tests/sdlc-init-test.sh` 192/192 (27 cas ajoutés ; 183/192 avant le correctif) · inventaire : `skills`, Job search, LettreInfo `**relatif**`, les autres `oui` · dans la session, depuis `specs/` : commande témoin passée avant le correctif, refusée après
+- **Corrections ajustées vs spec** — préfixes `timeout`, `if`, `while`, `until`, `!` ajoutés à `POS_CMD` (le motif du PDR laissait passer `timeout 120 pip install`), limites écrites, `settings.json` relu en cours de session, session lancée depuis un sous-dossier non gardée (détail dans la spec)
+  - Fichiers à relire dans Claude.ai : `07-DECISIONS-SDLC.md`, gabarits `01` et `08`
+
 ## [v2.0+SDLC-45] — 2026-12-14 · Sprint Fix S (total M) · Hook durci, entrée illisible refusée, deuxième couche `deny`, inventaire versé
 - **`modele/templates/08-hooks-TEMPLATE.md` v1.8** et **`.claude/hooks/pre-tool-bash.sh` 2.3.0** : entrée illisible refusée (échappatoire humaine `SDLC_HOOK_ENTREE_ILLISIBLE=avertir`) ; poussée forcée vue après les options globales de git, avec `-f` groupé ou sur une ligne continuée ; `rm` récursif vu dans tout ordre d'options, `.claude` et la racine protégés ; `pgrep -f -l` ; section venv fondée sur `.venv/bin/` (`M-HOOKS-10`)
 - **`sdlc-init.sh`**, **`.claude/settings.json`** : 4 règles `permissions.deny` sur la poussée forcée (aucune clé `permissions` auparavant)
